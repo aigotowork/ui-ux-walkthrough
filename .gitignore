@@ -10,4 +10,7 @@ venv/
 .mypy_cache/
 .DS_Store
 *.log
+site/node_modules/
+site/dist/
+site/.wrangler/
 .pm/experiments/*-screens/
