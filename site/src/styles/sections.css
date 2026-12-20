@@ -56,6 +56,9 @@
 .tap-result.missed { color:var(--coral); }
 .lens-reason { display:grid; border-top:1px solid var(--line); padding-top:16px; }
 .lens-reason > * { grid-area:1/1; }
+.lens-evidence { display:grid; }
+.lens-evidence b { grid-area:1/1; font-weight:inherit; }
+.all-targets .lens-evidence b:first-child, .lens-shell:not(.all-targets) .lens-evidence b:last-child { visibility:hidden; }
 .lens-shell:not(.legacy-only) .lens-reason span, .legacy-only :is(.lens-evidence,.tap-mark) { visibility:hidden; }
 .lens-stage { position:relative; height:52px; touch-action:pan-y; margin-inline:18px; background:linear-gradient(to right,var(--cobalt) var(--split),var(--line-strong) var(--split)) center / 100% 3px no-repeat; }
 .lens-divider { position:absolute; top:8px; left:var(--split); transform:translateX(-50%); display:grid; place-items:center; width:36px; height:36px; background:var(--cobalt); color:white; border-radius:50%; }

@@ -64,6 +64,8 @@ python3 scripts/ux.py atlas --project-dir examples/minimal --port 8790
 
 浏览器访问 `http://127.0.0.1:8790` 即可体验产品地图、热区工作台、问题清单与语义 Diff。
 
+另开终端运行 `curl -fsS http://127.0.0.1:8790/api/atlas | python3 -m json.tool`，在 `traces` 中查找 `onboarding-demo`。这是查看器内部的只读接口，自动化请使用 CLI。三张演示截图的复现方法见[示例说明](examples/minimal/README.md)。
+
 ### 3. 作为 AI Agent Skill 接入
 
 仓库根目录自带 `SKILL.md`，可直接通过软链接接入 OpenCode / Claude Code 等支持 Skill 的 Agent 环境：

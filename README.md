@@ -89,6 +89,8 @@ python3 scripts/ux.py atlas --project-dir examples/minimal --port 8790
 
 Open `http://127.0.0.1:8790` in your browser to explore the Product Map, Hotspot Studio, Journey Replay & Global Issues List, and Semantic Diff.
 
+In another terminal, run `curl -fsS http://127.0.0.1:8790/api/atlas | python3 -m json.tool` and look for `onboarding-demo` under `traces`. This read-only endpoint is internal to the viewer. Use the CLI for automation. See the [demo capture guide](examples/minimal/README.md) to replay all three screenshots.
+
 ### 3. Install as an AI Agent Skill
 
 This repository includes `SKILL.md` at the root and works out of the box with coding agents that support skills (OpenCode, Claude Code, etc.):

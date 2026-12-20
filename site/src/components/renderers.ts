@@ -330,7 +330,7 @@ export function renderApp(state: AppState): string {
                 <button type="button" data-tap="edge" data-ux-id="inspect.specimen.edge">${t.lens_edge}</button>
               </div>
               <p class="tap-result" role="status" data-hint="${isZh ? '选一个位置，看图片有什么变化。' : 'Choose a tap above to see what happens.'}"></p>
-              <div class="lens-reason"><strong class="lens-evidence">${t.lens_cause}</strong><span>${t.lens_question}</span></div>
+              <div class="lens-reason"><strong class="lens-evidence"><b>${t.lens_cause}</b><b>${t.lens_legend}</b></strong><span>${t.lens_question}</span></div>
               <div class="lens-stage" data-lens-stage>
                 <div class="lens-divider" aria-hidden="true">↔</div>
                 <input type="range" data-ux-id="inspect.specimen.compare" class="lens-range" min="0" max="100" value="${coverage}" aria-label="${t.lens_hint}" />

@@ -48,7 +48,18 @@ function discovery() {
     'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
     'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(pages).map(url => `<url><loc>${url}</loc></url>`).join('')}</urlset>`,
     'llms.txt': overview,
-    'llms-full.txt': overview + QUICKSTART_TABS.map(tab =>
+    'llms-full.txt': overview + `
+## First checkout
+
+    git clone ${repo}.git
+    cd ui-ux-walkthrough
+
+Run each example from this directory. While Atlas runs, check the sample in another terminal:
+
+    curl -fsS http://127.0.0.1:8790/api/atlas | python3 -m json.tool
+
+Look for onboarding-demo in traces. This read-only viewer endpoint is internal; use the CLI for automation.
+` + QUICKSTART_TABS.map(tab =>
       `\n## ${tab.label.en}\n\n${tab.caption.en}\n\n\`\`\`sh\n${tab.code}\n\`\`\`\n`).join(''),
   };
 }

@@ -107,6 +107,7 @@ const lens = query('[data-lens-stage]');
 function split(value: number) {
   range.valueAsNumber = value;
   query('.lens-shell').classList.toggle('legacy-only', value < 50);
+  query('.lens-shell').classList.toggle('all-targets', value === 100);
   range.setAttribute('aria-valuetext', `${value}%`);
   query('.lens-shell').style.setProperty('--split', `${value}%`);
   for (const preset of all('.lens-preset')) {
