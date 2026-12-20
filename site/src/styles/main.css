@@ -767,7 +767,9 @@ a:focus-visible {
 
 .hotspot-box.secondary .hotspot-label {
   top: auto;
-  bottom: -24px;
+  bottom: -26px;
+  left: auto;
+  right: 0;
   border-color: var(--rose);
   color: #FECDD3;
 }

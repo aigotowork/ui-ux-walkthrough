@@ -313,8 +313,8 @@ assertions:
     },
     friction: 'frustrated',
     targetPath: 'canvas_workspace :: [node_actions × hud]',
-    hotspot: { x: 54, y: 12, w: 34, h: 16, label: 'node_actions' },
-    secondaryHotspot: { x: 74, y: 10, w: 20, h: 16, label: 'zoom_hud (8px overlap)' },
+    hotspot: { x: 46, y: 30, w: 32, h: 18, label: 'node_actions' },
+    secondaryHotspot: { x: 68, y: 27, w: 24, h: 18, label: 'zoom_hud (8px overlap)' },
     yaml: `frame_id: 390-multi
 frame_type: delta
 scene_id: canvas_workspace
