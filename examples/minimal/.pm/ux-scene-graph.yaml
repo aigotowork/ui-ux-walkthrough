@@ -12,6 +12,7 @@ guide_flows:
 
 scenes:
   - id: gallery_home
+    preview_image: screens/f01-gallery.png
     name: "Gallery Home"
     kind: primary_scene
     depth: 0
@@ -47,6 +48,7 @@ scenes:
             leads_to: item_detail
 
   - id: item_detail
+    preview_image: screens/f02-detail.png
     name: "Item Detail"
     kind: primary_scene
     depth: 1
@@ -83,6 +85,7 @@ scenes:
             leads_to: item_detail.meta_panel
 
   - id: item_detail.meta_panel
+    preview_image: screens/f03-meta-panel.png
     name: "Metadata Panel"
     kind: inline_disclosure
     depth: 2

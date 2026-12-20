@@ -293,7 +293,7 @@ button {
   padding: 8px 20px 16px;
   box-shadow: var(--shadow-float);
   border-bottom: 1px solid var(--line);
-  background: rgba(250, 247, 242, 0.96);
+  background: var(--paper);
 }
 
 .mobile-drawer a {

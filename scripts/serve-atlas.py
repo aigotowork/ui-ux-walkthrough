@@ -311,9 +311,12 @@ def main() -> int:
     print(f"UX Atlas started")
     print(f"  Project:  {project_dir}")
     print(f"  Ontology: {ontology_path}")
-    if args.lan_ip:
-        print(f"  LAN:      http://{args.lan_ip}:{args.port}")
-    print(f"  Local:    http://127.0.0.1:{args.port}", flush=True)
+    host, port = server.server_address[:2]
+    if host == '0.0.0.0':
+        if args.lan_ip:
+            print(f"  LAN:      http://{args.lan_ip}:{port}")
+        host = '127.0.0.1'
+    print(f"  URL:      http://{host}:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

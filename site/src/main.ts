@@ -22,7 +22,7 @@ function restoreSelections(params: URLSearchParams) {
   state.quickstartTab = QUICKSTART_TABS.find(q => q.id === params.get('qs'))?.id ?? state.quickstartTab;
 }
 
-function linkLanguages(commit = false) {
+function syncDestinations(commit = false) {
   const current = new URL(location.href);
   const params = current.searchParams;
   params.set('lens', String(state.lensSplit));
@@ -32,6 +32,10 @@ function linkLanguages(commit = false) {
   if (state.attributionScope) params.set('scope', state.attributionScope);
   else params.delete('scope');
   if (commit && current.href !== location.href) history.replaceState(history.state, '', current);
+  const launch = new URL(current);
+  launch.searchParams.set('qs', 'example');
+  launch.hash = 'quickstart';
+  query<HTMLAnchorElement>('[data-ux-id="inspect.specimen.start"]').href = launch.href;
   for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-lang]')) {
     const dest = new URL(current);
     dest.pathname = link.dataset.lang === 'zh' ? '/zh/' : '/';
@@ -71,11 +75,13 @@ menu(false);
 measureHeader();
 new ResizeObserver(measureHeader).observe(header);
 window.addEventListener('resize', measureHeader);
-window.addEventListener('hashchange', () => linkLanguages());
-linkLanguages();
+window.addEventListener('hashchange', () => syncDestinations());
+syncDestinations();
 const anchor = document.getElementById(url.hash.slice(1));
 if (anchor?.matches('main, section')) anchor.scrollIntoView({ behavior: 'instant' });
-if (lang === state.locale && url.searchParams.has('qs')) {
+if (url.hash === '#quickstart' && state.quickstartTab === 'example') {
+  query('#quickstart').focus({ preventScroll: true });
+} else if (lang === state.locale && url.searchParams.has('qs')) {
   // Native fragment navigation focuses the section after DOMContentLoaded.
   window.addEventListener('pageshow', () => {
     if (document.activeElement === anchor || document.activeElement === document.body) {
@@ -100,7 +106,7 @@ const range = query<HTMLInputElement>('.lens-range');
 const lens = query('[data-lens-stage]');
 function split(value: number) {
   range.valueAsNumber = value;
-  query('.lens-shell').classList.toggle('legacy-only', value === 0);
+  query('.lens-shell').classList.toggle('legacy-only', value < 50);
   range.setAttribute('aria-valuetext', `${value}%`);
   lens.style.setProperty('--split', `${value}%`);
   for (const preset of all('.lens-preset')) {
@@ -113,7 +119,7 @@ split(state.lensSplit);
 range.addEventListener('input', () => split(range.valueAsNumber));
 range.addEventListener('change', () => {
   state.lensSplit = range.valueAsNumber;
-  linkLanguages(true);
+  syncDestinations(true);
 });
 
 // Touch starts on the stage, not the range track: a vertical pan must never seek.
@@ -138,7 +144,7 @@ lens.addEventListener('pointerup', e => {
   if (gesture.direction !== 'pan') {
     state.lensSplit = position(e.clientX);
     split(state.lensSplit);
-    linkLanguages(true);
+    syncDestinations(true);
   }
   gesture = undefined;
 });
@@ -242,6 +248,6 @@ root.addEventListener('click', event => {
       break;
     default: return;
   }
-  linkLanguages(true);
+  syncDestinations(true);
 });
 bindMotion(root);

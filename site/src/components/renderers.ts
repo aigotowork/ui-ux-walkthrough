@@ -184,7 +184,7 @@ export function renderAtlas(state: AppState): string {
           <p>${mode.subtitle[state.locale]}</p>
           <ul class="atlas-bullets">${mode.highlights[state.locale].map(h => `<li>${h}</li>`).join('')}</ul>
         </div>
-        <a data-ux-id="inspect.specimen.start" class="btn btn-ghost btn-sm" href="#quickstart">${zh ? '本地启动 Atlas' : 'Start Atlas locally'} →</a>
+        <a data-ux-id="inspect.specimen.start" class="btn btn-ghost btn-sm" href="?qs=example#quickstart">${zh ? '本地启动 Atlas' : 'Start Atlas locally'} →</a>
       </div>
     </div>`;
 }
@@ -302,7 +302,7 @@ export function renderApp(state: AppState): string {
             <p class="section-desc">${t.lens_desc}</p>
           </div>
 
-          <div class="lens-shell reveal ${state.lensSplit === 0 ? 'legacy-only' : ''}">
+          <div class="lens-shell reveal ${state.lensSplit < 50 ? 'legacy-only' : ''}">
             <div class="lens-toolbar">
               <span>${t.lens_hint}</span>
               <div class="lens-presets">

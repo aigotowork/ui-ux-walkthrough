@@ -5,7 +5,7 @@
  */
 
 import { isMobile, copyText } from './ui.js';
-import { buildDomainIndex, searchDomain, guessDefaultDiffPair } from './domain.js';
+import { buildDomainIndex, searchDomain, guessDefaultDiffPair, describeFrame } from './domain.js';
 
 export class AtlasStore {
   constructor(data) {
@@ -123,11 +123,22 @@ export class AtlasStore {
 
   get currentFrames() { return this.currentTrace?.doc?.frames || []; }
 
+  get replay() {
+    const rows = this.currentFrames.map((fr, idx) => ({ fr, idx, desc: describeFrame(this.domain, fr, idx) }));
+    const problems = rows.filter(row => row.desc.isProblem);
+    const visible = this.onlyProblemFrames ? problems : rows;
+    const position = Math.max(0, visible.findIndex(row => row.idx === this.frameIdx));
+    return { visible, position, current: visible[position] ?? null, problemTotal: problems.length };
+  }
+
   get currentFrame() {
-    const frames = this.currentFrames;
-    if (!frames.length) return null;
-    if (this.frameIdx >= frames.length) this.frameIdx = 0;
-    return frames[this.frameIdx];
+    return this.replay.current?.fr ?? null;
+  }
+
+  stepFrame(direction) {
+    const { visible, position } = this.replay;
+    const neighbor = visible[position + direction];
+    if (neighbor) this.selectFrame(neighbor.idx);
   }
 
   get isFlowDetached() {
@@ -351,7 +362,7 @@ export class AtlasStore {
   }
 
   selectFrame(idx) {
-    if (idx < 0 || idx >= this.currentFrames.length) return;
+    if (!this.replay.visible.some(row => row.idx === idx)) return;
     this.frameIdx = idx;
     this.selectedSceneId = this.currentFrame?.scene_id || this.selectedSceneId;
     this.emit('all');
@@ -359,6 +370,9 @@ export class AtlasStore {
 
   toggleProblemFramesOnly() {
     this.onlyProblemFrames = !this.onlyProblemFrames;
+    const { current } = this.replay;
+    this.frameIdx = current?.idx ?? 0;
+    this.selectedSceneId = current?.fr.scene_id ?? null;
     this.emit('all');
   }
 

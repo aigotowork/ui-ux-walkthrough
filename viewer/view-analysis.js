@@ -4,7 +4,6 @@ import {
   Badge, PillBtn, KpiCard, EmptyStage, DetailsBox,
 } from './ui.js';
 import {
-  describeFrame,
   parseDiffScope,
   formatAssertionKey,
   summarizeDiffChange,
@@ -20,10 +19,10 @@ import {
 export function openFrameLightbox(store) {
   const f = store.currentFrame;
   if (!f?.image_path) return;
-  const frames = store.currentFrames;
+  const { visible, position } = store.replay;
   const findNeighbor = (dir) => {
-    for (let i = store.frameIdx + dir; i >= 0 && i < frames.length; i += dir) {
-      if (frames[i].image_path) return i;
+    for (let i = position + dir; i >= 0 && i < visible.length; i += dir) {
+      if (visible[i].fr.image_path) return visible[i].idx;
     }
     return -1;
   };
@@ -42,6 +41,30 @@ export function openFrameLightbox(store) {
   });
 }
 
+function replayImage(store, frame) {
+  const status = h('span', { role: 'status' }, `加载 ${frame.frame_id}…`);
+  const wrap = h('div', null, status);
+  const size = /^(\d+)x(\d+)$/.exec(frame.viewport);
+  function load() {
+    const image = h('img', { alt: frame.frame_id, onClick: () => openFrameLightbox(store) });
+    if (size) {
+      image.style.aspectRatio = `${size[1]} / ${size[2]}`;
+      image.style.width = `min(${size[1]}px, 100%, calc((100dvh - 300px) * ${size[1] / size[2]}))`;
+      image.style.objectFit = 'contain';
+    }
+    wrap.replaceChildren(status, image);
+    image.onload = () => status.remove();
+    image.onerror = () => {
+      if (!wrap.isConnected) return;
+      wrap.replaceChildren(EmptyStage(`${frame.frame_id} 截图加载失败`, frame.image_path,
+        PillBtn({ label: '重试', onClick: load })));
+    };
+    image.src = imgUrl(frame.image_path);
+  }
+  load();
+  return wrap;
+}
+
 export function renderJourneys(store) {
   const rail = document.querySelector('#journeysRail');
   const main = document.querySelector('#journeysMain');
@@ -54,7 +77,6 @@ export function renderJourneys(store) {
 
   const trace = store.currentTrace;
   const traceMeta = store.traceMetaMap.get(trace.run_id);
-  const frames = store.currentFrames;
   const f = store.currentFrame;
 
   const subTabBar = h(
@@ -125,6 +147,11 @@ export function renderJourneys(store) {
     return;
   }
 
+  if (!f) {
+    mount(main, EmptyStage('没有匹配的帧', '当前轨迹没有可显示的帧。', store.onlyProblemFrames &&
+      PillBtn({ label: '取消筛选', onClick: () => store.toggleProblemFramesOnly() })));
+    return;
+  }
   const resolved = trace.resolved?.[f.frame_id] || null;
   const rawCog = f.cognition_delta || f.situated_cognition || {};
   const cog = (store.resolvedMode ? resolved?.situated_cognition : rawCog) || {};
@@ -132,9 +159,7 @@ export function renderJourneys(store) {
   const via = store.actionsByUxId.get(f.via_ux_id);
   const sceneObj = store.byId.get(f.scene_id);
 
-  const frameDescs = frames.map((fr, idx) => ({ fr, idx, desc: describeFrame(store.domain, fr, idx) }));
-  const problemTotal = frameDescs.filter((x) => x.desc.isProblem).length;
-  const shownFrames = store.onlyProblemFrames ? frameDescs.filter((x) => x.desc.isProblem) : frameDescs;
+  const { visible: shownFrames, position, problemTotal } = store.replay;
 
   const dock = h(
     'div', { className: 'filmstrip-dock' },
@@ -149,15 +174,15 @@ export function renderJourneys(store) {
           onClick: () => store.goBackReturn(),
         }),
         h('strong', { style: { fontSize: '14px' } }, traceMeta?.displayTitle || trace.run_id),
-        Badge(`${store.frameIdx + 1} / ${frames.length}`),
+        Badge(`${position + 1} / ${shownFrames.length}`),
         Badge(FRICTION_LABEL[friction] || friction, friction === 'smooth' ? 'ok' : friction === 'hesitation' ? 'warn' : 'err')
       ),
       h(
         'div', { className: 'dock-actions-wrap' },
         h(
           'div', { className: 'dock-primary-actions' },
-          PillBtn({ label: '← 上一帧', disabled: store.frameIdx === 0, onClick: () => store.selectFrame(store.frameIdx - 1) }),
-          PillBtn({ label: '下一帧 →', disabled: store.frameIdx >= frames.length - 1, onClick: () => store.selectFrame(store.frameIdx + 1) }),
+          PillBtn({ label: '← 上一帧', disabled: position === 0, onClick: () => store.stepFrame(-1) }),
+          PillBtn({ label: '下一帧 →', disabled: position >= shownFrames.length - 1, onClick: () => store.stepFrame(1) }),
           problemTotal > 0 && PillBtn({
             label: `仅看阻滞 (${problemTotal})`,
             active: store.onlyProblemFrames,
@@ -201,7 +226,7 @@ export function renderJourneys(store) {
         'div', { className: 'shot-frame-outer' },
         h(
           'div', { className: 'shot-stage-wrap' },
-          h('img', { src: imgUrl(f.image_path), alt: f.frame_id, onClick: () => openFrameLightbox(store) }),
+          replayImage(store, f),
           f.focus_bbox && h('div', {
             className: 'focus-rect',
             style: {

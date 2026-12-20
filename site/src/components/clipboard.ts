@@ -38,6 +38,14 @@ class TextTransfer {
     return this.button.isConnected && transfers.get(this.button) === this && this.button.dataset.copy === this.text;
   }
 
+  refreshSelection() {
+    if (this.state !== 'selected') return;
+    const selection = window.getSelection();
+    const code = this.box.querySelector('pre code');
+    if (!selection || !code?.contains(selection.anchorNode) || !code.contains(selection.focusNode) ||
+        selection.toString() !== this.text || this.box.hidden) this.render('select');
+  }
+
   private select(canSelect: boolean) {
     const code = this.box.querySelector('pre code')!;
     code.textContent = this.text;
@@ -85,8 +93,15 @@ function transferFor(button: HTMLButtonElement, locale: Locale) {
 }
 
 export function prepareCopies(root: HTMLElement, locale: Locale) {
+  document.addEventListener('selectionchange', refreshSelections);
   for (const button of root.querySelectorAll<HTMLButtonElement>('button[data-action="copy-text"]')) {
     transferFor(button, locale);
+  }
+}
+
+function refreshSelections() {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-btn[data-state="selected"]')) {
+    transfers.get(button)?.refreshSelection();
   }
 }
 

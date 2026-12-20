@@ -128,6 +128,7 @@ async function journey(width, locale) {
     for (const [key, value] of [['Home', '0'], ['ArrowRight', '1'], ['End', '100'], ['ArrowLeft', '99']]) {
       await slider.press(key);
       assert.equal(await slider.inputValue(), value);
+      assert.equal(await find('.lens-evidence').isVisible(), Number(value) >= 50);
     }
     await find('.lens-preset[data-split="50"]').click();
     const box = await slider.boundingBox();
@@ -187,6 +188,13 @@ async function journey(width, locale) {
       const copied = await copy(page, 'quickstart', code);
       if (out && label === '1440-en') await writeFile(`${out}/${id}.sh`, copied);
       await noOverflow(id);
+      const launch = find('[data-ux-id="inspect.specimen.start"]');
+      const dest = new URL(await launch.getAttribute('href'));
+      assert.equal(dest.searchParams.get('qs'), 'example');
+      await launch.click();
+      await page.waitForURL(url => url.hash === '#quickstart' && url.searchParams.get('qs') === 'example');
+      await find('#term-example:visible').waitFor();
+      assert.match(await find('#quickstart .copy-btn:visible').getAttribute('data-copy'), /atlas --project-dir examples\/minimal --port 8790/);
     }
     await visit('license');
     await page.evaluate(() => window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
@@ -253,6 +261,8 @@ async function fallback(width, locale, denied) {
     });
     assert.equal(selected, expected, `${section}: incomplete selection`);
     assert.match(await panel.innerText(), locale === 'zh' ? /手动复制/ : /manually/i);
+    await page.evaluate(() => getSelection().removeAllRanges());
+    await panel.locator('.copy-btn[data-state="selected"]:visible').waitFor({state:'hidden'});
   };
   try {
     await page.route('**/*.webp', route => route.abort());

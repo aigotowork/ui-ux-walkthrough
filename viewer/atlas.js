@@ -283,8 +283,8 @@ document.addEventListener('keydown', (e) => {
   }
 
   if (store.mode === 'journeys' && store.journeysSubTab === 'replay') {
-    if (e.key === 'ArrowRight') { e.preventDefault(); store.selectFrame(store.frameIdx + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); store.selectFrame(store.frameIdx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); store.stepFrame(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); store.stepFrame(-1); }
   }
 });
 

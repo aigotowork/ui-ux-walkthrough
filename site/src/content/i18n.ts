@@ -502,16 +502,21 @@ ux-walkthrough ${commands.validate}`,
 python3 -m pip install 'PyYAML>=6,<7'
 
 link_skill() {
-  mkdir -p "$1"
-  if [ ! -e "$1/ui-ux-walkthrough" ] && [ ! -L "$1/ui-ux-walkthrough" ]; then
-    ln -s "$PWD" "$1/ui-ux-walkthrough"
+  mkdir -p "$1" || return 1
+  dest="$1/ui-ux-walkthrough"
+  if [ -L "$dest" ] && [ "$dest" -ef "$PWD" ]; then
+    return 0
   fi
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    echo "Conflict: $dest. Inspect and move it before retrying." >&2
+    return 1
+  fi
+  ln -s "$PWD" "$dest"
 }
 # OpenCode
-link_skill "$HOME/.config/opencode/skills"
+link_skill "$HOME/.config/opencode/skills" &&
 # Claude Code
-link_skill "$HOME/.claude/skills"
-
+link_skill "$HOME/.claude/skills" &&
 python3 scripts/ux.py ${commands.brief}`,
   },
 ];
