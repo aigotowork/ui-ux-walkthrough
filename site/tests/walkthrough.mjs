@@ -108,6 +108,9 @@ async function journey(width, locale) {
     if (await find('.mobile-menu-btn').isVisible()) {
       await find('.mobile-menu-btn').click();
       ok(await find('.mobile-drawer a[href*="github.com"]').isVisible(), 'drawer GitHub');
+      for (const selector of ['.site-header', '.mobile-drawer']) {
+        assert.equal(await find(selector).evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(250, 247, 242)');
+      }
       await page.keyboard.press('Escape');
       ok(await find('.mobile-menu-btn').evaluate(el => el === document.activeElement && el.getAttribute('aria-expanded') === 'false'), 'menu focus');
     }
