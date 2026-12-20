@@ -133,3 +133,7 @@ root?.addEventListener('click', (event) => {
 });
 
 render();
+if (window.location.hash) {
+  const anchor = document.querySelector(window.location.hash);
+  anchor?.scrollIntoView();
+}
