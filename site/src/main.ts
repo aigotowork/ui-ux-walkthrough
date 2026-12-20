@@ -14,14 +14,16 @@ function detectInitialLocale(): Locale {
 
 const state: AppState = {
   locale: detectInitialLocale(),
+  lensSplit: 52,
   cleanroomStep: 0,
-  attributionScope: 'control',
+  attributionScope: 'scene',
   atlasMode: 'map',
   quickstartTab: 'example',
   mobileMenuOpen: false,
 };
 
 const root = document.getElementById('app');
+let revealObserver: IntersectionObserver | null = null;
 
 function syncDocumentMeta(): void {
   document.documentElement.lang = state.locale === 'zh' ? 'zh-CN' : 'en';
@@ -31,10 +33,96 @@ function syncDocumentMeta(): void {
       : 'ui-ux-walkthrough — See like a user. Prove with state frames. Fix at the root.';
 }
 
+function observeReveals(): void {
+  revealObserver?.disconnect();
+  const els = document.querySelectorAll<HTMLElement>('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver?.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+  els.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add('is-visible');
+    } else {
+      revealObserver?.observe(el);
+    }
+  });
+}
+
+function bindHeroTilt(): void {
+  const stage = document.querySelector<HTMLElement>('[data-tilt-stage]');
+  const target = document.querySelector<HTMLElement>('[data-tilt-target]');
+  if (!stage || !target) return;
+  stage.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    target.style.setProperty('--rx', `${(-ny * 6).toFixed(2)}deg`);
+    target.style.setProperty('--ry', `${(nx * 7).toFixed(2)}deg`);
+  });
+  stage.addEventListener('pointerleave', () => {
+    target.style.setProperty('--rx', '0deg');
+    target.style.setProperty('--ry', '0deg');
+  });
+}
+
+function bindLensDrag(): void {
+  const stage = document.querySelector<HTMLElement>('[data-lens-stage]');
+  if (!stage) return;
+  let dragging = false;
+  const update = (clientX: number): void => {
+    const r = stage.getBoundingClientRect();
+    const pct = Math.max(8, Math.min(92, ((clientX - r.left) / r.width) * 100));
+    state.lensSplit = Math.round(pct);
+    stage.style.setProperty('--split', `${state.lensSplit}%`);
+  };
+  stage.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    stage.setPointerCapture(e.pointerId);
+    update(e.clientX);
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (dragging) update(e.clientX);
+  });
+  const stop = (): void => { dragging = false; };
+  stage.addEventListener('pointerup', stop);
+  stage.addEventListener('pointercancel', stop);
+}
+
+function bindMagnetic(): void {
+  document.querySelectorAll<HTMLElement>('.magnetic').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.14;
+      el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
 function render(): void {
   if (!root) return;
   syncDocumentMeta();
   root.innerHTML = renderApp(state);
+  observeReveals();
+  bindHeroTilt();
+  bindLensDrag();
+  bindMagnetic();
 }
 
 async function copyToClipboard(text: string, btn: HTMLButtonElement): Promise<void> {
@@ -61,6 +149,24 @@ async function copyToClipboard(text: string, btn: HTMLButtonElement): Promise<vo
   }, 1800);
 }
 
+// Ambient pointer spotlight & scroll progress
+window.addEventListener(
+  'pointermove',
+  (e) => {
+    document.documentElement.style.setProperty('--mx', `${e.clientX}px`);
+    document.documentElement.style.setProperty('--my', `${e.clientY}px`);
+    document.documentElement.style.setProperty('--cursor-on', '1');
+  },
+  { passive: true }
+);
+
+const syncScrollProgress = (): void => {
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+  document.documentElement.style.setProperty('--scroll-pct', `${pct.toFixed(2)}%`);
+};
+window.addEventListener('scroll', syncScrollProgress, { passive: true });
+
 root?.addEventListener('click', (event) => {
   const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-action]');
   if (!target) return;
@@ -85,6 +191,15 @@ root?.addEventListener('click', (event) => {
   if (action === 'close-menu') {
     if (state.mobileMenuOpen) {
       state.mobileMenuOpen = false;
+      render();
+    }
+    return;
+  }
+
+  if (action === 'set-lens') {
+    const split = Number(target.dataset.split);
+    if (!Number.isNaN(split)) {
+      state.lensSplit = split;
       render();
     }
     return;
@@ -133,6 +248,7 @@ root?.addEventListener('click', (event) => {
 });
 
 render();
+syncScrollProgress();
 if (window.location.hash) {
   const anchor = document.querySelector(window.location.hash);
   anchor?.scrollIntoView();

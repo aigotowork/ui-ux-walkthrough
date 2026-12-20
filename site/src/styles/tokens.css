@@ -1,39 +1,39 @@
 :root {
-  --bg-0: #050811;
-  --bg-1: #090F1D;
-  --bg-2: #0F172A;
-  --surface: rgba(13, 20, 36, 0.72);
-  --surface-strong: rgba(15, 23, 42, 0.92);
-  --surface-hover: rgba(22, 33, 58, 0.85);
+  --paper: #FAF7F2;
+  --paper-pure: #FFFFFF;
+  --paper-tint: #F4EFE6;
+  --paper-soft: rgba(255, 255, 255, 0.78);
 
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-mid: rgba(148, 163, 184, 0.24);
-  --border-accent: rgba(56, 189, 248, 0.42);
+  --ink-1: #0F172A;
+  --ink-2: #334155;
+  --ink-3: #64748B;
+  --ink-4: #94A3B8;
 
-  --text-1: #F8FAFC;
-  --text-2: #CBD5E1;
-  --text-3: #8FA3BF;
-  --text-4: #64748B;
+  --line: rgba(15, 23, 42, 0.10);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --line-accent: rgba(37, 99, 235, 0.34);
 
-  --cyan: #38BDF8;
-  --indigo: #6366F1;
-  --violet: #C084FC;
-  --amber: #F59E0B;
-  --emerald: #34D399;
-  --rose: #FB7185;
+  --cobalt: #2563EB;
+  --cobalt-soft: rgba(37, 99, 235, 0.08);
+  --teal: #0D9488;
+  --teal-soft: rgba(13, 148, 136, 0.09);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.10);
+  --coral: #E11D48;
+  --coral-soft: rgba(225, 29, 72, 0.09);
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.10);
 
-  --grad-optical: linear-gradient(125deg, #38BDF8 0%, #818CF8 52%, #C084FC 100%);
-  --grad-text: linear-gradient(115deg, #FFFFFF 0%, #E2E8F0 58%, #BAE6FD 100%);
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-
-  --shadow-card: 0 24px 64px -24px rgba(2, 6, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-glow-cyan: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 18px 42px -16px rgba(56, 189, 248, 0.35);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-hair: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -18px rgba(15, 23, 42, 0.12);
+  --shadow-float: 0 16px 40px -20px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
