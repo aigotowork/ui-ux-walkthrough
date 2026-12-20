@@ -1,0 +1,110 @@
+/* UX Atlas v5 — Light-First Semantic Design Tokens (Single Source of Color Truth) */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-void: #eef2f6;
+  --bg-canvas: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-hover: #e8eef5;
+  --bg-glass: rgba(255, 255, 255, 0.90);
+  --bg-cluster: rgba(255, 255, 255, 0.72);
+  --stage-bg: #e5ebf2;
+  --thumb-bg: #dce3ec;
+
+  /* Borders */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #0284c7;
+
+  /* Typography */
+  --text: #0f172a;
+  --text-sec: #475569;
+  --text-muted: #64748b;
+  --text-on-solid: #ffffff;
+  --text-on-warn: #451a03;
+
+  /* Semantic Palette: Base / Text / Soft / Border */
+  --accent: #0284c7;
+  --accent-text: #0369a1;
+  --accent-soft: #e0f2fe;
+  --accent-border: #7dd3fc;
+  --accent-ring: rgba(2, 132, 199, 0.18);
+
+  --ok: #059669;
+  --ok-text: #047857;
+  --ok-soft: #d1fae5;
+  --ok-border: #6ee7b7;
+
+  --warn: #d97706;
+  --warn-text: #b45309;
+  --warn-soft: #fef3c7;
+  --warn-border: #fcd34d;
+  --warn-ring: rgba(217, 119, 6, 0.24);
+
+  --mismatch: #ea580c;
+  --mismatch-text: #c2410c;
+  --mismatch-soft: #ffedd5;
+  --mismatch-border: #fdba74;
+
+  --err: #e11d48;
+  --err-text: #be123c;
+  --err-soft: #ffe4e6;
+  --err-border: #fda4af;
+
+  --violet: #7c3aed;
+  --violet-text: #6d28d9;
+  --violet-soft: #ede9fe;
+  --violet-border: #c4b5fd;
+
+  /* Map SVG Edges & Dot Grid */
+  --grid-dot: rgba(100, 116, 139, 0.22);
+  --edge-dim: #94a3b8;
+  --edge-out: #0284c7;
+  --edge-in: #059669;
+  --edge-err: #e11d48;
+  --edge-flow: #d97706;
+  --edge-trace: #7c3aed;
+  --edge-label-bg: #ffffff;
+  --edge-label-border: #7dd3fc;
+  --edge-label-text: #0369a1;
+
+  /* Overlays & Lightbox (Dedicated Dark Inspection Canvas) */
+  --spotlight-veil: rgba(15, 23, 42, 0.42);
+  --focus-veil: rgba(15, 23, 42, 0.26);
+  --tag-overlay-bg: rgba(15, 23, 42, 0.78);
+  --tag-overlay-text: #f8fafc;
+  --modal-veil: rgba(15, 23, 42, 0.45);
+  --lb-bg: rgba(15, 23, 42, 0.94);
+  --lb-bar: #1e293b;
+  --lb-border: rgba(148, 163, 184, 0.22);
+  --lb-text: #f8fafc;
+  --lb-text-sec: #cbd5e1;
+
+  /* Global Heatmap Overlay */
+  --heat-ring: rgba(225, 29, 72, 0.20);
+  --heat-warn-ring: rgba(217, 119, 6, 0.22);
+
+  /* Guide Banner */
+  --guide-bg: linear-gradient(90deg, #eff6ff, #f0f9ff);
+  --guide-border: #bae6fd;
+
+  /* Scrollbar */
+  --scroll-thumb: rgba(100, 116, 139, 0.28);
+  --scroll-thumb-hover: rgba(100, 116, 139, 0.48);
+
+  /* Geometry & Elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+  --shadow-stage: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /* Fonts */
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+}

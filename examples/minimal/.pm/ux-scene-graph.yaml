@@ -1,0 +1,119 @@
+version: 2
+schema: ui-scene-graph/v2
+app_name: "Demo Workspace"
+app_url: "http://127.0.0.1:8080/"
+data_snapshot: "48 sample items across 4 collections"
+
+guide_flows:
+  - id: quick_inspect
+    title: "Quick Inspect & Copy Config"
+    goal: "Open an item from the gallery, inspect its parameters, and copy the CLI command."
+    steps: [gallery_home, item_detail, item_detail.meta_panel]
+
+scenes:
+  - id: gallery_home
+    name: "Gallery Home"
+    kind: primary_scene
+    depth: 0
+    parent_id: null
+    status: audited
+    patterns: [card_grid]
+    hosts_needs:
+      - id: browse_items
+        role: primary
+        summary: "Scan items quickly and jump into details."
+    components:
+      - id: filter_bar
+        name: "Top Filter Bar"
+        role: toolbar
+        prominence: secondary
+        bbox: [0.04, 0.04, 0.92, 0.10]
+        affordances:
+          - ux_id: gallery_home.filter_bar.search
+            label: "Search items"
+            action_type: filter_view
+            disclosure: always_visible
+            shortcut: "/"
+      - id: item_grid
+        name: "Item Grid"
+        role: content_hero
+        prominence: primary
+        bbox: [0.04, 0.18, 0.92, 0.76]
+        affordances:
+          - ux_id: gallery_home.item_grid.open_card
+            label: "Open item detail"
+            action_type: navigate
+            disclosure: always_visible
+            leads_to: item_detail
+
+  - id: item_detail
+    name: "Item Detail"
+    kind: primary_scene
+    depth: 1
+    parent_id: gallery_home
+    entry_trigger: "Click item card"
+    status: audited
+    patterns: [inline_disclosure]
+    hosts_needs:
+      - id: inspect_params
+        role: primary
+        summary: "Verify item metadata and copy reproducible parameters."
+    components:
+      - id: header_actions
+        name: "Detail Header Actions"
+        role: navigation
+        prominence: secondary
+        bbox: [0.04, 0.04, 0.92, 0.10]
+        affordances:
+          - ux_id: item_detail.header_actions.back
+            label: "Back to gallery"
+            action_type: navigate
+            disclosure: always_visible
+            leads_to: gallery_home
+      - id: meta_toggle
+        name: "Metadata Disclosure Trigger"
+        role: inspector
+        prominence: primary
+        bbox: [0.64, 0.18, 0.32, 0.12]
+        affordances:
+          - ux_id: item_detail.meta_toggle.expand
+            label: "Expand metadata"
+            action_type: disclose
+            disclosure: always_visible
+            leads_to: item_detail.meta_panel
+
+  - id: item_detail.meta_panel
+    name: "Metadata Panel"
+    kind: inline_disclosure
+    depth: 2
+    parent_id: item_detail
+    entry_trigger: "Expand metadata"
+    status: audited
+    patterns: [inline_disclosure]
+    hosts_needs:
+      - id: copy_cli
+        role: secondary
+        summary: "Read human-friendly parameters and copy the CLI command in one click."
+    components:
+      - id: meta_body
+        name: "Metadata Body"
+        role: inspector
+        prominence: primary
+        bbox: [0.64, 0.30, 0.32, 0.56]
+        affordances:
+          - ux_id: item_detail.meta_panel.meta_body.copy_cli
+            label: "Copy CLI"
+            action_type: copy_export
+            disclosure: inline_disclosure
+
+transitions:
+  - from: gallery_home
+    to: item_detail
+    trigger: "Open item card"
+    via_ux_id: gallery_home.item_grid.open_card
+    reversible: true
+  - from: item_detail
+    to: item_detail.meta_panel
+    trigger: "Expand metadata"
+    via_ux_id: item_detail.meta_toggle.expand
+    reversible: true

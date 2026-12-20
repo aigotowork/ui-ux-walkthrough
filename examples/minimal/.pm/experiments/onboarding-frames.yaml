@@ -1,0 +1,63 @@
+version: 1
+schema: ui-journey-trace/v4
+run_id: onboarding-demo
+title: "Onboarding & Metadata Copy Walkthrough"
+app_url: "http://127.0.0.1:8080/"
+ontology_ref: ".pm/ux-scene-graph.yaml"
+
+frames:
+  - frame_id: F-01
+    frame_type: keyframe
+    scene_id: gallery_home
+    viewport: "1440x900"
+    image_path: "screens/f01-gallery.png"
+    runtime_state:
+      filter: "all"
+    situated_cognition:
+      essence_need: "Scan available items and pick one to inspect."
+      expectation: "Grid loads cleanly with clear card titles and search shortcut."
+      friction_delta: smooth
+      next_intent: "Open first item card."
+    assertions:
+      card_grid.1__clear_empty_or_loaded: true
+
+  - frame_id: F-02
+    frame_type: keyframe
+    scene_id: item_detail
+    from_frame_id: F-01
+    via_ux_id: gallery_home.item_grid.open_card
+    viewport: "1440x900"
+    image_path: "screens/f02-detail.png"
+    runtime_state:
+      meta_panel: "collapsed"
+    situated_cognition:
+      essence_need: "Inspect item details and locate reproducible CLI command."
+      expectation: "Detail page loads with clear metadata disclosure trigger."
+      friction_delta: smooth
+      next_intent: "Expand metadata panel."
+
+  - frame_id: F-03
+    frame_type: delta
+    base_frame_id: F-02
+    from_frame_id: F-02
+    scene_id: item_detail.meta_panel
+    viewport: "1440x900"
+    focus_scope: "item_detail.meta_panel"
+    image_path: "screens/f03-meta-panel.png"
+    via_ux_id: item_detail.meta_toggle.expand
+    friction_target:
+      scope: component
+      component_id: meta_body
+    visual_delta:
+      added:
+        raw_json_box: "Raw JSON dumped inside fixed-height scrollable box without a one-click copy button."
+    cognition_delta:
+      expectation: "Readable key-value summary with a single click to copy the CLI command."
+      friction_delta: mismatch
+      next_intent: "Manually select text inside nested scroll area to copy CLI."
+    ontology_diff:
+      violated_invariants: ["inline_disclosure.1", "inline_disclosure.2"]
+      missing_affordances: ["item_detail.meta_panel.meta_body.copy_cli"]
+    assertions:
+      inline_disclosure.1__human_readable: false
+      inline_disclosure.2__no_nested_scroll: false

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ui-ux-walkthrough"
+version = "4.2.0"
+description = "See like a user. Prove with state frames. Fix at the root. Interaction Ontology, Differential StateFrames (I/P/T), Clean-Room UX Walkthrough CLI & Interactive UX Atlas."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "aigotowork", email = "long@aigotowork.work" }
+]
+keywords = [
+  "ux",
+  "ui-testing",
+  "walkthrough",
+  "interaction-ontology",
+  "state-frames",
+  "ux-atlas",
+  "ai-agent-skill",
+  "clean-room-audit"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Intended Audience :: Developers",
+  "License :: Other/Proprietary License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: User Interfaces"
+]
+dependencies = [
+  "PyYAML>=6.0,<7.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/aigotowork/ui-ux-walkthrough"
+Repository = "https://github.com/aigotowork/ui-ux-walkthrough"
+Issues = "https://github.com/aigotowork/ui-ux-walkthrough/issues"
+
+[project.scripts]
+ux-walkthrough = "ui_ux_walkthrough.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ui_ux_walkthrough*"]

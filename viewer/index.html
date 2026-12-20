@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UX Atlas — 产品交互活地图</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-lens="guide" data-mode="map">
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <img class="brand-mark" src="/logo-mark.svg" alt="" aria-hidden="true" />
+          <div class="brand-text">
+            <span class="brand-title" id="appTitle">UX Atlas</span>
+            <span class="brand-sub audit-only" id="appSnapshot"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="主工作模式">
+        <button class="mode-tab active" data-mode="map" role="tab" aria-selected="true" title="产品全局交互地图 (1)">
+          <span class="tab-idx">1</span><span>产品地图</span>
+        </button>
+        <button class="mode-tab" data-mode="studio" role="tab" aria-selected="false" title="页面实景交互与任务导览 (2)">
+          <span class="tab-idx">2</span><span>实景与导览</span>
+        </button>
+        <button class="mode-tab" data-mode="journeys" role="tab" aria-selected="false" title="真实走查体验回放 (3)">
+          <span class="tab-idx">3</span><span>体验轨迹</span>
+        </button>
+        <button class="mode-tab audit-only" data-mode="audit" role="tab" aria-selected="false" title="架构体检与跨版本语义对照 (4)">
+          <span class="tab-idx">4</span><span>对照与体检</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="lens-pill" role="group" aria-label="视角切换">
+          <button class="lens-btn active" data-lens="guide" title="面向产品理解与新用户导览 ([)">体验导览</button>
+          <button class="lens-btn" data-lens="audit" title="面向产品/设计/研发的架构审查 (])">架构审查</button>
+        </div>
+        <button class="coverage-chip audit-only" id="coveragePill" data-action="go-audit" title="点击进入架构体检">
+          <span class="dot"></span>
+          <span id="coverageText">--</span>
+        </button>
+        <button class="icon-btn" id="btnHelp" title="快捷键与使用说明 (?)" aria-label="快捷键帮助">?</button>
+        <button class="icon-btn" id="btnReload" title="重新加载图谱与轨迹数据 (R)" aria-label="重新加载">↻</button>
+      </div>
+    </header>
+
+    <!-- Guided Walkthrough Banner (Only when a GuideFlow is active) -->
+    <div class="guide-banner hidden" id="guideBanner"></div>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace">
+      <!-- Mode 1: Spatial Product Map -->
+      <section class="mode-pane active" id="paneMap" aria-label="产品交互活地图">
+        <div class="map-layout">
+          <div class="map-stage" id="mapStage">
+            <!-- Floating Map Toolbar -->
+            <div class="floating-bar map-controls" id="mapControls"></div>
+            <!-- Floating Search & Flow Drawer / Overlay on Map -->
+            <div class="floating-panel map-sidebar" id="mapSidebar"></div>
+            <!-- Pan & Zoom / Hierarchical Spatial Canvas -->
+            <div class="map-viewport" id="mapViewport">
+              <div class="map-canvas" id="mapCanvas">
+                <svg class="map-edges" id="mapEdges" aria-hidden="true"></svg>
+                <div class="map-clusters" id="mapClusters"></div>
+              </div>
+            </div>
+            <!-- Bottom Hint -->
+            <div class="map-legend" id="mapLegend"></div>
+          </div>
+          <aside class="inspector-dock" id="mapInspector" aria-label="场景详情面板"></aside>
+        </div>
+      </section>
+
+      <!-- Mode 2: Studio & Hotspots (Guided Demo + Scene Anatomy) -->
+      <section class="mode-pane hidden" id="paneStudio" aria-label="页面实景与交互解剖">
+        <div class="studio-layout">
+          <aside class="studio-rail" id="studioRail" aria-label="场景目录与任务列表"></aside>
+          <div class="studio-main" id="studioMain"></div>
+          <aside class="inspector-dock" id="studioInspector" aria-label="交互要素详情"></aside>
+        </div>
+      </section>
+
+      <!-- Mode 3: Journeys (I/P/T StateFrame Replay) -->
+      <section class="mode-pane hidden" id="paneJourneys" aria-label="体验轨迹回放">
+        <div class="journeys-layout">
+          <aside class="journeys-rail" id="journeysRail" aria-label="走查轨迹列表"></aside>
+          <div class="journeys-main" id="journeysMain"></div>
+        </div>
+      </section>
+
+      <!-- Mode 4: Audit & Semantic Diff (Audit Lens) -->
+      <section class="mode-pane hidden" id="paneAudit" aria-label="语义对照与架构体检">
+        <div class="audit-layout" id="auditLayout"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="全屏看图">
+    <div class="lightbox-bar">
+      <div class="lightbox-meta">
+        <span class="lightbox-title" id="lightboxCaption"></span>
+        <span class="lightbox-sub" id="lightboxSub"></span>
+      </div>
+      <div class="lightbox-actions">
+        <button class="pill-btn" id="lbActual" title="切换 1:1 原始像素尺寸">1:1 原图</button>
+        <button class="pill-btn hidden" id="lbPrev" title="上一张 (←)">← 上一张</button>
+        <button class="pill-btn hidden" id="lbNext" title="下一张 (→)">下一张 →</button>
+        <button class="icon-btn" id="lbClose" title="关闭 (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <div class="shot-stage-wrap" id="lightboxWrap">
+        <img id="lightboxImg" alt="全屏预览" />
+        <div class="lightbox-focus hidden" id="lightboxFocus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-label="快捷键与图例">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>快捷键与界面说明</strong>
+        <button class="icon-btn" id="btnCloseHelp" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="helpBody"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/atlas.js"></script>
+</body>
+</html>
