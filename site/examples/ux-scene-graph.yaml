@@ -1,0 +1,64 @@
+version: 2
+schema: ui-scene-graph/v2
+app_name: Attribution demo
+app_url: https://example.invalid/
+data_snapshot: Synthetic examples, not product observations
+scenes:
+  - id: canvas_workspace
+    name: Canvas workspace
+    kind: primary_scene
+    depth: 0
+    parent_id: null
+    status: unvisited
+    patterns: [canvas_workspace]
+    hosts_needs:
+      - {id: inspect_node, role: primary, summary: Inspect a selected node at any zoom level.}
+    components:
+      - id: node_actions
+        name: Node actions
+        role: toolbar
+        prominence: primary
+        bbox: [0.35, 0.18, 0.60, 0.06]
+        affordances:
+          - ux_id: canvas_workspace.node_actions.details
+            label: Run details
+            action_type: navigate
+            disclosure: always_visible
+            leads_to: run_detail
+      - id: hud
+        name: Zoom controls
+        role: toolbar
+        prominence: secondary
+        bbox: [0.62, 0.04, 0.33, 0.06]
+        affordances:
+          - ux_id: canvas_workspace.hud.fit
+            label: Fit view
+            action_type: filter_view
+            disclosure: always_visible
+  - id: run_detail
+    name: Run details
+    kind: primary_scene
+    depth: 1
+    parent_id: canvas_workspace
+    entry_trigger: Open run details
+    status: unvisited
+    patterns: [inline_disclosure]
+    hosts_needs:
+      - {id: reproduce, role: primary, summary: Read parameters and copy the command.}
+    components:
+      - id: meta_disclosure
+        name: Run metadata
+        role: inspector
+        prominence: primary
+        bbox: [0.05, 0.2, 0.9, 0.7]
+        affordances:
+          - ux_id: run_detail.meta_disclosure.copy_cli
+            label: Copy CLI
+            action_type: copy_export
+            disclosure: inline_disclosure
+transitions:
+  - from: canvas_workspace
+    to: run_detail
+    trigger: Open run details
+    via_ux_id: canvas_workspace.node_actions.details
+    reversible: true

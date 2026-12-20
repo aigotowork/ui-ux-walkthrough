@@ -6,8 +6,9 @@
 
   --ink-1: #0F172A;
   --ink-2: #334155;
-  --ink-3: #64748B;
-  --ink-4: #94A3B8;
+  --ink-3: #475569;
+  --header-height: 65px;
+  --target: 44px;
 
   --line: rgba(15, 23, 42, 0.10);
   --line-strong: rgba(15, 23, 42, 0.18);
@@ -15,16 +16,21 @@
 
   --cobalt: #2563EB;
   --cobalt-soft: rgba(37, 99, 235, 0.08);
-  --teal: #0D9488;
-  --teal-soft: rgba(13, 148, 136, 0.09);
-  --amber: #D97706;
+  --teal: #0F726B;
+  --cobalt-ink: #174BC0;
+  --terminal: #111827;
+  --terminal-ink: #E2E8F0;
+  --terminal-muted: #B6C3D6;
+  --terminal-success: #6EE7B7;
+  --terminal-error: #FDA4AF;
+  --amber: #924509;
   --amber-soft: rgba(217, 119, 6, 0.10);
-  --coral: #E11D48;
+  --coral: #B7133D;
   --coral-soft: rgba(225, 29, 72, 0.09);
-  --emerald: #059669;
+  --emerald: #047354;
   --emerald-soft: rgba(5, 150, 105, 0.10);
 
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC Variable', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 

@@ -19,9 +19,8 @@ export interface AttributionCase {
   summary: Record<Locale, string>;
   friction: 'hesitation' | 'mismatch' | 'frustrated';
   targetPath: string;
-  hotspot: { x: number; y: number; w: number; h: number; label: string };
-  secondaryHotspot?: { x: number; y: number; w: number; h: number; label: string };
   yaml: string;
+  excerpt: string;
   assertions: AttributionAssertion[];
   fixHint: Record<Locale, string>;
 }

@@ -1,11 +1,17 @@
 import type {
   AtlasModeSpec,
   AttributionCase,
+  AtlasModeId,
   CleanroomStage,
   CliCommand,
   Locale,
   QuickstartTab,
 } from './types.ts';
+
+export const routes = {
+  map: '#mode=map', studio: '#mode=studio',
+  issues: '#mode=journeys&tab=issues', diff: '#mode=audit&tab=diff',
+} as const satisfies Record<AtlasModeId, string>;
 
 export const COPY: Record<Locale, Record<string, string>> = {
   en: {
@@ -16,13 +22,13 @@ export const COPY: Record<Locale, Record<string, string>> = {
     nav_start: 'Quick Start',
     nav_license: 'License',
     github: 'GitHub',
-    kicker: 'v4.2 · Methodology + CLI + Agent Skill + Atlas',
+    kicker: 'v4.2 · CLI · Agent Skill · UX Atlas',
     hero_l1: 'See like a user.',
     hero_l2: 'Prove with state frames.',
     hero_l3: 'Fix at the root.',
     hero_sub:
-      'Replace subjective screenshots and brittle click-scripts with a Static Interaction Ontology, Differential I/P/T StateFrames, and an Interactive UX Atlas.',
-    cta_start: 'Start in 60s',
+      'A click test can pass while a toolbar covers the button. Record what changed, identify the controls involved, and verify the fix in UX Atlas.',
+    cta_start: 'Quick start',
     cta_github: 'View on GitHub',
     hero_caption: 'Ontology -> I-Frame -> P-Frame -> Root Fix',
     sig_entry: 'Entry',
@@ -44,13 +50,11 @@ export const COPY: Record<Locale, Record<string, string>> = {
 
     lens_eyebrow: '01 · INTERACTIVE X-RAY LENS',
     lens_title: 'Drag the lens. See what green E2E tests miss.',
-    lens_desc: 'Slide across the live UI specimen to contrast vague review notes against verifiable StateFrame evidence.',
+    lens_desc: 'Compare two reviews of the same simulated mobile screen. The test clicks the button. Can a person tap it?',
     lens_hint: 'Drag handle or click preset',
-    lens_p_legacy: 'Traditional',
-    lens_p_split: '50 / 50 Split',
-    lens_p_xray: 'Walkthrough X-Ray',
-    lens_xray_badge: 'ui-ux-walkthrough · StateFrame X-Ray',
-    lens_legacy_badge: 'Traditional Review + E2E Script',
+    lens_p_legacy: 'E2E',
+    lens_p_split: '50 / 50',
+    lens_p_xray: 'X-Ray',
     lens_xray_h: 'Pinpointed, machine-verifiable evidence',
     lens_xray_1: 'Exact <code>friction_target</code> binds the colliding components.',
     lens_xray_2: 'Positive boolean invariant flips to <code>false</code> at 390px.',
@@ -59,14 +63,13 @@ export const COPY: Record<Locale, Record<string, string>> = {
     lens_legacy_1: 'DOM click succeeds on an 8px-occluded button — CI stays green.',
     lens_legacy_2: 'Dead PNG screenshots pile up with "feels cramped" comments.',
     lens_legacy_3: 'Engineers guess which component broke and patch symptoms.',
-    lens_sticky: '"Looks slightly off on mobile?"',
     lens_e2e: '✓ 42/42 E2E clicks passed',
 
     pin_eyebrow: '02 · TACTILE STATEFRAME PINBOARD',
-    pin_title: 'Click a live pin. Inspect 3-level attribution.',
-    pin_desc: 'Every non-smooth frame binds an explicit friction_target validated by ux.py validate — zero guesswork.',
-    pin_chrome: 'canvas_workspace · 1440×900 & 390×844',
-    pin_yaml_head: 'StateFrame Contract (YAML)',
+    pin_title: 'Where does the problem start?',
+    pin_desc: 'Choose a control, component or scene. Each demo shows an excerpt. Copy the full trace and validate it against site/examples/ux-scene-graph.yaml.',
+    pin_chrome: 'Demo · 1440×900 / 390×844',
+    pin_yaml_head: 'StateFrame excerpt (YAML)',
     pin_assertions: 'Positive Boolean Assertions',
     pin_fix_label: 'Root-Cause Fix',
     copy_btn: 'Copy',
@@ -78,11 +81,11 @@ export const COPY: Record<Locale, Record<string, string>> = {
 
     atlas_eyebrow: '04 · INTERACTIVE UX ATLAS',
     atlas_title: 'One zero-build workbench. Four operational lenses.',
-    atlas_desc: 'Run ux.py atlas to inspect living product topology, annotated hotspots, global issues, and semantic diffs.',
+    atlas_desc: 'These are previews. Start the local Atlas with the minimal example first. Diff requires two traces covering the same scene, viewport and focus.',
 
     qs_eyebrow: '05 · QUICK START & CLI INDEX',
-    qs_title: 'Run the minimal example in 60 seconds.',
-    qs_desc: 'Works standalone via Python CLI or drops into OpenCode and Claude Code as a native Agent Skill.',
+    qs_title: 'Run your first walkthrough.',
+    qs_desc: 'Clone the repository and open its root in a POSIX shell. Each example sets up a Python 3.10+ virtual environment with pip and PyYAML.',
 
     lic_eyebrow: '06 · OPEN FOR NONCOMMERCIAL USE',
     lic_title: 'PolyForm Noncommercial License 1.0.0',
@@ -95,8 +98,8 @@ export const COPY: Record<Locale, Record<string, string>> = {
     lic_cta_contact: 'Request Commercial License',
 
     footer_tagline: 'See like a user. Prove with state frames. Fix at the root.',
-    footer_docs: 'Architecture',
-    footer_skill: 'SKILL.md',
+    footer_docs: 'Architecture · 中文',
+    footer_skill: 'SKILL.md · 中文',
     footer_changelog: 'Changelog',
     footer_repo: 'Repository',
   },
@@ -108,13 +111,13 @@ export const COPY: Record<Locale, Record<string, string>> = {
     nav_start: '快速开始',
     nav_license: '许可协议',
     github: 'GitHub',
-    kicker: 'v4.2 · 方法论 · CLI · Agent Skill · Atlas',
+    kicker: 'v4.2 · CLI · Agent Skill · UX Atlas',
     hero_l1: '以用户之眼发现，',
     hero_l2: '以状态帧为证，',
     hero_l3: '从根因重构体验。',
     hero_sub:
-      '告别主观观后感、死截图与脆弱的点击脚本。用静态交互本体、差分 I/P/T 状态帧与交互式 UX Atlas，让每次体验评审都可验证、可归因、可复测。',
-    cta_start: '60 秒快速体验',
+      '点击测试通过，用户却可能点不到被工具栏挡住的按钮。用状态帧记录变化，定位相关控件，再用 UX Atlas 核验修复效果。',
+    cta_start: '快速开始',
     cta_github: '查看 GitHub',
     hero_caption: '静态本体 -> 基准帧 -> 增量帧 -> 根因修复',
     sig_entry: '入口',
@@ -135,14 +138,12 @@ export const COPY: Record<Locale, Record<string, string>> = {
     l4_n: '地图 · 热区 · 问题 · Diff',
 
     lens_eyebrow: '01 · 交互式透视镜',
-    lens_title: '拖动光学分镜，看清 E2E 全绿却卡死用户的真相。',
-    lens_desc: '左右滑动对比「传统主观评审」与「ui-ux-walkthrough 状态帧透视」的差距。',
+    lens_title: '拖动分镜，看看点击测试漏掉了什么。',
+    lens_desc: '对比同一模拟移动界面的两种评审结果。脚本点到了按钮，用户也能点到吗？',
     lens_hint: '拖动滑块或点选预设',
     lens_p_legacy: '传统评审',
-    lens_p_split: '50 / 50 对比',
+    lens_p_split: '50 / 50',
     lens_p_xray: '状态帧透视',
-    lens_xray_badge: 'ui-ux-walkthrough · 状态帧透视',
-    lens_legacy_badge: '传统评审 + E2E 脚本',
     lens_xray_h: '精确归因、机器可验证的体验证据',
     lens_xray_1: '显式 <code>friction_target</code> 锁定发生碰撞的两个组件。',
     lens_xray_2: '正向布尔断言在 390px 视口明确翻转为 <code>false</code>。',
@@ -151,14 +152,13 @@ export const COPY: Record<Locale, Record<string, string>> = {
     lens_legacy_1: '按钮被遮挡 8px 时 DOM 点击仍成功，CI 误报全绿。',
     lens_legacy_2: '死截图配一句“移动端有点挤”，无法定位也无法回归。',
     lens_legacy_3: '研发靠猜打补丁，修好一处又引发新退化。',
-    lens_sticky: '“移动端这里看着有点挤？”',
     lens_e2e: '✓ 42/42 E2E 点击全部通过',
 
     pin_eyebrow: '02 · 触感状态帧归因板',
-    pin_title: '点选画布上的光学图钉，体验三级阻滞归因。',
-    pin_desc: '每一帧非顺畅体验都绑定经 ux.py validate 校验的 friction_target，告别模糊甩锅。',
-    pin_chrome: 'canvas_workspace · 1440×900 & 390×844',
-    pin_yaml_head: 'StateFrame 契约 (YAML)',
+    pin_title: '问题出在哪一层？',
+    pin_desc: '选择归因层级查看演示摘录。复制完整帧链后，可用 site/examples/ux-scene-graph.yaml 校验。',
+    pin_chrome: '模拟示例 · 1440×900 / 390×844',
+    pin_yaml_head: '状态帧摘录 (YAML)',
     pin_assertions: '正向布尔断言',
     pin_fix_label: '根因修复建议',
     copy_btn: '复制',
@@ -170,13 +170,13 @@ export const COPY: Record<Locale, Record<string, string>> = {
 
     atlas_eyebrow: '04 · 交互式 UX ATLAS',
     atlas_title: '零构建可视化工作台，四种任务视角联动。',
-    atlas_desc: '一行 ux.py atlas 启动，全景打通产品活地图、实景热区、全站问题清单与语义 Diff。',
+    atlas_desc: '以下为视图预览。请先运行最小示例启动本地 Atlas。语义 Diff 需要两份覆盖相同场景、视口与焦点的轨迹。',
 
     qs_eyebrow: '05 · 快速开始与 CLI 清单',
-    qs_title: '60 秒跑通内置最小样例。',
-    qs_desc: '既可作为独立 Python CLI 运行，也可直接软链接接入 OpenCode / Claude Code。',
+    qs_title: '运行第一次走查。',
+    qs_desc: '克隆仓库后，在仓库根目录打开 POSIX 终端。每段示例均使用 Python 3.10+ 创建虚拟环境，通过 pip 安装 PyYAML。',
 
-    lic_eyebrow: '06 · 非商业开源许可',
+    lic_eyebrow: '06 · 非商业使用许可',
     lic_title: 'PolyForm Noncommercial License 1.0.0',
     lic_desc: '非商业用途完全免费；商业产品与营利性组织使用请向 aigotowork 申请授权。',
     lic_free_h: '非商业用途免费',
@@ -194,8 +194,65 @@ export const COPY: Record<Locale, Record<string, string>> = {
   },
 };
 
+type DemoCase = Omit<AttributionCase, 'yaml' | 'excerpt' | 'targetPath'> & {
+  frameId: string;
+  change: string;
+};
+
+function trace({ frameId, change, ...item }: DemoCase): AttributionCase {
+  const { scope, friction, assertions } = item;
+  const canvas = scope === 'scene';
+  const scene = canvas ? 'canvas_workspace' : 'run_detail';
+  const viewport = canvas ? '390x844' : '1440x900';
+  const focus = canvas ? 'canvas_workspace.node_actions' : 'run_detail.meta_disclosure';
+  const target = {
+    control: { path: `${focus}.copy_cli`, field: `ux_id: ${focus}.copy_cli` },
+    component: { path: `${scene} :: meta_disclosure`, field: 'component_id: meta_disclosure' },
+    scene: { path: `${scene} :: [node_actions × hud]`, field: 'related_components: [node_actions, hud]' },
+  }[scope];
+  const yaml = `# Synthetic demo. Replace illustrative image paths with your own captures.
+version: 1
+schema: ui-journey-trace/v4
+run_id: demo-${scope}
+title: ${JSON.stringify(item.title.en)}
+app_url: https://example.invalid/
+ontology_ref: site/examples/ux-scene-graph.yaml
+frames:
+  - frame_id: baseline
+    frame_type: keyframe
+    scene_id: ${scene}
+    viewport: ${viewport}
+    image_path: screens/${scope}-base.png
+    runtime_state: ${canvas ? '{node_actions: hidden, hud: visible}' : '{meta_disclosure: collapsed}'}
+    situated_cognition:
+      mindset: Inspect a run
+      essence_need: Reproduce a result
+      expectation: ${canvas ? 'Find the selected node' : 'Locate run metadata'}
+      friction_delta: smooth
+      next_intent: ${canvas ? 'Select a node' : 'Expand metadata'}
+  - frame_id: ${frameId}
+    frame_type: delta
+    base_frame_id: baseline
+    from_frame_id: baseline
+    scene_id: ${scene}
+    viewport: ${viewport}
+    image_path: screens/${scope}-delta.png
+    focus_scope: ${focus}
+    visual_delta:
+      added: {${canvas ? 'node_actions' : 'meta_disclosure'}: ${JSON.stringify(change)}}
+    cognition_delta:
+      friction_delta: ${friction}
+    friction_target:
+      scope: ${scope}
+      ${target.field}
+    assertions:
+${assertions.map(({ key, passed }) => `      ${key}: ${passed}`).join('\n')}`;
+  const excerpt = yaml.slice(yaml.indexOf('    cognition_delta:'));
+  return { ...item, targetPath: target.path, yaml, excerpt };
+}
+
 export const ATTRIBUTION_CASES: AttributionCase[] = [
-  {
+  trace({
     scope: 'control',
     badge: { en: 'control · ux_id', zh: '控件级 · ux_id' },
     title: { en: 'Missing Copy Trigger on CLI Block', zh: 'CLI 代码块缺少行内复制按钮' },
@@ -204,17 +261,8 @@ export const ATTRIBUTION_CASES: AttributionCase[] = [
       zh: '用户展开元信息期望一键复制 CLI，却只看到纯文本静态代码块。',
     },
     friction: 'hesitation',
-    targetPath: 'run_detail.meta_disclosure.copy_cli',
-    hotspot: { x: 48, y: 89, w: 0, h: 0, label: 'copy_cli' },
-    yaml: `frame_id: F-02
-frame_type: delta
-scene_id: run_detail
-friction_delta: hesitation
-friction_target:
-  scope: control
-  ux_id: run_detail.meta_disclosure.copy_cli
-assertions:
-  inline_disclosure.3__one_click_copy: false`,
+    frameId: 'F-02',
+    change: 'Readable parameters and a static command without a copy control',
     assertions: [
       {
         key: 'inline_disclosure.3__one_click_copy',
@@ -228,11 +276,11 @@ assertions:
       },
     ],
     fixHint: {
-      en: 'Add a compact copy affordance inside meta_disclosure header and register ux_id in SceneGraph.',
-      zh: '在 meta_disclosure 顶栏补充紧凑复制按钮，并在 SceneGraph 注册对应 ux_id。',
+      en: 'Add a Copy button beside the command and bind it to the declared copy_cli control.',
+      zh: '在命令旁添加复制按钮，绑定本体中声明的 copy_cli 控件。',
     },
-  },
-  {
+  }),
+  trace({
     scope: 'component',
     badge: { en: 'component · id', zh: '组件级 · component_id' },
     title: { en: 'Nested Scrollbar Inside Metadata Drawer', zh: '元信息面板出现内层原生滚动条裁切' },
@@ -241,18 +289,8 @@ assertions:
       zh: '定高小框内嵌套原生滚动条，截胡页面滚轮并裁切底部半行参数。',
     },
     friction: 'mismatch',
-    targetPath: 'run_detail :: meta_disclosure',
-    hotspot: { x: 38, y: 40, w: 0, h: 0, label: 'meta_disclosure' },
-    yaml: `frame_id: F-04
-frame_type: delta
-scene_id: run_detail
-friction_delta: mismatch
-friction_target:
-  scope: component
-  component_id: meta_disclosure
-assertions:
-  inline_disclosure.2__no_nested_scroll: false
-  inline_disclosure.2__no_text_clipping: false`,
+    frameId: 'F-04',
+    change: 'Inner scrollbar and clipped final line',
     assertions: [
       {
         key: 'inline_disclosure.2__no_nested_scroll',
@@ -269,8 +307,8 @@ assertions:
       en: 'Replace fixed-height raw JSON box with a structured key-value summary table and auto height.',
       zh: '取消定高原始 JSON 框，改为结构化键值摘要表并自适应高度展开。',
     },
-  },
-  {
+  }),
+  trace({
     scope: 'scene',
     badge: { en: 'scene · cross-component', zh: '页面整体 · 跨组件碰撞' },
     title: { en: 'Node Quick Bar Collides with Zoom HUD', zh: '快捷操作栏与右上角缩放栏重叠 8px' },
@@ -279,26 +317,16 @@ assertions:
       zh: '390px 移动端下，右上角悬浮缩放栏遮挡节点快捷栏详情按钮 8px，导致无法点击。',
     },
     friction: 'frustrated',
-    targetPath: 'canvas_workspace :: [node_actions × hud]',
-    hotspot: { x: 76, y: 40, w: 0, h: 0, label: 'node_actions × hud' },
-    yaml: `frame_id: 390-multi
-frame_type: delta
-scene_id: canvas_workspace
-viewport: 390x844
-friction_delta: frustrated
-friction_target:
-  scope: scene
-  related_components: [node_actions, hud]
-assertions:
-  floating_hud.1__zero_overlap: false`,
+    frameId: '390-multi',
+    change: 'Node actions overlap zoom controls by 8px',
     assertions: [
       {
-        key: 'floating_hud.1__zero_overlap',
+        key: 'canvas_workspace.1__zero_overlap',
         passed: false,
         note: { en: '8px spatial collision at 390px', zh: '390px 下重叠 8px' },
       },
       {
-        key: 'touch_target.1__min_24px_clear',
+        key: 'canvas_workspace.3__min_24px_clear',
         passed: false,
         note: { en: 'Detail trigger occluded', zh: '详情入口被遮挡' },
       },
@@ -307,7 +335,7 @@ assertions:
       en: 'Establish a shared safe-inset layout contract so node_actions docks cleanly below the top HUD.',
       zh: '建立画布统一安全边距契约，让快捷栏在窄屏下自动避让顶栏缩放控件。',
     },
-  },
+  }),
 ];
 
 export const CLEANROOM_STAGES: CleanroomStage[] = [
@@ -428,59 +456,72 @@ export const ATLAS_MODES: AtlasModeSpec[] = [
   },
 ];
 
+const graph = 'examples/minimal/.pm/ux-scene-graph.yaml';
+const frames = 'examples/minimal/.pm/experiments/onboarding-frames.yaml';
+const commands = {
+  lint: `lint ${graph}`,
+  brief: `brief --ontology ${graph} --phase explore --scenes gallery_home --out-dir examples/minimal/.pm/experiments`,
+  validate: `validate ${frames} --ontology ${graph}`,
+  summarize: `summarize ${frames} --ontology ${graph}`,
+  diff: `diff ${frames} ${frames}`,
+  merge: `merge --ontology ${graph} --frames ${frames}`,
+  atlas: 'atlas --project-dir examples/minimal --port 8790',
+};
+const environment = `# From the ui-ux-walkthrough repository root · POSIX shell · Python 3.10+
+python3 -m venv .venv
+. .venv/bin/activate`;
+
 export const QUICKSTART_TABS: QuickstartTab[] = [
   {
     id: 'example',
     label: { en: 'Minimal Example', zh: '运行最小样例' },
-    caption: { en: 'Zero-error demo included in examples/minimal/', zh: '仓库内置零报错示例，60 秒跑通全流程' },
-    code: `git clone https://github.com/aigotowork/ui-ux-walkthrough.git
-cd ui-ux-walkthrough
+    caption: { en: 'Success: 0 errors, 0 warnings. The sample contains 3 drifts and 1 mismatch. Atlas on port 8790 displays saved traces.', zh: '校验通过：0 错误、0 警告。样例包含 3 处漂移和 1 个体验落差。用 8790 端口的 Atlas 查看已有轨迹。' },
+    code: `${environment}
 python3 -m pip install 'PyYAML>=6,<7'
 
-# 1. Lint static ontology
-python3 scripts/ux.py lint \\
-  examples/minimal/.pm/ux-scene-graph.yaml
-
-# 2. Validate state frames & 3-level attribution
-python3 scripts/ux.py validate \\
-  examples/minimal/.pm/experiments/onboarding-frames.yaml \\
-  --ontology examples/minimal/.pm/ux-scene-graph.yaml
-
-# 3. Launch Interactive UX Atlas
-python3 scripts/ux.py atlas \\
-  --project-dir examples/minimal --port 8790`,
+python3 scripts/ux.py ${commands.lint}
+python3 scripts/ux.py ${commands.validate}
+# Open http://127.0.0.1:8790/ · Ctrl+C to stop
+python3 scripts/ux.py ${commands.atlas}`,
   },
   {
     id: 'cli',
-    label: { en: 'Install CLI', zh: '安装全局 CLI' },
-    caption: { en: 'Editable Python 3.10+ package exposing ux-walkthrough', zh: '安装后可在任意项目直接调用 ux-walkthrough' },
-    code: `git clone https://github.com/aigotowork/ui-ux-walkthrough.git
-cd ui-ux-walkthrough
+    label: { en: 'Install CLI', zh: '安装 CLI' },
+    caption: { en: 'Install from the repository root. Keep the checkout for the editable CLI.', zh: '在仓库根目录安装可编辑包。请保留源码目录供 CLI 调用。' },
+    code: `${environment}
 python3 -m pip install -e .
 
 ux-walkthrough --help
-ux-walkthrough atlas --project-dir . --port 8790`,
+ux-walkthrough ${commands.validate}`,
   },
   {
     id: 'skill',
     label: { en: 'AI Agent Skill', zh: '接入 Agent Skill' },
-    caption: { en: 'Drop-in SKILL.md for OpenCode, Claude Code & compatible agents', zh: '仓库根目录自带 SKILL.md，软链接即可生效' },
-    code: `# OpenCode / compatible skill runner
-ln -s "$(pwd)" ~/.config/opencode/skills/ui-ux-walkthrough
+    caption: { en: 'Link OpenCode and Claude Code. The brief targets a sample app on port 8080, not Atlas (8790). Use --url to specify your running app.', zh: '链接 OpenCode 和 Claude Code。任务书中的 8080 指示例被测应用，8790 是 Atlas。用 --url 指定实际运行的应用。' },
+    code: `${environment}
+python3 -m pip install 'PyYAML>=6,<7'
 
-# Compile a clean-room exploration brief for your subagent
-ux-walkthrough brief \\
-  --ontology .pm/ux-scene-graph.yaml \\
-  --phase explore --focus-scene canvas_workspace`,
+link_skill() {
+  mkdir -p "$1"
+  if [ ! -e "$1/ui-ux-walkthrough" ] && [ ! -L "$1/ui-ux-walkthrough" ]; then
+    ln -s "$PWD" "$1/ui-ux-walkthrough"
+  fi
+}
+# OpenCode
+link_skill "$HOME/.config/opencode/skills"
+# Claude Code
+link_skill "$HOME/.claude/skills"
+
+python3 scripts/ux.py ${commands.brief}`,
   },
 ];
 
 export const CLI_COMMANDS: CliCommand[] = [
-  { cmd: 'ux.py lint', tag: 'ONTOLOGY', desc: { en: 'Audit scene overload, bbox coverage, and broken transitions.', zh: '静态体检页面过载、bbox 覆盖率与死胡同跳转。' } },
-  { cmd: 'ux.py brief', tag: 'CLEAN-ROOM', desc: { en: 'Compile JIT phase-gated exploration or diagnosis briefs.', zh: '编译分阶段 Clean-Room 探索或诊断任务书。' } },
-  { cmd: 'ux.py validate', tag: 'CONTRACT', desc: { en: 'Verify frame inheritance, assertions, and friction_target.', zh: '校验帧链继承、正向断言命名与三级归因落点。' } },
-  { cmd: 'ux.py summarize', tag: 'REPORT', desc: { en: 'Derive Markdown friction summary & attribution breakdown.', zh: '从帧链自动派生摩擦分布、归因落点与报告骨架。' } },
-  { cmd: 'ux.py diff', tag: 'REGRESSION', desc: { en: 'Viewport-aware semantic diff for fixes and regressions.', zh: '视口感知跨版本语义 Diff，识别消项与退化。' } },
-  { cmd: 'ux.py merge', tag: 'SYNC', desc: { en: 'Safely backfill coverage, previews, and broken edges.', zh: '安全回写覆盖率、基准预览图与断链到本体。' } },
-  { cmd: 'ux.py atlas', tag: 'WORKBENCH', desc: { en: 'Serve the zero-build interactive UX Atlas web app.', zh: '启动零构建交互式 UX Atlas 可视化工作台。' } },
+  { cmd: `python3 scripts/ux.py ${commands.lint}`, tag: 'ONTOLOGY', desc: { en: 'Audit scene overload, bbox coverage, and broken transitions.', zh: '检查页面过载、bbox 覆盖率与断开的跳转。' } },
+  { cmd: `python3 scripts/ux.py ${commands.brief}`, tag: 'CLEAN-ROOM', desc: { en: 'Compile a clean-room exploration brief.', zh: '生成洁净室探索任务书。' } },
+  { cmd: `python3 scripts/ux.py ${commands.validate}`, tag: 'CONTRACT', desc: { en: 'Verify frame inheritance, assertions, and friction_target.', zh: '校验帧链继承、正向断言命名与三级归因落点。' } },
+  { cmd: `python3 scripts/ux.py ${commands.summarize}`, tag: 'REPORT', desc: { en: 'Generate a Markdown report from the trace.', zh: '从帧链生成 Markdown 报告。' } },
+  { cmd: `python3 scripts/ux.py ${commands.diff}`, tag: 'REGRESSION', desc: { en: 'Self-check: expect no changes. Replace the second path with a new trace to check for regressions.', zh: '同一轨迹自检应无差异。将第二个路径换成新轨迹即可检查退化。' } },
+  { cmd: `python3 scripts/ux.py ${commands.merge}`, tag: 'SYNC', desc: { en: 'Preview ontology updates. Add --write to save them.', zh: '预览本体更新，加 --write 才会写入。' } },
+  { cmd: `python3 scripts/ux.py ${commands.atlas}`, tag: 'WORKBENCH', desc: { en: 'Serve the zero-build interactive UX Atlas web app.', zh: '启动零构建交互式 UX Atlas 可视化工作台。' } },
 ];
