@@ -118,6 +118,17 @@ async function journey(width, locale) {
     const slider = find('.lens-range');
     assert.equal(await slider.inputValue(), '50');
     if (width === 390) await verticalSwipe(page, slider);
+    await find('[data-tap="center"]').click();
+    assert.ok(await find('.lens-photo span').isVisible());
+    await find('[data-tap="edge"]').click();
+    assert.equal(await find('.tap-pair output').innerText(), '90%');
+    await find('[data-tap="center"]').click();
+    const details = await find('.tap-details').boundingBox();
+    const minus = await find('.tap-minus').boundingBox();
+    assert.equal(details.x + details.width - minus.x, 8);
+    await page.mouse.click(details.x + details.width - 4, details.y + 24);
+    assert.equal(await find('.tap-pair output').innerText(), '90%');
+    assert.ok(await find('.tap-result.missed').isVisible());
     const sample = find('.lens-specimen-wrap');
     const before = await sample.boundingBox();
     for (const preset of await find('.lens-preset').all()) {

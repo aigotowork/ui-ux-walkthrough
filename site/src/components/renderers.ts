@@ -193,7 +193,7 @@ export function renderApp(state: AppState): string {
   const t = COPY[state.locale];
   const isZh = state.locale === 'zh';
 
-  const collision = ATTRIBUTION_CASES.find(item => item.scope === 'scene')!;
+  const coverage = state.lensSplit;
   return `
     <a href="#top" class="skip-link">${isZh ? '跳至正文' : 'Skip to content'}</a>
     <header class="site-header">
@@ -248,7 +248,7 @@ export function renderApp(state: AppState): string {
               <p class="hero-sub">${t.hero_sub}</p>
               <div class="hero-cta-row">
                 <a href="#quickstart" data-ux-id="home.intro.start" class="btn btn-primary magnetic"><span>${t.cta_start} →</span></a>
-                <a href="#lens" data-ux-id="home.intro.inspect" class="btn btn-ghost magnetic"><span>${isZh ? '体验分镜' : 'Try the lens'} ↓</span></a>
+                <a href="#lens" data-ux-id="home.intro.inspect" class="btn btn-ghost magnetic"><span>${isZh ? '试试点击' : 'Try the demo'} ↓</span></a>
               </div>
             </div>
 
@@ -302,51 +302,41 @@ export function renderApp(state: AppState): string {
             <p class="section-desc">${t.lens_desc}</p>
           </div>
 
-          <div class="lens-shell reveal ${state.lensSplit < 50 ? 'legacy-only' : ''}">
-            <div class="lens-toolbar">
-              <span>${t.lens_hint}</span>
-              <div class="lens-presets">
-                ${[0, 50, 100].map((value, i) => `
-                  <button type="button" class="lens-preset ${state.lensSplit === value ? 'active' : ''}" aria-pressed="${state.lensSplit === value}" data-action="set-lens" data-split="${value}">${[t.lens_p_legacy, t.lens_p_split, t.lens_p_xray][i]}</button>`).join('')}
+          <div class="lens-shell reveal ${coverage < 50 ? 'legacy-only' : ''}" style="--split:${coverage}%">
+            <div class="lens-specimen-wrap">
+              <div class="lens-caption">${t.lens_demo}</div>
+              <div class="lens-photo">
+                <svg aria-hidden="true" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+                  <rect width="400" height="170" fill="#dbeaf4"/><circle cx="290" cy="50" r="29" fill="#ffbc76"/>
+                  <path fill="#90b9cf" d="M0 110 112 30 216 110 338 66 400 82V170H0Z"/>
+                  <path fill="#52859d" d="M0 63 169 126 280 85 400 136V170H0Z"/>
+                  <path fill="#24586b" d="M0 149Q120 90 230 140T400 106V170H0Z"/>
+                </svg>
+                <span hidden>Field Notes · 400 × 170 · SVG</span>
+              </div>
+              <div class="tap-pair">
+                <button type="button" class="tap-details" aria-expanded="false">${t.lens_details}</button>
+                <button type="button" class="tap-minus" aria-label="${t.lens_minus}">−</button>
+                <output>100%</output>
+                <button type="button" class="tap-plus" aria-label="${t.lens_plus}">+</button>
+                <div class="tap-overlay" aria-hidden="true"><i></i><i></i></div>
+                <span class="tap-mark" aria-hidden="true">8 px</span>
+                <span class="tap-dot" hidden></span>
               </div>
             </div>
-            <div class="lens-stage" data-lens-stage style="--split:${state.lensSplit}%">
-              <div class="lens-specimen-wrap">
-                <div class="lens-sample">
-                  <div class="mock-dialog-top"><span>${isZh ? '示例' : 'Demo'} · 390×844</span><span class="e2e-pill">${t.lens_e2e}</span></div>
-                  <div class="collision-demo"><span class="mock-btn-clip">${isZh ? '详情' : 'Details'}</span><span class="mock-hud-pill">− 100% +</span><i aria-hidden="true"></i></div>
-                  <div class="lens-result">
-                    <div class="lens-pass"><p>${isZh ? '脚本点击了详情按钮，详情面板已打开。' : 'The script clicked Details and the panel opened.'}</p><code>details_visible: true</code></div>
-                    <div class="lens-evidence"><p>${collision.summary[state.locale]}</p>
-                    <code>${escapeHtml(collision.assertions[0].key)}: ${collision.assertions[0].passed}</code></div>
-                  </div>
-                </div>
-                <div class="lens-diagnostic" aria-hidden="true"><span class="xray-reticle"></span></div>
+            <div class="lens-explain">
+              <div class="tap-options">
+                <button type="button" data-tap="center" data-ux-id="inspect.specimen.center">${t.lens_center}</button>
+                <button type="button" data-tap="edge" data-ux-id="inspect.specimen.edge">${t.lens_edge}</button>
               </div>
-              <div class="lens-divider" data-lens-divider aria-hidden="true"><div class="lens-handle">↔</div></div>
-              <input type="range" data-ux-id="inspect.specimen.compare" class="lens-range" min="0" max="100" value="${state.lensSplit}" aria-label="${isZh ? '状态帧透视比例' : 'StateFrame X-ray coverage'}" />
-            </div>
-
-            <div class="lens-conclusions">
-            <div class="lens-prompt">${isZh ? '42 项测试全部通过。向右拖动滑块，检查用户实际能点到的区域。' : 'All 42 tests passed. Slide right to inspect the actual tap target.'}</div>
-            <div class="lens-compare-footer">
-              <div class="lens-compare-col">
-                <h3 class="lens-note-title">${t.lens_xray_h}</h3>
-                <ul class="lens-note-list">
-                  <li><span>→</span><span>${t.lens_xray_1}</span></li>
-                  <li><span>→</span><span>${t.lens_xray_2}</span></li>
-                  <li><span>→</span><span>${t.lens_xray_3}</span></li>
-                </ul>
+              <p class="tap-result" role="status" data-hint="${isZh ? '选一个位置，看图片有什么变化。' : 'Choose a tap above to see what happens.'}"></p>
+              <div class="lens-reason"><strong class="lens-evidence">${t.lens_cause}</strong><span>${t.lens_question}</span></div>
+              <div class="lens-stage" data-lens-stage>
+                <div class="lens-divider" aria-hidden="true">↔</div>
+                <input type="range" data-ux-id="inspect.specimen.compare" class="lens-range" min="0" max="100" value="${coverage}" aria-label="${t.lens_hint}" />
               </div>
-              <div class="lens-compare-col">
-                <h3 class="lens-note-title">${t.lens_legacy_h}</h3>
-                <ul class="lens-note-list">
-                  <li><span>×</span><span>${t.lens_legacy_1}</span></li>
-                  <li><span>×</span><span>${t.lens_legacy_2}</span></li>
-                  <li><span>×</span><span>${t.lens_legacy_3}</span></li>
-                </ul>
-              </div>
-            </div>
+              <div class="lens-presets">${[0,50,100].map((value,i)=>`
+                <button type="button" class="lens-preset ${coverage === value ? 'active' : ''}" aria-pressed="${coverage === value}" data-action="set-lens" data-split="${value}">${[t.lens_screen,t.lens_overlap,t.lens_targets][i]}</button>`).join('')}</div>
             </div>
           </div>
         </div>

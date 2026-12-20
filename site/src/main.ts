@@ -108,7 +108,7 @@ function split(value: number) {
   range.valueAsNumber = value;
   query('.lens-shell').classList.toggle('legacy-only', value < 50);
   range.setAttribute('aria-valuetext', `${value}%`);
-  lens.style.setProperty('--split', `${value}%`);
+  query('.lens-shell').style.setProperty('--split', `${value}%`);
   for (const preset of all('.lens-preset')) {
     const active = Number(preset.dataset.split) === value;
     preset.classList.toggle('active', active);
@@ -153,6 +153,49 @@ lens.addEventListener('lostpointercapture', e => {
   gesture = undefined;
   split(state.lensSplit);
 });
+
+// Resolve the demonstration against the rendered controls, including the overlap.
+const pair = query('.tap-pair');
+const details = query<HTMLButtonElement>('.tap-details');
+const minus = query<HTMLButtonElement>('.tap-minus');
+const photo = query('.lens-photo');
+const result = query('.tap-result');
+const labels = COPY[state.locale];
+let zoom = 100;
+function showTap(button: HTMLButtonElement, x: number, replay: boolean) {
+  const opened = button === details && (replay || details.getAttribute('aria-expanded') !== 'true');
+  details.setAttribute('aria-expanded', String(opened));
+  query('.lens-photo span').hidden = !opened;
+  if (replay) zoom = 100;
+  if (button !== details) zoom = Math.min(150, Math.max(50, zoom + (button === minus ? -10 : 10)));
+  pair.querySelector('output')!.textContent = `${zoom}%`;
+  photo.style.setProperty('--zoom', String(zoom / 100));
+  const dot = query('.tap-dot');
+  dot.hidden = false;
+  const bounds = button.getBoundingClientRect();
+  dot.style.left = `calc(${button === details ? 'var(--detail)' : button === minus ? 'var(--detail) - var(--overlap)' : '100%'} + ${x - (button === minus ? bounds.left : bounds.right)}px)`;
+  const missed = button === minus && x < details.getBoundingClientRect().right;
+  result.classList.toggle('missed', missed);
+  result.textContent = missed ? labels.lens_missed : button !== details ? `${labels.lens_zoom} · ${zoom}%`
+    : opened ? labels.lens_opened : (state.locale === 'zh' ? '已收起图片信息。' : 'Image details closed.');
+}
+for (const button of pair.querySelectorAll('button')) {
+  button.addEventListener('click', event => {
+    const rect = button.getBoundingClientRect();
+    showTap(button, event.detail ? event.clientX : rect.left + rect.width / 2, false);
+  });
+}
+for (const option of all('[data-tap]')) {
+  option.addEventListener('click', () => {
+    const rect = details.getBoundingClientRect();
+    const x = option.dataset.tap === 'center' ? rect.left + rect.width / 2 : rect.right - 4;
+    const hit = [...pair.querySelectorAll('button')].reverse().find(button => {
+      const bounds = button.getBoundingClientRect();
+      return x >= bounds.left && x < bounds.right;
+    });
+    if (hit) showTap(hit, x, true);
+  });
+}
 
 function inspect(pin?: HTMLElement, lock = false) {
   const before = state.preview ?? state.attributionScope;

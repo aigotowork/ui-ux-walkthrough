@@ -42,7 +42,9 @@ scenes:
         role: inspector
         prominence: primary
         affordances:
-          - {ux_id: inspect.specimen.compare, label: Adjust X-Ray, action_type: filter_view, disclosure: always_visible}
+          - {ux_id: inspect.specimen.compare, label: Reveal tap areas, action_type: filter_view, disclosure: always_visible}
+          - {ux_id: inspect.specimen.center, label: Tap center of Details, action_type: disclose, disclosure: always_visible}
+          - {ux_id: inspect.specimen.edge, label: Tap right edge of Details, action_type: filter_view, disclosure: always_visible}
           - {ux_id: inspect.specimen.pin, label: Select attribution, action_type: disclose, disclosure: always_visible}
           - {ux_id: inspect.specimen.stage, label: Inspect stage, action_type: disclose, disclosure: always_visible}
           - {ux_id: inspect.specimen.atlas, label: Preview Atlas view, action_type: filter_view, disclosure: always_visible}
