@@ -11,6 +11,7 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body {
@@ -20,7 +21,7 @@ body {
     radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 70%),
     radial-gradient(ellipse 60% 40% at 85% 20%, rgba(99, 102, 241, 0.10), transparent 65%),
     var(--bg-0);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
 }
 
@@ -247,10 +248,23 @@ a:focus-visible {
   gap: 44px;
 }
 
+.hero-grid > *,
+.cleanroom-shell > *,
+.lab-body > *,
+.atlas-grid > *,
+.contrast-grid > *,
+.license-grid > *,
+.qs-body,
+.code-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .eyebrow-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   padding: 6px 13px;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.08);
@@ -258,6 +272,7 @@ a:focus-visible {
   color: #BAE6FD;
   font-family: var(--font-mono);
   font-size: 12px;
+  line-height: 1.4;
   letter-spacing: 0.01em;
   margin-bottom: 22px;
 }
@@ -265,6 +280,7 @@ a:focus-visible {
 .pulse-dot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 999px;
   background: var(--emerald);
   box-shadow: 0 0 10px var(--emerald);
@@ -272,9 +288,9 @@ a:focus-visible {
 
 .hero-title {
   margin: 0 0 20px;
-  font-size: clamp(36px, 4.4vw, 56px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(32px, 3.65vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.032em;
   font-weight: 700;
 }
 
@@ -706,8 +722,10 @@ a:focus-visible {
 
 .reticle-topbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-2);
@@ -1308,6 +1326,18 @@ a:focus-visible {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .brand-version {
+    display: none;
+  }
+
   .nav-links {
     display: none;
   }
@@ -1316,12 +1346,24 @@ a:focus-visible {
     display: inline-flex;
   }
 
+  .eyebrow-pill {
+    border-radius: 12px;
+    font-size: 11px;
+  }
+
   .hero {
-    padding: 48px 0 40px;
+    padding: 40px 0 36px;
   }
 
   .section {
-    padding: 58px 0;
+    padding: 54px 0;
+  }
+
+  .lab-left,
+  .lab-right,
+  .atlas-canvas,
+  .qs-body {
+    padding: 16px;
   }
 
   .license-grid,
