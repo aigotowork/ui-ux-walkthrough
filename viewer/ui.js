@@ -3,20 +3,40 @@
  * Zero innerHTML string assembly; every component builds real DOM nodes.
  */
 
-export const KIND_LABEL = {
+const _params = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+export const IS_EN = _params?.get('lang') === 'en';
+export const IS_EMBED = _params?.get('embed') === '1';
+
+export const KIND_LABEL = IS_EN ? {
+  primary_scene: 'Primary',
+  modal_scene: 'Modal',
+  inline_disclosure: 'Inline',
+  edge_state: 'Edge State',
+} : {
   primary_scene: '主工作区',
   modal_scene: '独立弹窗',
   inline_disclosure: '同层展开',
   edge_state: '边界态',
 };
 
-export const STATUS_LABEL = {
+export const STATUS_LABEL = IS_EN ? {
+  audited: 'Audited',
+  unvisited: 'Unvisited',
+  stale: 'Stale',
+} : {
   audited: '已走查',
   unvisited: '未走查',
   stale: '待复查',
 };
 
-export const WARN_LABEL = {
+export const WARN_LABEL = IS_EN ? {
+  CLUTTER: 'High Density',
+  OVERLOAD: 'Scene Overload',
+  IRREVERSIBLE: 'Irreversible',
+  NESTING: 'Deep Nesting',
+  NAMING: 'Naming',
+  UNKNOWN_PATTERN: 'Unknown Pattern',
+} : {
   CLUTTER: '操作密度过高',
   OVERLOAD: '页面诉求过载',
   IRREVERSIBLE: '不可逆流转',
@@ -25,29 +45,46 @@ export const WARN_LABEL = {
   UNKNOWN_PATTERN: '未收录模式',
 };
 
-export const FRICTION_LABEL = {
+export const FRICTION_LABEL = IS_EN ? {
+  smooth: 'Smooth',
+  hesitation: 'Hesitation',
+  mismatch: 'Mismatch',
+  frustrated: 'Frustrated',
+} : {
   smooth: '顺畅',
   hesitation: '犹豫',
   mismatch: '预期落差',
   frustrated: '挫败阻断',
 };
 
-export const DIFF_STATUS_LABEL = {
+export const DIFF_STATUS_LABEL = IS_EN ? {
+  improved: 'Improved',
+  regressed: 'Regressed',
+  mixed: 'Mixed',
+  changed: 'Changed',
+} : {
   improved: '体验改善',
   regressed: '体验退化',
   mixed: '喜忧参半',
   changed: '状态变更',
 };
 
-export const FRAME_TYPE_LABEL = {
+export const FRAME_TYPE_LABEL = IS_EN ? {
+  keyframe: 'Keyframe',
+  delta: 'Delta',
+  waypoint: 'Waypoint',
+} : {
   keyframe: '关键帧',
   delta: '局部变化',
   waypoint: '过渡帧',
 };
 
 export const cleanText = (v) => String(v ?? '').replace(/`|\*\*|\(等价类\)/g, '');
-export const imgUrl = (p) => `/api/image?path=${encodeURIComponent(p)}`;
-export const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+const _imgBase = _params?.get('imgBase') || '';
+export const imgUrl = (p) => _imgBase
+  ? `${_imgBase.replace(/\/$/, '')}/${String(p).replace(/^\/+/, '')}`
+  : `/api/image?path=${encodeURIComponent(p)}`;
+export const isMobile = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches;
 
 export async function copyText(text) {
   if (navigator.clipboard?.writeText) {

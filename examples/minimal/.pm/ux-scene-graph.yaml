@@ -1,6 +1,6 @@
 version: 2
 schema: ui-scene-graph/v2
-app_name: "Demo Workspace"
+app_name: "Field Notes"
 app_url: "http://127.0.0.1:8080/"
 data_snapshot: "48 sample items across 4 collections"
 
