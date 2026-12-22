@@ -1,0 +1,807 @@
+{
+  "schema_version": 2,
+  "slices": [
+    {
+      "id": "resend-serif-dark-hero",
+      "title": "编辑衬线标题 × 非对称双栏首屏骨架",
+      "subject_id": "resend-com",
+      "subject_name": "Resend",
+      "band_id": "hero-stage",
+      "band_type": "SplitStage",
+      "lens": "visual",
+      "surface_archetypes": [
+        "product-launch-site"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-SERIF-DARK-DEV-SIGNATURE",
+        "UP-HERO-REAL-EVIDENCE",
+        "AP-TEMPLATE-SLOP"
+      ],
+      "why_golden": "用 3.1:1 的大号编辑衬线标题与克制正文建立首屏视觉锚点，左侧 52% 聚焦核心主张+双 CTA，右侧 48% 给单一高信息量产品实证舞台，3 秒立住品类与辨识度。",
+      "tradeoff": "右侧舞台必须提供立即可见的静态首帧，绝不允许弱网或无 JS 时留出空白或报错框。",
+      "do_not_copy": [
+        "禁抄 Resend 纯黑配色皮肤与 3D 魔方视觉隐喻",
+        "禁抄邮件发送业务文案"
+      ],
+      "bbox": {
+        "x": 0.0,
+        "y": 58.0,
+        "width": 1440.0,
+        "height": 900.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "max-width:1240px · SplitStage 1.08fr 0.92fr · gap:48px · min-height:min(760px, 84vh)",
+        "layout_spec": {
+          "max_width_px": 1240,
+          "desktop_grid": "grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center;",
+          "mobile_stack": "@media (max-width: 820px) { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px; }",
+          "gap_px": "48px",
+          "section_padding_px": "72px 32px 64px",
+          "slots": [
+            {
+              "id": "hero_claim",
+              "role": "品类眉标(1行) + H1主主张(<=14词) + 1句价值说明",
+              "proportion": "左栏上半 58%"
+            },
+            {
+              "id": "hero_actions",
+              "role": "1主CTA(>=44px) + 1次CTA(看实证/复制命令)",
+              "proportion": "左栏底部单行 flex"
+            },
+            {
+              "id": "hero_proof_stage",
+              "role": "真实产品实证画面/交互标本(静态首帧立即可读；<=620px 窄栏内代码与影响清单必须纵向堆叠，禁止二次左右分栏截断注释)",
+              "proportion": "右栏 48% 宽 · 16:10~4:3"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "adaptive-from-expectation",
+          "heading_body_ratio": "3.1:1 (clamp(2.25rem, 4.4vw, 3.5rem) / 1.0625rem)",
+          "type_scale_px": "H1 56px (-0.03em, lh 1.06) / Lead 17px (lh 1.55) / Meta 13px mono",
+          "spacing_step_px": "8 / 16 / 24 / 48 / 72px",
+          "radius_scale_px": "6 / 12px",
+          "hairline_border": "1px solid var(--line)"
+        },
+        "tokens": {
+          "polarity": "dark",
+          "fonts": [
+            "Inter Website",
+            "Commit Mono Website",
+            "aBCFavorit"
+          ],
+          "heading_px": 56,
+          "body_px": 18,
+          "surfaces": [
+            "rgb(0, 0, 0)"
+          ]
+        },
+        "motion": [
+          "hero-reveal · 720ms · cubic-bezier(0.16, 1, 0.3, 1) · +120ms stagger (<=4 children)"
+        ],
+        "primitive_ref": "patterns/primitives/staggered-hero-entrance.css",
+        "controls": [
+          "Primary CTA (>=44px)",
+          "Secondary CTA / Copy Action"
+        ]
+      },
+      "created_at": "2026-12-22T05:35:56Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "resend-two-tier-sdk-stage",
+      "title": "单色激活态多生态×代码接入舞台",
+      "subject_id": "resend-com",
+      "subject_name": "Resend",
+      "band_id": "band-4-integrate-this-morning",
+      "band_type": "StackSection",
+      "lens": "flows",
+      "surface_archetypes": [
+        "product-launch-site",
+        "docs-editorial"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-TWO-TIER-SDK-STAGE",
+        "UP-COPY-TO-AGENT-CTA"
+      ],
+      "why_golden": "静态态下所有语言/入口 Tab 保持单色低噪，仅激活态点亮强调色+2px底线；选中后即时切换可执行代码与能力感知复制按钮，在单一视口内打通首次接入。",
+      "tradeoff": "每个 Tab 内的代码必须短小真实（<=18行），避免塞入冗长样板代码。",
+      "do_not_copy": [
+        "禁抄 Resend 邮件发送示例代码与纯黑底色",
+        "禁堆砌超过 6 个无关生态图标造成选择过载"
+      ],
+      "bbox": {
+        "x": 80.0,
+        "y": 1605.0,
+        "width": 1280.0,
+        "height": 1296.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "max-width:1040px · single bordered stage · 44px horizontal tab rail + monospace code pane",
+        "layout_spec": {
+          "max_width_px": 1040,
+          "desktop_grid": "display: grid; grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); border-radius: 12px;",
+          "mobile_stack": "@media (max-width: 768px) { .sdk-tabs { overflow-x: auto; flex-wrap: nowrap; } .sdk-code-body { padding: 16px; font-size: 12.5px; } }",
+          "gap_px": "0px (internal 1px hairline divider)",
+          "section_padding_px": "64px 32px",
+          "slots": [
+            {
+              "id": "sdk_header",
+              "role": "1句动作导向标题 + 1句接入前置说明",
+              "proportion": "舞台上方居左 max-width 62ch"
+            },
+            {
+              "id": "sdk_tab_rail",
+              "role": "3~5个单色切换Tab(role=tablist, 仅激活态着色)",
+              "proportion": "44px 高顶栏 + 右侧复制按钮"
+            },
+            {
+              "id": "sdk_code_pane",
+              "role": "真实可执行 CLI/SDK/Agent Prompt 代码段 + 预期输出1行",
+              "proportion": "主代码区 <=18行"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "adaptive-from-expectation",
+          "heading_body_ratio": "2.4:1 (36px / 15px)",
+          "type_scale_px": "H2 36px / Code 13.5px mono (lh 1.65) / Tab 13.5px",
+          "spacing_step_px": "8 / 12 / 20 / 24px",
+          "radius_scale_px": "12px outer / 6px button",
+          "hairline_border": "1px solid var(--line), 2px active bottom indicator"
+        },
+        "tokens": {
+          "polarity": "dark",
+          "fonts": [
+            "Inter Website",
+            "Commit Mono Website",
+            "aBCFavorit"
+          ],
+          "heading_px": 56,
+          "body_px": 18,
+          "surfaces": [
+            "rgb(0, 0, 0)"
+          ]
+        },
+        "motion": [
+          "tab-indicator · 160ms · cubic-bezier(0.22, 1, 0.36, 1)"
+        ],
+        "primitive_ref": "patterns/primitives/two-tier-sdk-stage.css",
+        "controls": [
+          "Tab Bar (role=tablist, keyboard ArrowLeft/Right)",
+          "Capability-aware Copy Button (HTTPS writeText / HTTP selectAll)"
+        ]
+      },
+      "created_at": "2026-12-22T05:35:56Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "walkthrough-side-by-side-contrast",
+      "title": "同任务双栏现状/发现对照矩阵",
+      "subject_id": "walkthrough-site",
+      "subject_name": "ui-ux-walkthrough",
+      "band_id": "compare",
+      "band_type": "ComparisonMatrix",
+      "lens": "copy",
+      "surface_archetypes": [
+        "product-launch-site"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-SIDE-BY-SIDE-CONTRAST",
+        "UP-SPLIT-COMPARE",
+        "AP-INTERACTION-GATED"
+      ],
+      "why_golden": "不靠任何点击或拖动，静态首帧直接并排呈现“传统方案绿灯误报 vs 本方案精准拦截”的同任务反差，用 1px 细线分隔与语义色胶囊在 15 秒内击穿访客疑虑。",
+      "tradeoff": "左右两栏条目必须严格一对一平行对仗（<=4行），严禁退化成一侧大段散文。",
+      "do_not_copy": [
+        "禁抄 ui-ux-walkthrough 具体测试文案与 8px 遮挡案例",
+        "禁照搬暖纸默认品牌色以外的特定业务截图"
+      ],
+      "bbox": {
+        "x": 0.0,
+        "y": 762.0,
+        "width": 1440.0,
+        "height": 939.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "max-width:1160px · 2-column 1fr 1fr matrix separated by 1px hairline + optional 3-scenario pill switcher",
+        "layout_spec": {
+          "max_width_px": 1160,
+          "desktop_grid": "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;",
+          "mobile_stack": "@media (max-width: 768px) { grid-template-columns: 1fr; } .compare-col + .compare-col { border-left: 0; border-top: 1px solid var(--line); }",
+          "gap_px": "0px (1px center hairline divider)",
+          "section_padding_px": "64px 32px",
+          "slots": [
+            {
+              "id": "contrast_headline",
+              "role": "1句直指痛点的对比主张 + 2~3个场景切换Tab(可选)",
+              "proportion": "上方满宽"
+            },
+            {
+              "id": "col_status_quo",
+              "role": "左栏：现有常规方案(必须包含真实 CLI/CI 终端输出日志片段，禁止空泛文字总结 + 漏报后果)",
+              "proportion": "50% 宽 · 低饱和底色"
+            },
+            {
+              "id": "col_our_proof",
+              "role": "右栏：本方案实测发现(必须包含原始拦截输出/精确路径与量化影响 + 门禁结果)",
+              "proportion": "50% 宽 · 清晰主表面+语义信号"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "light",
+          "heading_body_ratio": "2.5:1 (38px / 15px)",
+          "type_scale_px": "H2 38px / Col-Title 18px / Row-Item 14.5px / Mono-Badge 12px",
+          "spacing_step_px": "12 / 20 / 28px",
+          "radius_scale_px": "12px matrix / 999px status pill",
+          "hairline_border": "1px solid var(--line)"
+        },
+        "tokens": {
+          "polarity": "light",
+          "fonts": [
+            "Plus Jakarta Sans",
+            "JetBrains Mono"
+          ],
+          "heading_px": 38,
+          "body_px": 14.5,
+          "surfaces": [
+            "rgba(5, 150, 105, 0.1)",
+            "rgba(225, 29, 72, 0.09)",
+            "rgba(255, 255, 255, 0.65)"
+          ]
+        },
+        "motion": [
+          "scenario-switch · 180ms opacity/color transition (zero layout shift)"
+        ],
+        "primitive_ref": null,
+        "controls": [
+          "Scenario Switcher (2-3 real failure modes, default active on load)"
+        ]
+      },
+      "created_at": "2026-12-22T05:35:57Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "onlook-bento-editorial",
+      "title": "收束窄栏非对称能力展台",
+      "subject_id": "onlook-com",
+      "subject_name": "Onlook",
+      "band_id": "what-you-can-do",
+      "band_type": "BentoGrid",
+      "lens": "layout",
+      "surface_archetypes": [
+        "product-launch-site"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-EDITORIAL-ASYMMETRY",
+        "AP-CARD-SOUP"
+      ],
+      "why_golden": "将核心能力展台收束在 1080px 居中容器内，用 7:5 非对称主次排版替代 1440px 全宽三列等大卡片汤，每块只讲一个具体能力并配真实微界面。",
+      "tradeoff": "必须严控模块数量（<=3个），绝不能退化为 6 格等大图标卡片。",
+      "do_not_copy": [
+        "禁抄 Onlook 暗色描边配色与视觉编辑器业务文案",
+        "禁在模块里塞空洞占位图"
+      ],
+      "bbox": {
+        "x": 272.0,
+        "y": 1528.0,
+        "width": 896.0,
+        "height": 1379.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "max-width:1080px · asymmetric 12-col grid (7fr+5fr row 1, full-width row 2) · gap:20px",
+        "layout_spec": {
+          "max_width_px": 1080,
+          "desktop_grid": "display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; /* primary span 7, secondary span 5 */",
+          "mobile_stack": "@media (max-width: 820px) { grid-template-columns: 1fr; } .bento-item { grid-column: auto !important; }",
+          "gap_px": "20px",
+          "section_padding_px": "72px 32px",
+          "slots": [
+            {
+              "id": "bento_primary",
+              "role": "主能力单元(span 7)：真实局部交互演示或差异视图",
+              "proportion": "58% 宽"
+            },
+            {
+              "id": "bento_secondary",
+              "role": "辅能力单元(span 5)：单一聚焦机制图解或结构指标",
+              "proportion": "42% 宽"
+            },
+            {
+              "id": "bento_wide",
+              "role": "底部通栏单元(span 12)：完整工作流闭环或可审计产物",
+              "proportion": "100% 宽"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "adaptive-from-expectation",
+          "heading_body_ratio": "2.2:1 (32px / 15px)",
+          "type_scale_px": "Section H2 32px / Cell Title 18px / Body 14.5px",
+          "spacing_step_px": "16 / 20 / 28px",
+          "radius_scale_px": "12px cell / 8px inner inset",
+          "hairline_border": "1px solid var(--line)"
+        },
+        "tokens": {
+          "polarity": "dark",
+          "fonts": [
+            "Inter"
+          ],
+          "heading_px": 60,
+          "body_px": 18,
+          "surfaces": [
+            "lab(4.4379 0 0)",
+            "rgba(255, 255, 255, 0.1)"
+          ]
+        },
+        "motion": [],
+        "primitive_ref": "patterns/primitives/anchored-magnetic.ts",
+        "controls": [
+          "Focused interactive micro-demo inside primary span-7 cell"
+        ]
+      },
+      "created_at": "2026-12-22T05:35:56Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "walkthrough-evidence-pin-dossier",
+      "title": "实证界面 × 根因归因证据单",
+      "subject_id": "walkthrough-site",
+      "subject_name": "ui-ux-walkthrough",
+      "band_id": "evidence",
+      "band_type": "StackSection",
+      "lens": "polish",
+      "surface_archetypes": [
+        "product-launch-site"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-HERO-REAL-EVIDENCE",
+        "UP-CONTEXTUAL-INSPECTOR"
+      ],
+      "why_golden": "左侧展示真实报错/变更现场，右侧直接给出结构化根因、影响范围与一键修复契约，不靠空泛卖点形容词建立工程信任感。",
+      "tradeoff": "证据单字段必须克制（<=4段），机器原始细节收进默认折叠抽屉。",
+      "do_not_copy": [
+        "禁抄 Field Notes 演示案例与 UX 状态帧术语"
+      ],
+      "bbox": {
+        "x": 0.0,
+        "y": 1701.0,
+        "width": 1440.0,
+        "height": 1058.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "max-width:1160px · 1.2fr 0.8fr asymmetric dossier · hairline dividers + collapsible raw artifact",
+        "layout_spec": {
+          "max_width_px": 1160,
+          "desktop_grid": "display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; align-items: start;",
+          "mobile_stack": "@media (max-width: 820px) { grid-template-columns: 1fr; gap: 24px; }",
+          "gap_px": "32px",
+          "section_padding_px": "64px 32px",
+          "slots": [
+            {
+              "id": "dossier_artifact",
+              "role": "左侧现场证据区(如 Diff 视图/高亮定位，<=620px 窄栏内严禁二次分栏)",
+              "proportion": "60% 宽"
+            },
+            {
+              "id": "dossier_diagnosis",
+              "role": "右侧结构化诊断(根因/影响/修复建议/可折叠原始JSON)",
+              "proportion": "40% 宽"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "light",
+          "heading_body_ratio": "2.4:1 (36px / 15px)",
+          "type_scale_px": "H2 36px / Label 12px mono uppercase / Body 14.5px",
+          "spacing_step_px": "8 / 16 / 24 / 32px",
+          "radius_scale_px": "10px / 6px",
+          "hairline_border": "1px solid var(--line)"
+        },
+        "tokens": {
+          "polarity": "light",
+          "fonts": [
+            "Plus Jakarta Sans",
+            "JetBrains Mono"
+          ],
+          "heading_px": 38,
+          "body_px": 14.5,
+          "surfaces": [
+            "rgba(5, 150, 105, 0.1)",
+            "rgba(225, 29, 72, 0.09)"
+          ]
+        },
+        "motion": [],
+        "primitive_ref": "patterns/primitives/capability-clipboard.ts",
+        "controls": [
+          "Collapsible raw JSON/YAML evidence drawer",
+          "Capability-aware Copy Button"
+        ]
+      },
+      "created_at": "2026-12-22T05:35:57Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "workbench-master-detail-queue",
+      "title": "52px 极简顶栏 × 320px 队列左栏 × 主详情工作台",
+      "subject_id": "taste-atelier",
+      "subject_name": "Taste Atelier v5",
+      "band_id": "verdicts-workspace",
+      "band_type": "MasterDetailWorkbench",
+      "lens": "layout",
+      "surface_archetypes": [
+        "operational-workbench",
+        "ai-copilot-workspace"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-CONTEXTUAL-INSPECTOR",
+        "UP-PROGRESSIVE-DRAWER",
+        "AP-FORM-SPRAWL"
+      ],
+      "why_golden": "用固定 52px 顶栏 + 320px 左侧可滚动队列 + 主工作区建立零跳动高频审阅骨架；配合 J/K 键盘快切与移动端显式「列表 / 详情」切换，把单条审阅操作压缩到 1–2 次点击，彻底消灭表单平铺与移动首屏被列表吃满的痛点。",
+      "tradeoff": "左侧列表每行严格限 2 行信息（标题+状态/分值胶囊），低频筛选项与原始日志必须收进次级抽屉或折叠区。",
+      "do_not_copy": [
+        "禁抄 Taste Atelier 走查裁决业务文案",
+        "禁在每行列表塞超过 3 个徽章或重复按钮"
+      ],
+      "bbox": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1440.0,
+        "height": 760.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "100dvh shell · 52px topbar + 320px scrollable rail + minmax(0,1fr) detail stage · hairline 1px borders",
+        "layout_spec": {
+          "max_width_px": 1440,
+          "desktop_grid": "display: grid; grid-template-columns: 320px minmax(0, 1fr); height: calc(100dvh - 52px);",
+          "mobile_stack": "@media (max-width: 900px) { .wb-body { grid-template-columns: 1fr; } .wb-body[data-mobile-view='detail'] .wb-rail { display: none; } }",
+          "gap_px": "0px (1px vertical hairline divider)",
+          "section_padding_px": "20px 28px (stage)",
+          "slots": [
+            {
+              "id": "wb_topbar",
+              "role": "产品名 + 全局环境状态 + 1个高频筛选/快捷提示(<=3控件)",
+              "proportion": "52px 满宽顶栏"
+            },
+            {
+              "id": "wb_queue_rail",
+              "role": "左侧队列(按严重度/风险排序，每行仅名称+核心状态胶囊+时间，支持J/K快切)",
+              "proportion": "320px 固定宽"
+            },
+            {
+              "id": "wb_detail_stage",
+              "role": "右侧决策主区：顶部动作决策条 + 核心异常日志/Diff(纵向排布不截断) + 折叠原始载荷",
+              "proportion": "剩余流体宽度"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "light",
+          "heading_body_ratio": "1.6:1 (22px / 14px)",
+          "type_scale_px": "Item H1 22px / Section 13px bold / Body 14px / Mono 12.5px",
+          "spacing_step_px": "8 / 12 / 16 / 20 / 28px",
+          "radius_scale_px": "6 / 10px",
+          "hairline_border": "1px solid #e4e4e7"
+        },
+        "tokens": {
+          "polarity": "light",
+          "fonts": [
+            "system-ui",
+            "JetBrains Mono"
+          ],
+          "heading_px": 22,
+          "body_px": 14,
+          "surfaces": [
+            "#f4f4f5",
+            "#ffffff",
+            "#e4e4e7"
+          ]
+        },
+        "motion": [
+          "row-select · 120ms background/border transition (zero layout shift)"
+        ],
+        "primitive_ref": "patterns/primitives/master-detail-workbench.css",
+        "controls": [
+          "J/K Keyboard Queue Navigation",
+          "Mobile List/Detail Explicit Switcher (>=44px)",
+          "One-click Primary Decision Bar (Approve / Block / Rollback)"
+        ]
+      },
+      "created_at": "2026-12-22T14:36:00Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "dashboard-health-strip",
+      "title": "紧凑比例健康色带 × 可点击状态筛选条",
+      "subject_id": "taste-atelier",
+      "subject_name": "Taste Atelier v5",
+      "band_id": "health-band",
+      "band_type": "HealthDistributionStrip",
+      "lens": "visual",
+      "surface_archetypes": [
+        "analytics-dashboard",
+        "operational-workbench"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-KPI-VISUAL-STRIP",
+        "AP-KPI-CARD-WALL"
+      ],
+      "why_golden": "用单行 48px 比例分布色带 + 可点击的等宽数字状态胶囊，彻底取代占满首屏的 4 张纯数字 KPI 大卡片墙；用户既能 1 秒看懂全局健康比例，又能点击任意色段直接筛选左侧队列。",
+      "tradeoff": "同屏状态分段严格控制在 3–4 种语义色（通过/告警/阻断），禁止做成 8 色彩虹条。",
+      "do_not_copy": [
+        "禁抄 Taste Atelier 具体评分文案与维度名"
+      ],
+      "bbox": {
+        "x": 300.0,
+        "y": 55.0,
+        "width": 1120.0,
+        "height": 320.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "full-width compact 48px band · proportional flex bar (8px height) + clickable monospace filter chips",
+        "layout_spec": {
+          "max_width_px": 1120,
+          "desktop_grid": "display: grid; grid-template-columns: minmax(180px, 1fr) auto; align-items: center; gap: 16px;",
+          "mobile_stack": "@media (max-width: 768px) { .health-band { grid-template-columns: 1fr; gap: 10px; } .health-chip { min-height: 44px; } }",
+          "gap_px": "16px",
+          "section_padding_px": "12px 16px",
+          "slots": [
+            {
+              "id": "health_bar",
+              "role": "比例分布色带（按实测数量动态分配宽度，清晰标注通过/告警/阻断占比）",
+              "proportion": "左侧自适应"
+            },
+            {
+              "id": "health_filters",
+              "role": "3~4个可点击等宽状态胶囊（点击直接联动筛选队列，激活态高对比高亮）",
+              "proportion": "右侧紧凑一行"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "light",
+          "heading_body_ratio": "1.4:1",
+          "type_scale_px": "Metric Mono 13px tabular-nums / Label 12.5px",
+          "spacing_step_px": "6 / 10 / 12 / 16px",
+          "radius_scale_px": "10px band / 999px chip",
+          "hairline_border": "1px solid #e4e4e7"
+        },
+        "tokens": {
+          "polarity": "light",
+          "fonts": [
+            "system-ui",
+            "JetBrains Mono"
+          ],
+          "heading_px": 18,
+          "body_px": 13,
+          "surfaces": [
+            "#ffffff",
+            "#059669",
+            "#d97706",
+            "#dc2626"
+          ]
+        },
+        "motion": [
+          "filter-chip · 140ms border/color transition"
+        ],
+        "primitive_ref": "patterns/primitives/health-distribution-strip.css",
+        "controls": [
+          "Clickable severity filter chips synced with queue list"
+        ]
+      },
+      "created_at": "2026-12-22T14:36:00Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "workbench-keyboard-decision-flow",
+      "title": "J/K 键盘快切 × 单步审批与二次确认防误触流",
+      "subject_id": "taste-atelier",
+      "subject_name": "Taste Atelier v5",
+      "band_id": "decision-flow",
+      "band_type": "DecisionActionBar",
+      "lens": "flows",
+      "surface_archetypes": [
+        "operational-workbench"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-KEYBOARD-TRIAGE",
+        "UP-ONE-CLICK-DECISION"
+      ],
+      "why_golden": "高频审阅台把「浏览 → 判断 → 拍板 → 自动跳转下一条待审」做成单步闭环；常规放行一键完成，高危操作（如强制回滚）行内展开轻量原因确认框而非打断式全屏弹窗，支持 J/K 键盘快切与撤销。",
+      "tradeoff": "快捷键必须在输入框聚焦时自动让渡，并在移动端隐藏纯键盘提示。",
+      "do_not_copy": [
+        "禁抄 Taste Atelier 审阅裁决术语"
+      ],
+      "bbox": {
+        "x": 300.0,
+        "y": 55.0,
+        "width": 1120.0,
+        "height": 320.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "inline sticky decision bar · primary safe action + destructive action with inline confirm + toast undo",
+        "layout_spec": {
+          "max_width_px": 1120,
+          "desktop_grid": "display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;",
+          "mobile_stack": "@media (max-width: 768px) { .decision-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } }",
+          "gap_px": "12px",
+          "section_padding_px": "14px 18px",
+          "slots": [
+            {
+              "id": "decision_context",
+              "role": "当前条目 ID + 状态胶囊 + 核心风险一句话结论",
+              "proportion": "左侧主区"
+            },
+            {
+              "id": "decision_actions",
+              "role": "主动作(放行/批准) + 风险动作(阻断/回滚，带行内确认与可撤销反馈)",
+              "proportion": "右侧动作组(>=44px)"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "light",
+          "heading_body_ratio": "1.4:1",
+          "type_scale_px": "Action 13.5px medium / Hint 12px mono",
+          "spacing_step_px": "8 / 12 / 16px",
+          "radius_scale_px": "8px button",
+          "hairline_border": "1px solid #e4e4e7"
+        },
+        "tokens": {
+          "polarity": "light",
+          "fonts": [
+            "system-ui",
+            "JetBrains Mono"
+          ],
+          "heading_px": 16,
+          "body_px": 13.5,
+          "surfaces": [
+            "#ffffff",
+            "#18181b",
+            "#dc2626"
+          ]
+        },
+        "motion": [
+          "inline-confirm-reveal · 150ms opacity transition"
+        ],
+        "primitive_ref": "patterns/primitives/keyboard-list-nav.ts",
+        "controls": [
+          "J/K Queue Shortcuts",
+          "Inline Destructive Confirm + Undo Toast"
+        ]
+      },
+      "created_at": "2026-12-22T14:36:00Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    },
+    {
+      "id": "dashboard-diagnostic-sparkline",
+      "title": "门禁硬阈值 × 迷你基线趋势图 × 级别过滤日志台",
+      "subject_id": "pulsegate-ab",
+      "subject_name": "PulseGate A/B Synthesis",
+      "band_id": "diagnostic-panel",
+      "band_type": "DiagnosticSparklinePanel",
+      "lens": "polish",
+      "surface_archetypes": [
+        "analytics-dashboard",
+        "operational-workbench"
+      ],
+      "quality_status": "clean",
+      "solves_patterns": [
+        "UP-KPI-VISUAL-STRIP",
+        "UP-PROGRESSIVE-DRAWER"
+      ],
+      "why_golden": "将等宽实测值、门禁硬阈值胶囊与内联 SVG 基线对比折线合为一体，并在下方原始日志条直接提供 ALL/ERROR/WARN 级别过滤与零截断纵向展示，补齐高频运维台的异常诊断深度而不引入多层嵌套卡片。",
+      "tradeoff": "折线图仅保留基线虚线与当前曲线两条线，禁止画网格线、坐标轴刻度或悬浮动画装饰。",
+      "do_not_copy": [
+        "禁抄 PulseGate 服务名与发布单数据",
+        "禁将日志过滤按钮做小（移动端必须 >=44px）"
+      ],
+      "bbox": {
+        "x": 410.0,
+        "y": 220.0,
+        "width": 1006.0,
+        "height": 515.0
+      },
+      "crop_image": null,
+      "transfer_recipe": {
+        "geometry": "2-column diagnostic metric tiles (inline 36px SVG sparkline + gate threshold badge) above filterable raw log pane",
+        "layout_spec": {
+          "max_width_px": 1120,
+          "desktop_grid": "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;",
+          "mobile_stack": "@media (max-width: 768px) { .diag-grid { grid-template-columns: 1fr; } .log-filter-btn { min-height: 44px; } }",
+          "gap_px": "12px",
+          "section_padding_px": "14px 16px",
+          "slots": [
+            {
+              "id": "diag_metrics",
+              "role": "2列异常指标卡(等宽数值 + 较基线变化 + 门禁硬阈值徽章 + 36px内联SVG趋势折线)",
+              "proportion": "50% / 50%"
+            },
+            {
+              "id": "diag_log_stream",
+              "role": "纵向原始日志区(顶栏 ALL/ERROR/WARN 过滤钮 + 复制钮，<pre tabindex=0> 零截断)",
+              "proportion": "全宽纵向"
+            }
+          ]
+        },
+        "token_scale": {
+          "polarity": "light",
+          "heading_body_ratio": "1.7:1",
+          "type_scale_px": "Value 24px tabular-nums / Label 12.5px mono / Log 12.5px mono",
+          "spacing_step_px": "8 / 12 / 14 / 16px",
+          "radius_scale_px": "10px tile / 6px filter btn",
+          "hairline_border": "1px solid #e4e4e7"
+        },
+        "tokens": {
+          "polarity": "light",
+          "fonts": [
+            "system-ui",
+            "JetBrains Mono"
+          ],
+          "heading_px": 24,
+          "body_px": 13,
+          "surfaces": [
+            "#ffffff",
+            "#f4f4f5",
+            "#18181b"
+          ]
+        },
+        "motion": [
+          "filter-toggle · 120ms active background transition"
+        ],
+        "primitive_ref": "patterns/primitives/diagnostic-metric-sparkline.css",
+        "controls": [
+          "ALL / ERROR / WARN Log Level Filter",
+          "Capability-aware Copy Log Button"
+        ]
+      },
+      "created_at": "2026-12-22T15:05:00Z",
+      "usage": {
+        "use_count": 0,
+        "last_used_at": null
+      }
+    }
+  ]
+}

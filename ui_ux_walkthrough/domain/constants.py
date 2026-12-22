@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-PLATFORM_VERSION = "6.2.0"
+PLATFORM_VERSION = "6.3.0"
 
 REVIEW_SCHEMA_V5 = "ui-review-record/v5"
 REVIEW_SCHEMA_V6 = "ui-review-record/v6"

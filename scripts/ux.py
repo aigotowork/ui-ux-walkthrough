@@ -19,6 +19,9 @@ Underlying Orthogonal Toolset:
   review       Validate, aggregate, diff, changeset, and export multi-agent *-review.yaml records
   schema       Emit Draft 2020-12 JSON Schema for v6 contracts (zero-guesswork agent access)
   prd-check    Verify bidirectional alignment between SceneGraph, V6 ProductProject/PRD, and reviews
+  taste        Product Taste & Judgment Engine (validate/compile-brief/check-verdict/diff/calibrate/metabolism)
+  kit          Golden Slice Registry & <3000-token Implementation Design Kit Compiler (list-slices/extract-slice/compile)
+  dissect      1:1 full-page screenshot, bbox skeleton & real motion choreography capture (Node/Playwright)
   atlas        Start the 3-Space Interactive UX Atlas Decision Workbench
 """
 
@@ -62,6 +65,9 @@ Orthogonal Toolset:
   guard-prompt <prompt-file|-> [--strict] [--json]
   schema       <review|ontology|knowledge|decision|all>
   prd-check    --ontology <graph.yaml> --prd <v6-dir|prd.json> [--reviews-dir <dir>] [--json]
+  taste        <validate|stats|compile-brief|check-verdict|diff|calibrate|metabolism|propose|curate|ingest-proposals> [args...]
+  kit          <list-slices|extract-slice|compile> [args...]
+  dissect      <url> --id <subject-id> --out <subject-dir> [--max-height 7200]
   atlas        [--project <id>=<dir> ... | --project-dir .] [--port 8790] [--host 0.0.0.0]
 """
 
@@ -109,6 +115,36 @@ def main(argv: list[str] | None = None) -> int:
         return _load("schema_hub", "schema_hub.py").main(rest)
     if cmd == "prd-check":
         return _load("prd_check", "prd_check.py").main(rest)
+    if cmd == "taste":
+        eng_path = SCRIPT_DIR.parent / "reference_kit" / "judgment" / "engine.py"
+        spec = importlib.util.spec_from_file_location("reference_kit_engine", eng_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Cannot load {eng_path}")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        old_argv = sys.argv
+        try:
+            sys.argv = ["ux.py taste", *rest]
+            return mod.main()
+        finally:
+            sys.argv = old_argv
+    if cmd == "kit":
+        kc_path = SCRIPT_DIR.parent / "reference_kit" / "scripts" / "kit_compiler.py"
+        spec = importlib.util.spec_from_file_location("reference_kit_compiler", kc_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Cannot load {kc_path}")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        old_argv = sys.argv
+        try:
+            sys.argv = ["ux.py kit", *rest]
+            return mod.main()
+        finally:
+            sys.argv = old_argv
+    if cmd == "dissect":
+        import subprocess
+        script = SCRIPT_DIR.parent / "reference_kit" / "scripts" / "capture_dissection.mjs"
+        return subprocess.call(["node", str(script), *rest])
     if cmd == "atlas":
         mod = _load("serve_atlas", "serve-atlas.py")
         old_argv = sys.argv

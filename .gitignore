@@ -16,3 +16,7 @@ site/.wrangler/
 site/public/demo/
 .pm/experiments/*-screens/
 .ea/
+reference_kit/judgment/ledgers/.judgment.lock
+reference_kit/judgment/ledgers/proposals.jsonl
+reference_kit/judgment/ledgers/taste-calibrations.jsonl
+reference_kit/slices/.slices.lock

@@ -1,0 +1,58 @@
+/*
+ * Primitive: health-distribution-strip
+ * Archetype: analytics-dashboard / operational-workbench
+ * Replaces mediocre 4-card raw-number KPI walls with a compact proportional bar +
+ * baseline marker + clickable severity legend in a single 48px horizontal band.
+ * A11y Contract: .health-seg MUST be non-interactive <span> (aria-hidden="true");
+ * ONLY .health-chip pills are <button> filter triggers (prevents 8px undersized targets).
+ */
+
+.health-band {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e4e4e7);
+  border-radius: 10px;
+}
+
+.health-bar {
+  display: flex;
+  height: 8px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--track, #e4e4e7);
+  gap: 2px;
+}
+
+.health-seg { display: block; height: 100%; min-width: 4px; }
+.health-seg.is-ok { background: var(--ok, #059669); }
+.health-seg.is-warn { background: var(--warn, #d97706); }
+.health-seg.is-fail { background: var(--fail, #dc2626); }
+
+.health-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.health-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line, #e4e4e7);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12.5px/1 var(--font-mono, monospace);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .health-band { grid-template-columns: 1fr; gap: 10px; }
+  .health-chip { min-height: 44px; }
+}

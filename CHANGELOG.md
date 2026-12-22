@@ -2,6 +2,15 @@
 
 All notable changes to `ui-ux-walkthrough` are documented in this file.
 
+## [6.3.0] - 2026-12-22
+
+### Added
+- **Reference Kit Submodule (`reference_kit/`) & First-Class CLI Subcommands (`ux.py taste|kit|dissect`)**: Integrated the double-blind A/B validated taste judgment, golden slice registry, and `<3000 tokens` Implementation Design Kit compiler directly into `ui-ux-walkthrough` with zero machine-specific paths.
+- **Ledger Metabolism & Top-6 Injection Budget (`ux.py taste metabolism|compile-brief`)**: Tracks rule `hit_count`, `accepted_count`, and `dismissed_count` across anti-patterns (19) and upgrade-patterns (22), auto-demoting noisy rules and enforcing a Top-6 injection budget to prevent context dilution.
+- **Category-Isolated Golden Slices & Executable Primitives (`ux.py kit`)**: Ships 9 clean cross-category golden slices (launch sites + operational workbenches/dashboards) backed by portable CSS/TS primitives (including `diagnostic-metric-sparkline.css`, `health-distribution-strip.css`, `master-detail-workbench.css`, and `keyboard-list-nav.ts` v2), rejecting cross-category padding with explicit `coverage_gaps`.
+- **1:1 Dissection & Motion Choreography Capture (`ux.py dissect`)**: Captures full-page screenshots, exact element `bbox` wireframe blueprints, and real animation/keyframe choreography specs.
+- **Regression Suite (`tests/test_reference_kit.py`)**: End-to-end verification covering taste validation, Top-6 budget, category isolation, zero absolute path leakage, and Design Kit compilation.
+
 ## [6.2.0] - 2026-12-22
 
 ### Added

@@ -1,0 +1,59 @@
+/*
+ * Primitive: two-tier-sdk-stage
+ * Source grammar: Resend "Integrate this morning" monochrome-until-active selector + code stage
+ * Constraint: Tabs stay monochrome/muted at rest; only active tab carries brand accent + 2px bottom rule.
+ * Mobile: Horizontal scroll tab rail with >=44px hit height, zero wrapping into multi-row pill soup.
+ */
+
+.sdk-stage {
+  border: 1px solid var(--line, #e2ddd5);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  overflow: hidden;
+}
+
+.sdk-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line, #e2ddd5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sdk-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted, #52525b);
+  font: 500 13.5px/1 var(--font-mono, monospace);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sdk-tab:hover { color: var(--ink, #0f172a); }
+
+.sdk-tab[aria-selected="true"] {
+  color: var(--accent, #2563eb);
+}
+
+.sdk-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 0 10px;
+  height: 2px;
+  background: var(--accent, #2563eb);
+}
+
+.sdk-code-body {
+  margin: 0;
+  padding: 20px 22px;
+  font: 400 13.5px/1.65 var(--font-mono, monospace);
+  overflow-x: auto;
+}

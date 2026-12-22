@@ -27,6 +27,7 @@
 3. **分阶段 Clean-Room 走查（Phase-Gated）**：将“第一人称纯净体验（Stage 1）”“命中模式诊断（Stage 2~3）”与“反向合理性重审（Stage 4）”严格隔离，杜绝源码污染与吹毛求疵的伪需求。
 4. **多审查面心智评审与可生长经验库（`knowledge/`、`*-review.yaml`）**：将平台内核与场景经验库彻底解耦（4 套 `surface_mode`、6 大正交维度、6 大审查面 Facet、8 类 `page_role`、26 条可召回策略），支持单 Agent 综合或多 Agent 并发调度（`ux.py knowledge plan`）、防泄题派发门禁（`ux.py guard-prompt`）、子 Agent 交付质检（`ux.py review audit`）、商业成熟度定级（`toy`/`functional`/`commercial`）与高杠杆跃迁提案（`elevations[]`），并与上游 `ProductProject V6 / ProductPRD` 双向对齐。
 5. **3 空间交互式 UX Atlas（`ux.py atlas`）**：零构建人机决策工作台，按任务收口为 **01 产品与旅程 / 02 评审与决策（内联证据抽屉 + `expected_rev` 乐观并发裁决）/ 03 演进与经验库（语义对照、机器探针、视觉基准与策略信噪比飞轮）**，并面向协作 Agent 提供 `context / submit / verify` 三大意图原语与上游 V6 `ProductProject` ChangeSet 导出。
+6. **参考解剖、品位评判与 Design Kit 编译器（`reference_kit/`、`ux.py taste|kit|dissect`）**：通过严格品类隔离的黄金切片池、1:1 长图与动效编排采集器、账本新陈代谢引擎（Top-6 注入预算与命中率自维护）以及 `<3000 tokens` 可执行施工图纸编译器，系统性打破大模型“均值回归”平庸感（已在营销官网与运维工作台两场零历史双盲 A/B 实验中验证稳定领先）。
 
 ## 快速开始
 
@@ -86,6 +87,9 @@ ln -s "$(pwd)" ~/.config/opencode/skills/ui-ux-walkthrough
 | `ux.py diff` | 视口感知跨版本语义 Diff，识别已消项、新退化与高危未复测区 |
 | `ux.py merge` | 将审计覆盖率、基准预览图与断链安全回写本体 |
 | `ux.py atlas` | 启动交互式 UX Atlas Web 工作台 |
+| `ux.py taste` | 运行八维品位评判、纵向 `diff`、人机分歧校准与账本新陈代谢（Top-6 预算） |
+| `ux.py kit` | 管理品类隔离黄金切片并编译 `<3000 tokens` 可执行 Design Kit 施工图纸 |
+| `ux.py dissect` | 采集外部标杆 1:1 连续长图、`bbox` 骨架与真实动效编排沙盒 |
 
 > 通过 `pip install -e .` 安装后，也可直接使用 `ux-walkthrough <子命令>`。
 

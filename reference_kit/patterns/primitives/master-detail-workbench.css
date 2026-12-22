@@ -1,0 +1,48 @@
+/*
+ * Primitive: master-detail-workbench
+ * Archetype: operational-workbench / ai-copilot-workspace
+ * Constraint: Fixed 52px topbar + 320px scrollable queue rail + fluid detail stage.
+ * Mobile (<900px): Explicit list/detail view switch (never stack 2000px list above detail).
+ */
+
+.wb-shell {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--bg, #f4f4f5);
+  color: var(--ink, #18181b);
+}
+
+.wb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--surface, #ffffff);
+  border-bottom: 1px solid var(--line, #e4e4e7);
+}
+
+.wb-body {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.wb-rail {
+  overflow-y: auto;
+  background: var(--surface, #ffffff);
+  border-right: 1px solid var(--line, #e4e4e7);
+}
+
+.wb-stage {
+  overflow-y: auto;
+  padding: 20px 28px;
+}
+
+@media (max-width: 900px) {
+  .wb-body { grid-template-columns: 1fr; }
+  .wb-body[data-mobile-view="detail"] .wb-rail { display: none; }
+  .wb-body[data-mobile-view="list"] .wb-stage { display: none; }
+  .wb-stage { padding: 16px; }
+}
