@@ -32,7 +32,7 @@
       "title": "Interactive Compare & Attribution Specimen",
       "route": "/#inspect",
       "role": "companion",
-      "ux_scene_id": "inspect",
+      "ux_scene_id": "compare",
       "platforms": ["web", "mobile"],
       "states": ["default", "active"],
       "summary": "Hands-on comparison showing tap area overlap, 3-level attribution (control/component/scene), and Atlas preview.",

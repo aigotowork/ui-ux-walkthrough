@@ -1,498 +1,406 @@
 import {
   ATLAS_MODES,
-  ATTRIBUTION_CASES,
+  BIAS_PAIRS,
   CLEANROOM_STAGES,
   CLI_COMMANDS,
+  COMPARE_SCENARIOS,
   COPY,
+  EVIDENCE_FRAME_YAML,
   QUICKSTART_TABS,
-  routes,
+  RELEASE_VERSION,
+  REPO_URL,
 } from '../content/i18n.ts';
-import type { AtlasModeId, AttributionScope, Locale, QuickstartTabId } from '../content/types.ts';
+import type { AtlasModeId, CompareScenarioId, Locale, QuickstartTabId } from '../content/types.ts';
 
 export interface AppState {
   locale: Locale;
-  lensSplit: number;
+  scenario: CompareScenarioId;
   cleanroomStep: number;
-  attributionScope: AttributionScope | null;
-  preview: AttributionScope | null;
   atlasMode: AtlasModeId;
   quickstartTab: QuickstartTabId;
   mobileMenuOpen: boolean;
 }
 
-export function initialState(locale: Locale): AppState {
-  return { locale, lensSplit: 50, cleanroomStep: 0, attributionScope: null, preview: null,
-    atlasMode: 'map', quickstartTab: 'example', mobileMenuOpen: false };
-}
-
-function copyButton(locale: Locale, text: string, command = false): string {
-  return `<button ${command ? 'data-ux-id="start.commands.copy"' : ''} type="button" class="copy-btn" data-action="copy-text" data-copy="${escapeHtml(text)}" data-state="idle">${COPY[locale].copy_btn}</button>`;
+export function initialState(locale: Locale = 'en'): AppState {
+  return {
+    locale,
+    scenario: 'metadata',
+    cleanroomStep: 0,
+    atlasMode: 'journeys',
+    quickstartTab: 'prompt',
+    mobileMenuOpen: false,
+  };
 }
 
 export function escapeHtml(str: string): string {
   return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 }
 
-export function highlightYaml(yaml: string): string {
-  return yaml
-    .split('\n')
-    .map((line) => {
-      const m = line.match(/^(\s*)([a-zA-Z0-9_.-]+)(:)(.*)$/);
-      if (!m) return escapeHtml(line);
-      const [, indent, key, colon, rest] = m;
-      let valHtml = escapeHtml(rest);
-      if (rest.trim() === 'false') {
-        valHtml = ` <span class="tok-bool-false">false</span>`;
-      } else if (rest.trim() === 'true') {
-        valHtml = ` <span class="tok-bool-true">true</span>`;
-      } else if (rest) {
-        valHtml = `<span class="tok-val">${valHtml}</span>`;
-      }
-      return `${indent}<span class="tok-key">${escapeHtml(key)}</span>${colon}${valHtml}`;
-    })
-    .join('\n');
+export function atlasDemoUrl(mode: AtlasModeId, locale: Locale = 'en', embed = false): string {
+  const spec = ATLAS_MODES.find(m => m.id === mode) ?? ATLAS_MODES[0];
+  return `/demo/index.html?data=./atlas-data.json&imgBase=./&lang=${locale}${embed ? '&embed=1' : ''}${spec.hash}`;
 }
 
-function renderAtlasCanvas(mode: AtlasModeId, locale: Locale): string {
-  const isZh = locale === 'zh';
-  if (mode === 'map') {
-    return `
-      <div class="atlas-nodes">
-        <div class="atlas-node">
-          <div class="atlas-node-tag">DEPTH 0 · ROOT</div>
-          <div class="atlas-node-title">${isZh ? '首页画廊与筛选' : 'Home Gallery'}</div>
-          <div class="atlas-node-meta">12 ux_id · smooth</div>
-        </div>
-        <div class="atlas-node focus">
-          <div class="atlas-node-tag">DEPTH 1 · ACTIVE TRACE</div>
-          <div class="atlas-node-title">${isZh ? '无限画布工作台' : 'Canvas Workspace'}</div>
-          <div class="atlas-node-meta">12${isZh ? '帧' : 'f'} · #14..46</div>
-        </div>
-        <div class="atlas-node">
-          <div class="atlas-node-tag">DEPTH 2 · INSPECTOR</div>
-          <div class="atlas-node-title">${isZh ? '资产详情与元信息' : 'Asset Inspector'}</div>
-          <div class="atlas-node-meta">1 ${isZh ? '阻滞帧' : 'friction'}</div>
-        </div>
-      </div>
-      <div style="margin-top:16px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span>${isZh ? '轨迹叠加：studio-canvas-frames.yaml' : 'Trace overlay: studio-canvas-frames.yaml'}</span>
-        <span style="color:var(--cobalt)">${isZh ? '自动居中 · 零溢出胶囊' : 'Auto-centered · compact pills'}</span>
-      </div>
-    `;
-  }
-  if (mode === 'studio') {
-    return `
-      <div style="border:1px solid var(--line-strong);border-radius:12px;background:#FFF;padding:16px;">
-        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-bottom:12px;">
-          <span>${isZh ? '示例' : 'Demo'} · 390×844</span>
-          <span style="color:var(--coral)">2 ${isZh ? '热区挂载历史阻滞' : 'hotspots flagged'}</span>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div style="padding:12px;border-radius:10px;border:1.5px dashed var(--amber);background:var(--amber-soft);">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--amber);">node_actions</div>
-            <div style="font-size:12px;color:var(--ink-2);margin-top:4px;">${isZh ? '快捷操作栏 · 1 处跨组件阻滞' : 'Quick bar · 1 cross-component friction'}</div>
-          </div>
-          <div style="padding:12px;border-radius:10px;border:1.5px dashed var(--coral);background:var(--coral-soft);">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--coral);">zoom_hud</div>
-            <div style="font-size:12px;color:var(--ink-2);margin-top:4px;">${isZh ? '缩放控制栏 · 8px 空间重叠' : 'Zoom HUD · 8px spatial overlap'}</div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-  if (mode === 'issues') {
-    return `
-      <div style="border:1px solid var(--line);border-radius:12px;background:#FFF;overflow:hidden;">
-        <div class="atlas-issue-row">
-          <span><strong>390-multi</strong> · ${isZh ? '快捷栏与缩放栏重叠 8px' : 'Quick bar collides with Zoom HUD'}</span>
-          <span class="diff-chip regressed">scene · frustrated</span>
-        </div>
-        <div class="atlas-issue-row">
-          <span><strong>F-04</strong> · ${isZh ? '元信息面板内层滚动截胡' : 'Nested scrollbar clips metadata'}</span>
-          <span class="diff-chip warn">component · mismatch</span>
-        </div>
-        <div class="atlas-issue-row">
-          <span><strong>F-02</strong> · ${isZh ? 'CLI 代码块缺少复制入口' : 'CLI block missing copy control'}</span>
-          <span class="diff-chip warn">control · hesitation</span>
-        </div>
-      </div>
-    `;
-  }
+export function renderComparePanel(state: AppState): string {
+  const t = COPY[state.locale];
+  const sc = COMPARE_SCENARIOS.find(s => s.id === state.scenario) ?? COMPARE_SCENARIOS[0];
+  const l = state.locale;
   return `
-    <div style="border:1px solid var(--line);border-radius:12px;background:#FFF;overflow:hidden;">
-      <div class="atlas-issue-row">
-        <span><code>canvas_workspace::390x844::hud</code></span>
-        <span class="diff-chip fixed">${isZh ? '已消项 · smooth' : 'Resolved · smooth'}</span>
+    <div class="compare-task-bar">
+      <span class="mono-tag">${escapeHtml(t.compare_task_label)}</span>
+      <p>${escapeHtml(sc.task[l])}</p>
+    </div>
+    <div class="compare-columns">
+      <div class="compare-col is-trad">
+        <div class="compare-col-head">
+          <span class="compare-col-label">${escapeHtml(t.compare_trad_badge)}</span>
+          <span class="verdict-pill is-pass">${escapeHtml(t.compare_trad_status)}</span>
+        </div>
+        <h3>${escapeHtml(sc.traditionalTitle[l])}</h3>
+        <ul class="compare-list">
+          ${sc.traditionalChecks[l].map(line => `<li><span class="check-mark is-pass" aria-hidden="true">✓</span><span>${escapeHtml(line)}</span></li>`).join('')}
+        </ul>
+        <div class="compare-verdict is-pass">${escapeHtml(sc.traditionalVerdict[l])}</div>
       </div>
-      <div class="atlas-issue-row">
-        <span><code>run_detail::1440x900::meta</code></span>
-        <span class="diff-chip fixed">${isZh ? '3 项断言转为 true' : '3 assertions -> true'}</span>
-      </div>
-      <div class="atlas-issue-row">
-        <span><code>settings::390x844::export</code></span>
-        <span class="diff-chip warn">${isZh ? '高危未复测' : 'High-risk untested'}</span>
+      <div class="compare-col is-walk">
+        <div class="compare-col-head">
+          <span class="compare-col-label">${escapeHtml(t.compare_walk_badge)}</span>
+          <span class="verdict-pill is-fail">${escapeHtml(t.compare_walk_status)}</span>
+        </div>
+        <h3>${escapeHtml(sc.walkthroughTitle[l])}</h3>
+        <ul class="compare-list">
+          ${sc.walkthroughFindings[l].map(line => `<li><span class="check-mark is-fail" aria-hidden="true">!</span><span>${escapeHtml(line)}</span></li>`).join('')}
+        </ul>
+        <div class="compare-verdict is-fail">${escapeHtml(sc.walkthroughVerdict[l])}</div>
+        <div class="compare-cause">
+          <span class="mono-tag">${escapeHtml(t.compare_cause_label)}</span>
+          <p>${escapeHtml(sc.rootCause[l])}</p>
+        </div>
       </div>
     </div>
+    <p class="compare-takeaway"><strong>${escapeHtml(sc.takeaway[l])}</strong> ${escapeHtml(t.compare_note)}</p>
   `;
 }
 
-export function renderInspector(state: AppState): string {
-  const locale = state.locale;
-  const t = COPY[locale];
-  const item = ATTRIBUTION_CASES.find(c => c.scope === (state.preview ?? state.attributionScope));
-  if (!item) return `<p class="specimen-summary">${locale === 'zh' ? '聚焦图钉预览证据，点选后锁定归因。' : 'Focus a pin to preview the evidence. Select it to keep it open.'}</p>`;
-  return `
-    <div class="specimen-title-row">
-      <h3 class="specimen-title">${item.title[locale]}</h3>
-      <span class="friction-tag ${item.friction}">${item.friction}</span>
-    </div>
-    <p class="specimen-summary">${item.summary[locale]}</p>
-    <div class="yaml-sheet">
-      <div class="yaml-sheet-head">
-        <span>${t.pin_yaml_head}</span>
-        ${copyButton(locale, item.yaml)}
-      </div>
-      <div class="copy-status" role="status"></div>
-      <pre class="yaml-code"><code>${highlightYaml(item.excerpt)}</code></pre>
-    </div>
-    <div class="assertion-strip" role="group" aria-label="${t.pin_assertions}">
-      ${item.assertions.map(a => `
-        <div class="assertion-line">
-          <code>${escapeHtml(a.key)}</code>
-          <span class="diff-chip ${a.passed ? 'fixed' : 'regressed'}">${a.passed} · ${a.note[locale]}</span>
-        </div>`).join('')}
-    </div>
-    <div class="fix-note"><strong>${t.pin_fix_label}:</strong> ${item.fixHint[locale]}</div>`;
-}
-
-export function renderAtlas(state: AppState): string {
-  const mode = ATLAS_MODES.find(m => m.id === state.atlasMode)!;
-  const zh = state.locale === 'zh';
-  return `<div class="pin-chrome">
-      <span class="pin-dots"><i></i><i></i><i></i></span>
-      <span class="atlas-address">http://127.0.0.1:8790/<wbr>${routes[mode.id].split('&').map(part => escapeHtml(part)).join('<wbr>&amp;')}</span>
-    </div>
-    <div class="atlas-stage">
-      <div class="atlas-canvas">${renderAtlasCanvas(mode.id, state.locale)}</div>
-      <div class="atlas-aside">
-        <div>
-          <h3>${mode.title[state.locale]}</h3>
-          <p>${mode.subtitle[state.locale]}</p>
-          <ul class="atlas-bullets">${mode.highlights[state.locale].map(h => `<li>${h}</li>`).join('')}</ul>
-        </div>
-        <a data-ux-id="inspect.specimen.start" class="btn btn-ghost btn-sm" href="?qs=example#quickstart">${zh ? '本地启动 Atlas' : 'Start Atlas locally'} →</a>
-      </div>
-    </div>`;
-}
-
 export function renderApp(state: AppState): string {
-  const t = COPY[state.locale];
-  const isZh = state.locale === 'zh';
+  const l = state.locale;
+  const t = COPY[l];
+  const zh = l === 'zh';
+  const activeAtlas = ATLAS_MODES.find(m => m.id === state.atlasMode) ?? ATLAS_MODES[0];
+  const demoSrc = atlasDemoUrl(activeAtlas.id, l);
+  const embedSrc = atlasDemoUrl(activeAtlas.id, l, true);
 
-  const coverage = state.lensSplit;
   return `
-    <a href="#top" class="skip-link">${isZh ? '跳至正文' : 'Skip to content'}</a>
+    <a class="skip-link" href="#main-content">${escapeHtml(t.skip_nav)}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand">
-          <img src="/assets/logo-mark.svg" alt="" width="28" height="28" />
+        <a href="${zh ? '/zh/' : '/'}" class="brand">
+          <img src="/assets/logo-mark.svg" alt="" aria-hidden="true" width="28" height="28" />
           <span>ui-ux-walkthrough</span>
-          <span class="brand-ver">v4.2</span>
+          <span class="brand-ver">${RELEASE_VERSION}</span>
         </a>
-        <nav class="nav-links" aria-label="${isZh ? '主导航' : 'Primary'}">
-          <a href="#lens">${t.nav_lens}</a>
-          <a href="#pinboard">${t.nav_pinboard}</a>
-          <a href="#cleanroom">${t.nav_cleanroom}</a>
-          <a href="#atlas">${t.nav_atlas}</a>
-          <a href="#quickstart">${t.nav_start}</a>
-          <a href="#license">${t.nav_license}</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#compare">${escapeHtml(t.nav_compare)}</a>
+          <a href="#evidence">${escapeHtml(t.nav_evidence)}</a>
+          <a href="#cleanroom">${escapeHtml(t.nav_cleanroom)}</a>
+          <a href="#atlas">${escapeHtml(t.nav_atlas)}</a>
+          <a href="#quickstart">${escapeHtml(t.nav_start)}</a>
         </nav>
         <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="${isZh ? '语言' : 'Language'}">
-            <a href="/" lang="en" hreflang="en" aria-current="${!isZh}" class="lang-btn ${!isZh ? 'active' : ''}" data-action="set-lang" data-lang="en">EN</a>
-            <a href="/zh/" lang="zh" hreflang="zh" aria-current="${isZh}" class="lang-btn ${isZh ? 'active' : ''}" data-action="set-lang" data-lang="zh">中文</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <a href="/?lang=en" class="lang-btn ${l === 'en' ? 'active' : ''}" data-lang="en" ${l === 'en' ? 'aria-current="page"' : ''}>EN</a>
+            <a href="/zh/?lang=zh" class="lang-btn ${l === 'zh' ? 'active' : ''}" data-lang="zh" ${l === 'zh' ? 'aria-current="page"' : ''}>中文</a>
           </div>
-          <a class="btn btn-ghost btn-sm magnetic" href="https://github.com/aigotowork/ui-ux-walkthrough" target="_blank" rel="noreferrer"><span>${t.github} ↗</span></a>
-          <button type="button" class="mobile-menu-btn" data-action="toggle-menu" aria-controls="mobile-nav" aria-expanded="${state.mobileMenuOpen}" aria-label="${isZh ? '菜单' : 'Menu'}">${state.mobileMenuOpen ? '✕' : '☰'}</button>
+          <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">${escapeHtml(t.nav_github)} ↗</a>
+          <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="${escapeHtml(t.menu_open)}">☰</button>
         </div>
       </div>
-      <nav id="mobile-nav" class="mobile-drawer ${state.mobileMenuOpen ? 'open' : ''}" aria-label="${isZh ? '移动导航' : 'Mobile'}">
-        <a href="#lens" data-action="close-menu">${t.nav_lens}</a>
-        <a href="#pinboard" data-action="close-menu">${t.nav_pinboard}</a>
-        <a href="#cleanroom" data-action="close-menu">${t.nav_cleanroom}</a>
-        <a href="#atlas" data-action="close-menu">${t.nav_atlas}</a>
-        <a href="#quickstart" data-action="close-menu">${t.nav_start}</a>
-        <a href="#license" data-action="close-menu">${t.nav_license}</a>
-        <a href="https://github.com/aigotowork/ui-ux-walkthrough" data-action="close-menu" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+        <a href="#compare" data-action="close-menu">${escapeHtml(t.nav_compare)}</a>
+        <a href="#evidence" data-action="close-menu">${escapeHtml(t.nav_evidence)}</a>
+        <a href="#cleanroom" data-action="close-menu">${escapeHtml(t.nav_cleanroom)}</a>
+        <a href="#atlas" data-action="close-menu">${escapeHtml(t.nav_atlas)}</a>
+        <a href="#quickstart" data-action="close-menu">${escapeHtml(t.nav_start)}</a>
+        <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" data-action="close-menu">${escapeHtml(t.nav_github)} ↗</a>
       </nav>
     </header>
 
-    <main id="top" tabindex="-1">
+    <main id="main-content" tabindex="-1">
+      <!-- 00 · HERO -->
       <section class="hero">
         <div class="container">
           <div class="hero-grid">
             <div>
-              <div class="hero-kicker">
-                <span class="status-dot"></span>
-                <span>${t.kicker}</span>
-              </div>
-              <h1 class="hero-title ${isZh ? 'is-zh' : ''}">
-                <span class="line">${t.hero_l1}</span>
-                <span class="line serif-accent">${t.hero_l2}</span>
-                <span class="line">${t.hero_l3}</span>
+              <div class="hero-kicker"><span class="status-dot" aria-hidden="true"></span><span>${escapeHtml(t.hero_kicker)}</span></div>
+              <h1 class="hero-title ${zh ? 'is-zh' : ''}">
+                <span class="line">${escapeHtml(t.hero_line1)}</span>
+                <span class="line serif-accent">${escapeHtml(t.hero_line2)}</span>
+                <span class="line">${escapeHtml(t.hero_line3)}</span>
               </h1>
-              <p class="hero-sub">${t.hero_sub}</p>
+              <p class="hero-slogan">${escapeHtml(t.hero_slogan)}</p>
+              <p class="hero-sub">${escapeHtml(t.hero_sub)}</p>
               <div class="hero-cta-row">
-                <a href="#quickstart" data-ux-id="home.intro.start" class="btn btn-primary magnetic"><span>${t.cta_start} →</span></a>
-                <a href="#lens" data-ux-id="home.intro.inspect" class="btn btn-ghost magnetic"><span>${isZh ? '试试点击' : 'Try the demo'} ↓</span></a>
+                <a href="#quickstart" data-ux-id="home.intro.start" class="btn btn-primary magnetic"><span>${escapeHtml(t.cta_start)} →</span></a>
+                <a href="#compare" data-ux-id="home.intro.compare" class="btn btn-ghost">${escapeHtml(t.cta_compare)}</a>
               </div>
             </div>
-
             <div class="hero-stage" data-tilt-stage>
               <div class="hero-sculpture" data-tilt-target>
-                <img src="/assets/hero-light-atelier.webp" alt="" width="1600" height="900" />
+                <img src="/assets/hero-light-atelier.webp" alt="${escapeHtml(t.hero_art_alt)}" width="1280" height="720" fetchpriority="high" />
               </div>
               <div class="hero-caption-bar">
-                <span>${t.hero_caption}</span>
+                <span>${escapeHtml(t.hero_caption_left)}</span>
                 <span class="signal-legend">
-                  <span class="signal-item"><i style="background:var(--cobalt)"></i>${t.sig_entry}</span>
-                  <span class="signal-item"><i style="background:var(--amber)"></i>${t.sig_friction}</span>
-                  <span class="signal-item"><i style="background:var(--emerald)"></i>${t.sig_fixed}</span>
+                  <span class="signal-item"><i style="background:var(--emerald)"></i>${escapeHtml(t.signal_smooth)}</span>
+                  <span class="signal-item"><i style="background:var(--coral)"></i>${escapeHtml(t.signal_issue)}</span>
                 </span>
               </div>
             </div>
           </div>
-
-          <div class="spec-ledger reveal">
-            <div class="ledger-cell">
-              <div class="ledger-key">${t.l1_k}</div>
-              <div class="ledger-val">${t.l1_v}</div>
-              <div class="ledger-note">${t.l1_n}</div>
-            </div>
-            <div class="ledger-cell">
-              <div class="ledger-key">${t.l2_k}</div>
-              <div class="ledger-val">${t.l2_v}</div>
-              <div class="ledger-note">${t.l2_n}</div>
-            </div>
-            <div class="ledger-cell">
-              <div class="ledger-key">${t.l3_k}</div>
-              <div class="ledger-val">${t.l3_v}</div>
-              <div class="ledger-note">${t.l3_n}</div>
-            </div>
-            <div class="ledger-cell">
-              <div class="ledger-key">${t.l4_k}</div>
-              <div class="ledger-val">${t.l4_v}</div>
-              <div class="ledger-note">${t.l4_n}</div>
-            </div>
+          <div class="spec-ledger">
+            <div class="ledger-cell"><div class="ledger-key">${escapeHtml(t.ledger_1_k)}</div><div class="ledger-val">${escapeHtml(t.ledger_1_v)}</div><div class="ledger-note">${escapeHtml(t.ledger_1_n)}</div></div>
+            <div class="ledger-cell"><div class="ledger-key">${escapeHtml(t.ledger_2_k)}</div><div class="ledger-val">${escapeHtml(t.ledger_2_v)}</div><div class="ledger-note">${escapeHtml(t.ledger_2_n)}</div></div>
+            <div class="ledger-cell"><div class="ledger-key">${escapeHtml(t.ledger_3_k)}</div><div class="ledger-val">${escapeHtml(t.ledger_3_v)}</div><div class="ledger-note">${escapeHtml(t.ledger_3_n)}</div></div>
+            <div class="ledger-cell"><div class="ledger-key">${escapeHtml(t.ledger_4_k)}</div><div class="ledger-val">${escapeHtml(t.ledger_4_v)}</div><div class="ledger-note">${escapeHtml(t.ledger_4_n)}</div></div>
           </div>
         </div>
       </section>
 
-      <section id="lens" class="section" tabindex="-1">
+      <!-- 01 · COMPARISON -->
+      <section id="compare" class="section" tabindex="-1">
         <div class="container">
-          <div class="section-head reveal">
+          <div class="section-head">
             <div>
-              <div class="section-eyebrow">${t.lens_eyebrow}</div>
-              <h2 class="section-title">${t.lens_title}</h2>
+              <div class="section-eyebrow">${escapeHtml(t.compare_eyebrow)}</div>
+              <h2 class="section-title">${escapeHtml(t.compare_title)}</h2>
             </div>
-            <p class="section-desc">${t.lens_desc}</p>
+            <p class="section-desc">${escapeHtml(t.compare_desc)}</p>
           </div>
-
-          <div class="lens-shell reveal ${coverage < 50 ? 'legacy-only' : ''}" style="--split:${coverage}%">
-            <div class="lens-specimen-wrap">
-              <div class="lens-caption">${t.lens_demo}</div>
-              <div class="lens-photo">
-                <svg aria-hidden="true" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
-                  <rect width="400" height="170" fill="#dbeaf4"/><circle cx="290" cy="50" r="29" fill="#ffbc76"/>
-                  <path fill="#90b9cf" d="M0 110 112 30 216 110 338 66 400 82V170H0Z"/>
-                  <path fill="#52859d" d="M0 63 169 126 280 85 400 136V170H0Z"/>
-                  <path fill="#24586b" d="M0 149Q120 90 230 140T400 106V170H0Z"/>
-                </svg>
-                <span hidden>Field Notes · 400 × 170 · SVG</span>
-              </div>
-              <div class="tap-pair">
-                <button type="button" class="tap-details" aria-expanded="false">${t.lens_details}</button>
-                <button type="button" class="tap-minus" aria-label="${t.lens_minus}">−</button>
-                <output>100%</output>
-                <button type="button" class="tap-plus" aria-label="${t.lens_plus}">+</button>
-                <div class="tap-overlay" aria-hidden="true"><i></i><i></i></div>
-                <span class="tap-mark" aria-hidden="true">8 px</span>
-                <span class="tap-dot" hidden></span>
-              </div>
-            </div>
-            <div class="lens-explain">
-              <div class="tap-options">
-                <button type="button" data-tap="center" data-ux-id="inspect.specimen.center">${t.lens_center}</button>
-                <button type="button" data-tap="edge" data-ux-id="inspect.specimen.edge">${t.lens_edge}</button>
-              </div>
-              <p class="tap-result" role="status" data-hint="${isZh ? '选一个位置，看图片有什么变化。' : 'Choose a tap above to see what happens.'}"></p>
-              <div class="lens-reason"><strong class="lens-evidence"><b>${t.lens_cause}</b><b>${t.lens_legend}</b></strong><span>${t.lens_question}</span></div>
-              <div class="lens-stage" data-lens-stage>
-                <div class="lens-divider" aria-hidden="true">↔</div>
-                <input type="range" data-ux-id="inspect.specimen.compare" class="lens-range" min="0" max="100" value="${coverage}" aria-label="${t.lens_hint}" />
-              </div>
-              <div class="lens-presets">${[0,50,100].map((value,i)=>`
-                <button type="button" class="lens-preset ${coverage === value ? 'active' : ''}" aria-pressed="${coverage === value}" data-action="set-lens" data-split="${value}">${[t.lens_screen,t.lens_overlap,t.lens_targets][i]}</button>`).join('')}</div>
-            </div>
+          <div class="compare-tabs" role="tablist" aria-label="${escapeHtml(t.nav_compare)}">
+            ${COMPARE_SCENARIOS.map(sc => `
+              <button type="button" role="tab" id="sc-${sc.id}" aria-controls="compare-panel"
+                aria-selected="${sc.id === state.scenario}" tabindex="${sc.id === state.scenario ? 0 : -1}"
+                class="pill-tab ${sc.id === state.scenario ? 'active' : ''}"
+                data-ux-id="compare.scenario.select" data-action="set-scenario" data-scenario="${sc.id}">
+                ${escapeHtml(sc.label[l])}
+              </button>`).join('')}
+          </div>
+          <div id="compare-panel" class="compare-panel reveal" role="tabpanel" aria-labelledby="sc-${state.scenario}">
+            ${renderComparePanel(state)}
           </div>
         </div>
       </section>
 
-      <section id="pinboard" class="section" tabindex="-1">
+      <!-- 02 · EVIDENCE & BEFORE/AFTER FIX -->
+      <section id="evidence" class="section" tabindex="-1">
         <div class="container">
-          <div class="section-head reveal">
+          <div class="section-head">
             <div>
-              <div class="section-eyebrow">${t.pin_eyebrow}</div>
-              <h2 class="section-title">${t.pin_title}</h2>
+              <div class="section-eyebrow">${escapeHtml(t.ev_eyebrow)}</div>
+              <h2 class="section-title">${escapeHtml(t.ev_title)}</h2>
             </div>
-            <p class="section-desc">${t.pin_desc}</p>
+            <p class="section-desc">${escapeHtml(t.ev_desc)}</p>
           </div>
-
-          <div class="pinboard-grid reveal">
-            <div class="pin-canvas">
-              <div class="pin-chrome">
-                <span class="pin-dots"><i></i><i></i><i></i></span>
-                <span>${t.pin_chrome}</span>
+          <div class="evidence-brief reveal">
+            <div class="brief-row"><span class="brief-k">${escapeHtml(t.ev_expect_k)}</span><span class="brief-v">${escapeHtml(t.ev_expect_v)}</span></div>
+            <div class="brief-row"><span class="brief-k is-fail">${escapeHtml(t.ev_actual_k)}</span><span class="brief-v">${escapeHtml(t.ev_actual_v)}</span></div>
+            <div class="brief-row"><span class="brief-k is-accent">${escapeHtml(t.ev_cause_k)}</span><span class="brief-v">${escapeHtml(t.ev_cause_v)}</span></div>
+            <div class="brief-row"><span class="brief-k is-pass">${escapeHtml(t.ev_fix_k)}</span><span class="brief-v">${escapeHtml(t.ev_fix_v)}</span></div>
+          </div>
+          <div class="before-after-grid reveal">
+            <figure class="shot-figure is-before">
+              <div class="shot-head">
+                <span class="verdict-pill is-fail">${escapeHtml(t.ev_before_tag)}</span>
+                <span class="shot-meta">examples/minimal/screens/f03-meta-panel.png</span>
               </div>
-              <div class="pinboard-canvas" role="group" aria-label="${t.nav_pinboard}">
-                ${ATTRIBUTION_CASES.map((c, index) => `
-                  <button type="button" class="optical-pin is-${c.scope} ${c.scope === (state.preview ?? state.attributionScope) ? 'active' : ''}"
-                    data-ux-id="inspect.specimen.pin" data-action="set-scope" data-scope="${c.scope}" aria-controls="inspector" aria-pressed="${c.scope === state.attributionScope}">
-                    <span class="pin-index">0${index + 1}</span>
-                    <span class="pin-title">${c.badge[state.locale]}</span>
-                    <span class="pin-note">${c.title[state.locale]}</span>
+              <div class="shot-frame">
+                <img src="/demo/screens/f03-meta-panel.png" alt="${escapeHtml(t.ev_before_alt)}" width="1440" height="900" loading="lazy" />
+                <span class="shot-hotspot" style="left:64%;top:30%;width:32%;height:56%" aria-hidden="true">
+                  <span class="shot-hotspot-tag">meta_body</span>
+                </span>
+              </div>
+              <figcaption>${escapeHtml(t.ev_before_cap)}</figcaption>
+            </figure>
+            <figure class="shot-figure is-after">
+              <div class="shot-head">
+                <span class="verdict-pill is-pass">${escapeHtml(t.ev_after_tag)}</span>
+                <span class="shot-meta">examples/minimal/screens/f03-meta-panel-fixed.png</span>
+              </div>
+              <div class="shot-frame">
+                <img src="/demo/screens/f03-meta-panel-fixed.png" alt="${escapeHtml(t.ev_after_alt)}" width="1440" height="900" loading="lazy" />
+              </div>
+              <figcaption>${escapeHtml(t.ev_after_cap)}</figcaption>
+            </figure>
+          </div>
+          <details class="yaml-drawer">
+            <summary>${escapeHtml(t.ev_drawer_summary)}</summary>
+            <div class="yaml-sheet">
+              <div class="yaml-sheet-head">
+                <span class="yaml-note">${escapeHtml(t.ev_drawer_note)}</span>
+                <div class="copy-wrap">
+                  <span class="copy-status" role="status" aria-live="polite"></span>
+                  <button type="button" class="copy-btn" data-ux-id="evidence.yaml.copy" data-action="copy-text" data-copy="${escapeHtml(EVIDENCE_FRAME_YAML)}" hidden>${escapeHtml(t.copy_btn)}</button>
+                </div>
+              </div>
+              <pre><code>${escapeHtml(EVIDENCE_FRAME_YAML)}</code></pre>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 03 · CLEAN-ROOM ISOLATION -->
+      <section id="cleanroom" class="section" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">${escapeHtml(t.cr_eyebrow)}</div>
+              <h2 class="section-title">${escapeHtml(t.cr_title)}</h2>
+            </div>
+            <p class="section-desc">${escapeHtml(t.cr_desc)}</p>
+          </div>
+          <div class="bias-table reveal">
+            <div class="bias-head">
+              <span>${escapeHtml(t.cr_col_ai)}</span>
+              <span>${escapeHtml(t.cr_col_user)}</span>
+            </div>
+            ${BIAS_PAIRS.map(pair => `
+              <div class="bias-row">
+                <div class="bias-ai">${escapeHtml(pair.codingAi[l])}</div>
+                <div class="bias-user">${escapeHtml(pair.firstUser[l])}</div>
+              </div>`).join('')}
+          </div>
+          <div class="cleanroom-grid">
+            <div>
+              <h3 class="sub-heading">${escapeHtml(t.cr_loop_title)}</h3>
+              <div class="stage-list">
+                ${CLEANROOM_STAGES.map((st, idx) => `
+                  <button type="button" class="stage-row ${idx === state.cleanroomStep ? 'active' : ''}"
+                    data-ux-id="cleanroom.stage.select" data-action="set-stage" data-step="${idx}"
+                    aria-expanded="${idx === state.cleanroomStep}" aria-disabled="${idx === state.cleanroomStep}">
+                    <div class="stage-top">
+                      <span class="stage-step">${st.step}</span>
+                      <span class="stage-title">${escapeHtml(st.title[l])}</span>
+                      <span class="mono-tag">${escapeHtml(st.tag[l])}</span>
+                    </div>
+                    <p class="stage-guard">${escapeHtml(st.guardrail[l])}</p>
+                    <div class="stage-detail" ${idx === state.cleanroomStep ? '' : 'hidden'}>
+                      <p class="stage-body">${escapeHtml(st.desc[l])}</p>
+                    </div>
                   </button>`).join('')}
               </div>
             </div>
-            <div id="inspector" class="specimen-panel" aria-live="polite">${renderInspector(state)}</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="cleanroom" class="section" tabindex="-1">
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <div class="section-eyebrow">${t.cr_eyebrow}</div>
-              <h2 class="section-title">${t.cr_title}</h2>
-            </div>
-            <p class="section-desc">${t.cr_desc}</p>
-          </div>
-
-          <div class="cleanroom-grid reveal">
             <div class="cleanroom-art">
-              <img src="/assets/cleanroom-light-prism.webp" alt="" width="1600" height="900" loading="lazy" />
-            </div>
-            <div class="stage-list">
-              ${CLEANROOM_STAGES.map((st, idx) => `
-                <button type="button" class="stage-row ${idx === state.cleanroomStep ? 'active' : ''}" data-ux-id="inspect.specimen.stage" data-action="set-stage" data-step="${idx}"
-                  aria-expanded="${idx === state.cleanroomStep}" aria-controls="stage-${idx}" aria-labelledby="stage-label-${idx}">
-                  <span class="stage-num">${st.step}</span>
-                  <span>
-                    <span class="stage-head" id="stage-label-${idx}">
-                      <span class="stage-name">${st.title[state.locale]}</span>
-                      <span class="stage-tag">${st.tag[state.locale]}</span>
-                    </span>
-                    <span class="stage-detail" id="stage-${idx}">
-                      <span class="stage-body">${st.desc[state.locale]}</span>
-                      <span class="stage-guard">${st.guardrail[state.locale]}</span>
-                    </span>
-                  </span>
-                </button>
-              `).join('')}
+              <img src="/assets/cleanroom-light-prism.webp" alt="${escapeHtml(t.cr_art_alt)}" width="1280" height="720" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
+      <!-- 04 · LIVE UX ATLAS -->
       <section id="atlas" class="section" tabindex="-1">
         <div class="container">
-          <div class="section-head reveal">
+          <div class="section-head">
             <div>
-              <div class="section-eyebrow">${t.atlas_eyebrow}</div>
-              <h2 class="section-title">${t.atlas_title}</h2>
+              <div class="section-eyebrow">${escapeHtml(t.atlas_eyebrow)}</div>
+              <h2 class="section-title">${escapeHtml(t.atlas_title)}</h2>
             </div>
-            <p class="section-desc">${t.atlas_desc}</p>
+            <p class="section-desc">${escapeHtml(t.atlas_desc)}</p>
           </div>
-
-          <div class="atlas-bar reveal" role="tablist" aria-label="${t.nav_atlas}">
-            ${ATLAS_MODES.map(m => `
-              <button type="button" role="tab" id="atlas-${m.id}" aria-controls="atlas-panel"
-                aria-selected="${m.id === state.atlasMode}" tabindex="${m.id === state.atlasMode ? 0 : -1}"
-                class="atlas-tab ${m.id === state.atlasMode ? 'active' : ''}" data-ux-id="inspect.specimen.atlas" data-action="set-atlas" data-mode="${m.id}"
-              ><span>${m.index}</span><span>${m.title[state.locale]}</span></button>`).join('')}
+          <div class="atlas-toolbar">
+            <div class="atlas-tabs" role="tablist" aria-label="${escapeHtml(t.nav_atlas)}">
+              ${ATLAS_MODES.map(m => `
+                <button type="button" role="tab" id="atlas-${m.id}" aria-controls="atlas-stage"
+                  aria-selected="${m.id === state.atlasMode}" tabindex="${m.id === state.atlasMode ? 0 : -1}"
+                  class="pill-tab ${m.id === state.atlasMode ? 'active' : ''}"
+                  data-ux-id="atlas.mode.select" data-action="set-atlas" data-mode="${m.id}">
+                  <span class="tab-num">${m.index}</span> ${escapeHtml(m.title[l])}
+                </button>`).join('')}
+            </div>
+            <div class="atlas-links">
+              <a id="atlas-open-full" href="${escapeHtml(demoSrc)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">${escapeHtml(t.atlas_open_full)}</a>
+              <a data-ux-id="atlas.launch.local" href="?qs=example#quickstart" class="btn btn-primary btn-sm">${escapeHtml(t.atlas_local_cta)}</a>
+            </div>
           </div>
-          <div class="atlas-frame reveal" id="atlas-panel" role="tabpanel" tabindex="0" aria-labelledby="atlas-${state.atlasMode}">${renderAtlas(state)}</div>
+          <p id="atlas-subtitle" class="atlas-subtitle">${escapeHtml(activeAtlas.subtitle[l])}</p>
+          <div id="atlas-stage" class="atlas-frame reveal" role="tabpanel" aria-labelledby="atlas-${state.atlasMode}">
+            <iframe id="atlas-iframe" src="${escapeHtml(embedSrc)}" title="${escapeHtml(t.atlas_iframe_title)}" loading="lazy"></iframe>
+          </div>
         </div>
       </section>
 
+      <!-- 05 · QUICK START -->
       <section id="quickstart" class="section" tabindex="-1">
         <div class="container">
-          <div class="section-head reveal">
+          <div class="section-head">
             <div>
-              <div class="section-eyebrow">${t.qs_eyebrow}</div>
-              <h2 class="section-title">${t.qs_title}</h2>
+              <div class="section-eyebrow">${escapeHtml(t.qs_eyebrow)}</div>
+              <h2 class="section-title">${escapeHtml(t.qs_title)}</h2>
             </div>
-            <p class="section-desc">${t.qs_desc}</p>
+            <p class="section-desc">${escapeHtml(t.qs_desc)}</p>
+          </div>
+          <div class="qs-tabs" role="tablist" aria-label="${escapeHtml(t.nav_start)}">
+            ${QUICKSTART_TABS.map(q => `
+              <button type="button" role="tab" id="qs-${q.id}" aria-controls="term-${q.id}"
+                aria-selected="${q.id === state.quickstartTab}" tabindex="${q.id === state.quickstartTab ? 0 : -1}"
+                class="pill-tab ${q.id === state.quickstartTab ? 'active' : ''}"
+                data-ux-id="start.commands.select" data-action="set-qs" data-tab="${q.id}">
+                ${escapeHtml(q.label[l])}
+              </button>`).join('')}
+          </div>
+          <div class="qs-panels">
+            ${QUICKSTART_TABS.map(q => `
+              <div class="term-box ${q.id === state.quickstartTab ? 'active' : ''}" role="tabpanel" id="term-${q.id}" aria-labelledby="qs-${q.id}" ${q.id === state.quickstartTab ? '' : 'hidden'}>
+                <div class="term-head">
+                  <p class="term-caption">${escapeHtml(q.caption[l])}</p>
+                  <div class="copy-wrap">
+                    <span class="copy-status" role="status" aria-live="polite"></span>
+                    <button type="button" class="copy-btn" data-ux-id="start.commands.copy" data-action="copy-text" data-copy="${escapeHtml(q.code[l])}" hidden>${escapeHtml(t.copy_btn)}</button>
+                  </div>
+                </div>
+                <pre class="term-pre ${q.kind === 'prompt' ? 'is-prompt' : ''}"><code>${escapeHtml(q.code[l])}</code></pre>
+              </div>`).join('')}
           </div>
 
-          <div class="qs-grid reveal">
-            <div>
-              <div class="qs-tabs" role="tablist" aria-label="${t.nav_start}">
-                ${QUICKSTART_TABS.map(q => `
-                  <button type="button" role="tab" id="qs-${q.id}" aria-controls="term-${q.id}"
-                    aria-selected="${q.id === state.quickstartTab}" tabindex="${q.id === state.quickstartTab ? 0 : -1}"
-                    class="qs-tab ${q.id === state.quickstartTab ? 'active' : ''}" data-ux-id="start.commands.select" data-action="set-qs" data-tab="${q.id}">${q.label[state.locale]}</button>`).join('')}
-              </div>
-              ${QUICKSTART_TABS.map(q => `
-                <div class="term-box ${q.id === state.quickstartTab ? 'active' : ''}" role="tabpanel" id="term-${q.id}" aria-labelledby="qs-${q.id}">
-                  <div class="term-head">
-                    <span>${q.caption[state.locale]}</span>
-                    ${copyButton(state.locale, q.code, true)}
-                  </div>
-                  <div class="copy-status" role="status"></div>
-                  <pre class="term-pre"><code>${escapeHtml(q.code)}</code></pre>
-                </div>`).join('')}
+          <div class="cli-index">
+            <div class="cli-index-head">
+              <h3>${escapeHtml(t.cli_index_title)}</h3>
+              <span>${escapeHtml(t.cli_index_sub)}</span>
             </div>
-
-            <div class="cli-table">
-              ${CLI_COMMANDS.map((c) => `
+            <div class="cli-list">
+              ${CLI_COMMANDS.map(item => `
                 <div class="cli-row">
-                  <code>${escapeHtml(c.cmd)}</code>
-                  <span>${c.desc[state.locale]}</span>
-                </div>
-              `).join('')}
+                  <span class="mono-tag">${item.tag}</span>
+                  <code class="cli-cmd">${escapeHtml(item.cmd)}</code>
+                  <span class="cli-desc">${escapeHtml(item.desc[l])}</span>
+                  <div class="copy-wrap cli-copy-wrap">
+                    <span class="copy-status" role="status" aria-live="polite"></span>
+                    <button type="button" class="copy-btn cli-copy-btn" data-ux-id="start.cli.copy" data-action="copy-text" data-copy="${escapeHtml(item.cmd)}" hidden>${escapeHtml(t.copy_btn)}</button>
+                  </div>
+                </div>`).join('')}
             </div>
           </div>
         </div>
       </section>
 
-      <section id="license" class="section" tabindex="-1">
+      <!-- 06 · LICENSE -->
+      <section id="license" class="section license-section" tabindex="-1">
         <div class="container">
-          <div class="section-head reveal">
+          <div class="section-head">
             <div>
-              <div class="section-eyebrow">${t.lic_eyebrow}</div>
-              <h2 class="section-title">${t.lic_title}</h2>
+              <div class="section-eyebrow">${escapeHtml(t.lic_eyebrow)}</div>
+              <h2 class="section-title">${escapeHtml(t.lic_title)}</h2>
             </div>
-            <p class="section-desc">${t.lic_desc}</p>
+            <p class="section-desc">${escapeHtml(t.lic_desc)}</p>
           </div>
-          <div class="license-split reveal">
-            <div class="license-col">
-              <h3><span style="color:var(--emerald)">●</span>${t.lic_free_h}</h3>
-              <p>${t.lic_free_p}</p>
-            </div>
-            <div class="license-col">
-              <h3><span style="color:var(--cobalt)">●</span>${t.lic_com_h}</h3>
-              <p>${t.lic_com_p}</p>
-              <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
-                <a class="btn btn-ghost btn-sm magnetic" href="https://github.com/aigotowork/ui-ux-walkthrough/blob/main/LICENSE" target="_blank" rel="noreferrer"><span>${t.lic_cta_license} ↗</span></a>
-                <a class="btn btn-primary btn-sm magnetic" href="https://github.com/aigotowork/ui-ux-walkthrough/issues" target="_blank" rel="noreferrer"><span>${t.lic_cta_contact} →</span></a>
-              </div>
-            </div>
+          <div class="license-links">
+            <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${escapeHtml(t.lic_repo)} ↗</a>
+            <a href="${REPO_URL}/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${escapeHtml(t.lic_docs_zh)}</a>
+            <a href="${REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${escapeHtml(t.lic_license)}</a>
+            <a href="/llms-full.txt" class="btn btn-ghost">${escapeHtml(t.lic_llms)}</a>
           </div>
         </div>
       </section>
@@ -500,16 +408,15 @@ export function renderApp(state: AppState): string {
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="/assets/logo-mark.svg" alt="ui-ux-walkthrough" width="22" height="22" style="border-radius:5px;" />
-          <span>${t.footer_tagline}</span>
+        <div class="footer-brand">
+          <strong>ui-ux-walkthrough</strong> <span>${RELEASE_VERSION}</span>
+          <p>${escapeHtml(t.footer_tagline)}</p>
         </div>
         <div class="footer-links">
-          <a href="#license">PolyForm Noncommercial 1.0.0</a>
-          <a href="https://github.com/aigotowork/ui-ux-walkthrough/blob/main/ARCHITECTURE.md" target="_blank" rel="noreferrer">${t.footer_docs}</a>
-          <a href="https://github.com/aigotowork/ui-ux-walkthrough/blob/main/SKILL.md" target="_blank" rel="noreferrer">${t.footer_skill}</a>
-          <a href="https://github.com/aigotowork/ui-ux-walkthrough/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">${t.footer_changelog}</a>
-          <a href="https://github.com/aigotowork/ui-ux-walkthrough" target="_blank" rel="noreferrer">${t.footer_repo} ↗</a>
+          <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="${REPO_URL}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>
         </div>
       </div>
     </footer>

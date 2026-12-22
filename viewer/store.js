@@ -23,6 +23,7 @@ export class AtlasStore {
   }
 
   loadPayload(data, { resetSelection = false } = {}) {
+    this.raw = data;
     this.domain = buildDomainIndex(data);
     if (data?.project_id) this.activeProjectId = data.project_id;
 
@@ -31,7 +32,7 @@ export class AtlasStore {
         this.mode = 'map';
         this.lens = 'guide';
         this.showHotspots = true;
-        this.mapRailCollapsed = isMobile();
+        this.mapRailCollapsed = isMobile() || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('embed') === '1');
         this.studioRailHidden = false;
       }
       this.selectedSceneId = this.scenes[0]?.id || null;
@@ -616,6 +617,14 @@ export class AtlasStore {
 
   async loadDiff() {
     if (!this.diffOldId || !this.diffNewId) return;
+    const staticKey = `${this.diffOldId}__${this.diffNewId}`;
+    if (this.raw?.static_diffs?.[staticKey]) {
+      this.diffResult = this.raw.static_diffs[staticKey];
+      this.diffError = null;
+      this.diffLoading = false;
+      this.emit('all');
+      return;
+    }
     this.diffLoading = true;
     this.diffError = null;
     this.emit('all');

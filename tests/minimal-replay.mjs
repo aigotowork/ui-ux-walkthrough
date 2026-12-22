@@ -39,7 +39,7 @@ try {
     if (capture) await page.screenshot({path:fileURLToPath(new URL(frame.image_path,demo))});
   }
   assert.ok(await page.locator('#meta_body').evaluate(el=>el.scrollHeight>el.clientHeight));
-  await page.goto(origin+'/#mode=journeys');
+  await page.goto(origin+'/#mode=journeys&trace=onboarding-demo');
   for (const frame of frames) {
     const preview = ontology.scenes.find(s=>s.id===frame.scene_id).preview_image;
     const url = origin+'/api/image?path='+encodeURIComponent(frame.image_path);

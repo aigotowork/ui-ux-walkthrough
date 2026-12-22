@@ -9,7 +9,7 @@ class TextTransfer {
   private readonly box: HTMLElement;
 
   constructor(private readonly button: HTMLButtonElement, readonly locale: Locale, readonly text: string) {
-    this.box = button.closest<HTMLElement>('.term-box, .yaml-sheet')!;
+    this.box = button.closest<HTMLElement>('.term-box, .yaml-sheet, .cli-row')!;
     const canWrite = window.isSecureContext && typeof navigator.clipboard?.writeText === 'function';
     this.state = !text ? 'empty' : canWrite ? 'copy' : 'select';
     this.render(this.state);
@@ -41,13 +41,13 @@ class TextTransfer {
   refreshSelection() {
     if (this.state !== 'selected') return;
     const selection = window.getSelection();
-    const code = this.box.querySelector('pre code');
+    const code = this.box.querySelector('pre code, code');
     if (!selection || !code?.contains(selection.anchorNode) || !code.contains(selection.focusNode) ||
         selection.toString() !== this.text || this.box.hidden) this.render('select');
   }
 
   private select(canSelect: boolean) {
-    const code = this.box.querySelector('pre code')!;
+    const code = this.box.querySelector('pre code, code')!;
     code.textContent = this.text;
     let selected = false;
     if (canSelect && !this.button.closest('[hidden], .term-box:not(.active)')) {

@@ -41,7 +41,7 @@ def _load(name: str, filename: str):
     return mod
 
 
-USAGE = """Usage: ux.py <command> [args...]
+USAGE = """Usage: {prog} <command> [args...]
 
 Primary Agent Intent Primitives (v6):
   context      [--project-dir .] [--scene <id>] [--mode ...] [--facets ...] [--dispatch single|multi|auto] [--focus ...] [--json]
@@ -68,8 +68,10 @@ Orthogonal Toolset:
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else list(argv)
+    prog = Path(sys.argv[0]).name or "ux-walkthrough"
+    usage = USAGE.format(prog=prog).strip()
     if not args or args[0] in ("-h", "--help", "help"):
-        print(USAGE.strip())
+        print(usage)
         return 0
 
     cmd, rest = args[0], args[1:]
@@ -116,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
         finally:
             sys.argv = old_argv
 
-    print(f"Unknown command: {cmd}\n\n{USAGE.strip()}", file=sys.stderr)
+    print(f"Unknown command: {cmd}\n\n{usage}", file=sys.stderr)
     return 2
 
 

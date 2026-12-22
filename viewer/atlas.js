@@ -1,4 +1,5 @@
-import { h, mount, imgUrl, setActiveProject } from './ui.js';
+import { h, mount, imgUrl, setActiveProject, IS_EN, IS_EMBED } from './ui.js';
+import { localizeViewer } from './i18n.js';
 import { AtlasStore } from './store.js';
 import { renderMap, renderMapCanvas, renderSearchDropdown, drawMapEdges } from './view-map.js';
 import { renderGuideBanner, renderStudio, renderStudioTree } from './view-studio.js';
@@ -272,14 +273,23 @@ function renderScope(st, scope) {
   else if (st.mode === 'visual-diff') renderVisualDiff(st);
   else if (st.mode === 'reviews') renderReviews(st);
   else if (st.mode === 'flywheel') renderFlywheel(st);
+  if (IS_EN) localizeViewer(document.body);
+}
+
+if (IS_EMBED) document.documentElement.classList.add('is-embed');
+if (IS_EN) {
+  document.documentElement.lang = 'en';
+  localizeViewer(document.body);
 }
 
 /* ===== Bootstrap & Static Shell Bindings ===== */
 
+const STATIC_DATA_URL = new URLSearchParams(location.search).get('data') || '';
 let activeProjects = [];
 let activeProjectId = null;
 
 async function fetchProjects() {
+  if (STATIC_DATA_URL) return { projects: [], active_default: null };
   try {
     const resp = await fetch('/api/projects', { cache: 'no-store' });
     if (!resp.ok) return { projects: [], active_default: null };
@@ -296,21 +306,25 @@ async function fetchProjects() {
 async function boot({ projectId = null, resetSelection = false } = {}) {
   $('#btnReload').disabled = true;
   try {
-    if (!activeProjects.length) {
-      const meta = await fetchProjects();
-      activeProjects = meta.projects;
-      const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
-      const hashProj = hashParams.get('project');
-      const hashValid = hashProj && activeProjects.some((p) => p.id === hashProj);
-      activeProjectId = projectId || (hashValid ? hashProj : (meta.active_default || activeProjects[0]?.id || null));
-    } else if (projectId) {
-      activeProjectId = projectId;
+    if (!STATIC_DATA_URL) {
+      if (!activeProjects.length) {
+        const meta = await fetchProjects();
+        activeProjects = meta.projects;
+        const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+        const hashProj = hashParams.get('project');
+        const hashValid = hashProj && activeProjects.some((p) => p.id === hashProj);
+        activeProjectId = projectId || (hashValid ? hashProj : (meta.active_default || activeProjects[0]?.id || null));
+      } else if (projectId) {
+        activeProjectId = projectId;
+      }
     }
 
     setActiveProject(activeProjectId);
-    const atlasUrl = activeProjectId
-      ? `/api/atlas?project=${encodeURIComponent(activeProjectId)}`
-      : '/api/atlas';
+    const atlasUrl = STATIC_DATA_URL || (
+      activeProjectId
+        ? `/api/atlas?project=${encodeURIComponent(activeProjectId)}`
+        : '/api/atlas'
+    );
     const resp = await fetch(atlasUrl, { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();

@@ -21,10 +21,10 @@ frames:
 
   - frame_id: F-02
     frame_type: keyframe
-    scene_id: inspect
+    scene_id: compare
     viewport: "1440x900"
     image_path: .pm/experiments/site-m1-screens/02-inspect-desktop.png
-    via_ux_id: home.intro.inspect
+    via_ux_id: home.intro.compare
     situated_cognition:
       expectation: "See concrete proof of a defect that green E2E tests miss."
       observation: "Interactive X-Ray lens slider clearly contrasts '42/42 E2E clicks passed' against 8px HUD overlap with exact friction_target and boolean invariant."

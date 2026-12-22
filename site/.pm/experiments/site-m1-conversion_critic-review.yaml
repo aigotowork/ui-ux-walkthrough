@@ -16,7 +16,7 @@ context:
     - conversion
   scenes:
     - home
-    - inspect
+    - compare
     - start
   prd_path: site/.pm/prd.json
   trace_ids:

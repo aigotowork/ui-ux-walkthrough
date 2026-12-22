@@ -15,7 +15,7 @@ context:
     - commercial_conversion
   scenes:
     - home
-    - inspect
+    - compare
     - start
   prd_path: site/.pm/prd.json
   trace_ids:
@@ -44,7 +44,7 @@ annotations:
   - id: ann-ia2
     target:
       kind: scene
-      ref: inspect
+      ref: compare
     dimension: aesthetic_metaphor
     sentiment: positive
     tags:

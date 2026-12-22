@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 4173",
-    "build": "tsc --noEmit && node --test tests/contracts.test.mjs && vite build",
+    "export:demo": "python3 scripts/export-demo.py",
+    "dev": "npm run export:demo && vite --host 0.0.0.0 --port 4173",
+    "build": "npm run export:demo && tsc --noEmit && node --test tests/contracts.test.mjs && vite build",
     "test": "node tests/walkthrough.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "deploy": "npm run build && wrangler deploy"

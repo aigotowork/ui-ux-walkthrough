@@ -13,5 +13,6 @@ venv/
 site/node_modules/
 site/dist/
 site/.wrangler/
+site/public/demo/
 .pm/experiments/*-screens/
 .ea/

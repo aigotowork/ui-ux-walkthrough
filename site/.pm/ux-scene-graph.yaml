@@ -4,12 +4,12 @@ app_name: UI UX Walkthrough Website
 app_url: https://ui-ux-walkthrough.aigotowork.work/
 surface_mode: persuade
 prd_path: .pm/prd.json
-data_snapshot: Bilingual walkthrough demo with three attribution scopes
+data_snapshot: Bilingual 7-section product persuasion flow with live static UX Atlas
 guide_flows:
   - id: evaluate
-    title: Inspect and try
-    goal: Compare the defect, attribute it and run the example.
-    steps: [home, inspect, start]
+    title: Understand, inspect evidence, and adopt
+    goal: Compare traditional tests vs walkthrough, inspect real before/after proof, try live Atlas, and copy AI prompt.
+    steps: [home, compare, start]
 scenes:
   - id: home
     name: Product introduction
@@ -19,43 +19,41 @@ scenes:
     prd_screen_id: site-home
     depth: 0
     parent_id: null
-    status: unvisited
+    status: audited
     patterns: [inline_disclosure]
     hosts_needs:
-      - {id: evaluate_tool, role: primary, summary: Understand what a passing test can miss.}
+      - {id: evaluate_tool, role: primary, summary: Understand in 5 seconds that AI can walk through products like a real user.}
     components:
       - id: intro
         name: Product promise
         role: content_hero
         prominence: primary
         affordances:
-          - {ux_id: home.intro.inspect, label: Inspect demo, action_type: navigate, disclosure: always_visible, leads_to: inspect}
-          - {ux_id: home.intro.start, label: Quick start, action_type: navigate, disclosure: always_visible, leads_to: start}
-  - id: inspect
-    name: Compare and attribute
+          - {ux_id: home.intro.start, label: Hand this to your AI, action_type: navigate, disclosure: always_visible, leads_to: start}
+          - {ux_id: home.intro.compare, label: See what tests miss, action_type: navigate, disclosure: always_visible, leads_to: compare}
+  - id: compare
+    name: Compare, evidence, and live Atlas
     kind: primary_scene
     surface_mode: persuade
     prd_screen_id: site-inspect
     depth: 1
     parent_id: home
-    entry_trigger: Inspect demo
-    status: unvisited
+    entry_trigger: See what tests miss
+    status: audited
     patterns: [inline_disclosure]
     hosts_needs:
-      - {id: locate_cause, role: primary, summary: See which action is blocked and why.}
+      - {id: prove_value, role: primary, summary: See how passing tests miss real UX friction and inspect before/after proof in live Atlas.}
     components:
       - id: specimen
-        name: Diagnosis
+        name: Persuasion and proof
         role: inspector
         prominence: primary
         affordances:
-          - {ux_id: inspect.specimen.compare, label: Reveal tap areas, action_type: filter_view, disclosure: always_visible}
-          - {ux_id: inspect.specimen.center, label: Tap center of Details, action_type: disclose, disclosure: always_visible}
-          - {ux_id: inspect.specimen.edge, label: Tap right edge of Details, action_type: filter_view, disclosure: always_visible}
-          - {ux_id: inspect.specimen.pin, label: Select attribution, action_type: disclose, disclosure: always_visible}
-          - {ux_id: inspect.specimen.stage, label: Inspect stage, action_type: disclose, disclosure: always_visible}
-          - {ux_id: inspect.specimen.atlas, label: Preview Atlas view, action_type: filter_view, disclosure: always_visible}
-          - {ux_id: inspect.specimen.start, label: Try example, action_type: navigate, disclosure: always_visible, leads_to: start}
+          - {ux_id: compare.scenario.select, label: Switch comparison scenario, action_type: filter_view, disclosure: always_visible}
+          - {ux_id: evidence.yaml.copy, label: Copy StateFrame YAML, action_type: copy_export, disclosure: inline_disclosure}
+          - {ux_id: cleanroom.stage.select, label: Inspect clean-room stage, action_type: disclose, disclosure: always_visible}
+          - {ux_id: atlas.mode.select, label: Switch live Atlas mode, action_type: filter_view, disclosure: always_visible}
+          - {ux_id: atlas.launch.local, label: Run on your own project, action_type: navigate, disclosure: always_visible, leads_to: start}
   - id: start
     name: Quick start
     kind: primary_scene
@@ -64,20 +62,20 @@ scenes:
     prd_screen_id: site-start
     depth: 1
     parent_id: home
-    entry_trigger: Quick start
-    status: unvisited
+    entry_trigger: Hand this to your AI
+    status: audited
     patterns: [inline_disclosure]
     hosts_needs:
-      - {id: run_example, role: primary, summary: Copy a runnable example and check license terms.}
+      - {id: adopt_tool, role: primary, summary: Copy AI prompt or setup commands and check license terms.}
     components:
       - id: commands
-        name: Installation commands
+        name: Adoption entrypoints
         role: inspector
         prominence: primary
         affordances:
-          - {ux_id: start.commands.select, label: Choose setup, action_type: filter_view, disclosure: always_visible}
-          - {ux_id: start.commands.copy, label: Copy command, action_type: copy_export, disclosure: always_visible}
+          - {ux_id: start.commands.select, label: Choose setup tab, action_type: filter_view, disclosure: always_visible}
+          - {ux_id: start.commands.copy, label: Copy prompt or command, action_type: copy_export, disclosure: always_visible}
 transitions:
-  - {from: home, to: inspect, trigger: Inspect demo, via_ux_id: home.intro.inspect, reversible: true}
-  - {from: home, to: start, trigger: Quick start, via_ux_id: home.intro.start, reversible: true}
-  - {from: inspect, to: start, trigger: Try example, via_ux_id: inspect.specimen.start, reversible: true}
+  - {from: home, to: compare, trigger: See what tests miss, via_ux_id: home.intro.compare, reversible: true}
+  - {from: home, to: start, trigger: Hand this to your AI, via_ux_id: home.intro.start, reversible: true}
+  - {from: compare, to: start, trigger: Run on your own project, via_ux_id: atlas.launch.local, reversible: true}

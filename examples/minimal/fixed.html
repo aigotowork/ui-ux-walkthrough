@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes · Atlas demo workspace (Fixed)</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #faf9f6; color: #162339; font: 16px/1.5 system-ui, sans-serif }
+  header { margin: 4vh 4vw; height: 10vh; display:flex; align-items:center; gap:24px; border-bottom:1px solid #d1d4d9 }
+  strong { font: bold 32px Georgia,serif }
+  small { color:#465770; font: 14px monospace }
+  input, button { color:inherit; background:white; border:1px solid #cfd4dc; padding:12px 16px; border-radius:8px; font:inherit }
+  button { cursor:pointer; text-align:left }
+  button:hover { border-color:#215db1 }
+  #art { margin-left:4vw; width:56vw }
+  svg { display:block; width:100%; border-radius:8px; margin-bottom:10px }
+  aside { position:absolute; left:64vw; top:18vh; width:32vw }
+  #meta_toggle { width:100%; height:12vh; font-weight:bold; font-size:20px; display:flex; justify-content:space-between; align-items:center }
+  #meta_body { height:56vh; margin:0; padding:22px; background:#ffffff; border:1px solid #cfd4dc; border-top:0; border-radius:0 0 10px 10px; display:flex; flex-direction:column; gap:16px }
+  .kv-list { display:grid; grid-template-columns:110px 1fr; gap:10px 14px; font-size:15px }
+  .kv-k { color:#465770; font-weight:600 }
+  .kv-v { color:#162339; font-weight:500 }
+  .swatches { display:flex; gap:8px; align-items:center }
+  .swatch { width:18px; height:18px; border-radius:4px; border:1px solid rgba(22,35,57,.18) }
+  .cli-card { margin-top:auto; padding:14px 16px; background:#111827; color:#e2e8f0; border-radius:8px; display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .cli-card code { font:13px/1.5 monospace; color:#6ee7b7; word-break:break-all }
+  #copy_cli { background:#2563eb; color:#fff; border-color:#2563eb; font-weight:600; white-space:nowrap; padding:9px 14px }
+  #copy_cli[data-copied="true"] { background:#047354; border-color:#047354 }
+</style>
+<main id="detail">
+  <header id="header_actions"><button id="back">← Gallery</button><strong id="title">Tidal range / 01</strong><small>ATLAS DEMO / FIXED METADATA PANEL</small></header>
+  <div id="art"><svg viewBox="0 0 600 360" aria-hidden="true"><rect width="600" height="360" fill="#d1e4e3"/><circle cx="100" cy="130" r="63" fill="#f7a456"/><path fill="#5e9eab" d="M0 200 Q100 40 600 230 V360 H0Z"/><path fill="#275777" d="M0 255 Q500 350 600 150 V360 H0Z"/></svg></div>
+  <aside>
+    <button id="meta_toggle" aria-expanded="true" aria-controls="meta_body"><span>Metadata</span><span>−</span></button>
+    <div id="meta_body">
+      <div class="kv-list">
+        <span class="kv-k">Collection</span><span class="kv-v">Tidal range</span>
+        <span class="kv-k">Format</span><span class="kv-v">SVG · 600 × 360</span>
+        <span class="kv-k">Layers</span><span class="kv-v">sky, sun, horizon, foreground</span>
+        <span class="kv-k">Palette</span><span class="swatches"><i class="swatch" style="background:#d1e4e3"></i><i class="swatch" style="background:#f7a456"></i><i class="swatch" style="background:#5e9eab"></i><i class="swatch" style="background:#275777"></i></span>
+        <span class="kv-k">Export</span><span class="kv-v">2× opaque PNG</span>
+      </div>
+      <div class="cli-card">
+        <code>field-notes export --item 1 --scale 2</code>
+        <button id="copy_cli" type="button" data-ux-id="item_detail.meta_panel.meta_body.copy_cli">Copy CLI</button>
+      </div>
+    </div>
+  </aside>
+</main>
+<script>
+  const btn = document.getElementById('copy_cli');
+  btn.onclick = () => { btn.dataset.copied = 'true'; btn.textContent = 'Copied ✓'; };
+</script>
+</html>
