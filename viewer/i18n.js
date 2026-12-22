@@ -144,6 +144,51 @@ function translateString(raw) {
   return raw;
 }
 
+const ZH_DEMO_EXACT = new Map([
+  ['Onboarding & Metadata Copy Walkthrough', '入场与元信息复制走查（修复前）'],
+  ['Onboarding & Metadata Copy Walkthrough (Post-Fix)', '入场与元信息复制走查（修复后）'],
+  ['Gallery Home', '作品画廊首页'],
+  ['Item Detail', '作品详情页'],
+  ['Metadata Panel', '元信息展开面板'],
+  ['Top Filter Bar', '顶部筛选栏'],
+  ['Item Grid', '作品卡片网格'],
+  ['Detail Header Actions', '详情页顶栏操作'],
+  ['Metadata Disclosure Trigger', '元信息展开按钮'],
+  ['Metadata Body', '元信息内容区 (meta_body)'],
+  ['Quick Inspect & Copy Config', '快速查看参数并复制命令'],
+  ['Open an item from the gallery, inspect its parameters, and copy the CLI command.', '从画廊打开作品，查看参数并一键复制 CLI 导出命令。'],
+  ['Scan available items and pick one to inspect.', '快速浏览作品列表并点开一个作品详情。'],
+  ['Grid loads cleanly with clear card titles and search shortcut.', '画廊网格清晰加载，标题易读且支持 / 快捷搜索。'],
+  ['Open first item card.', '点击第一张作品卡片。'],
+  ['Inspect item details and locate reproducible CLI command.', '查看作品详情并找到可复现的 CLI 导出命令。'],
+  ['Detail page loads with clear metadata disclosure trigger.', '详情页正常加载，元信息展开入口清晰可见。'],
+  ['Expand metadata panel.', '展开元信息面板。'],
+  ['Readable key-value summary with a single click to copy the CLI command.', '预期看到清晰易读的键值参数摘要，以及一键复制 CLI 按钮。'],
+  ['Manually select text inside nested scroll area to copy CLI.', '被迫在固定高度的内层滚动框中手动拖选复制命令。'],
+  ['Raw JSON dumped inside fixed-height scrollable box without a one-click copy button.', '原始 JSON 直接倾倒在固定高度滚动框内，缺少一键复制按钮。'],
+  ['Structured key-value rows rendered clearly with a pinned Copy CLI button.', '结构化键值参数清晰呈现，底部固定一键「Copy CLI」复制按钮。'],
+  ['Click Copy CLI and verify clipboard feedback.', '点击一键复制 CLI 并确认复制成功反馈。'],
+  ['Open item detail', '打开作品详情'],
+  ['Expand metadata', '展开元信息'],
+  ['Back to gallery', '返回画廊'],
+  ['Search items', '搜索作品'],
+  ['Copy CLI', '一键复制 CLI'],
+]);
+
+export function localizeDemoZh(root) {
+  if (!root || typeof document === 'undefined') return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const raw = node.nodeValue;
+    if (!raw || !/[A-Za-z]/.test(raw)) continue;
+    const trimmed = raw.trim();
+    if (ZH_DEMO_EXACT.has(trimmed)) {
+      node.nodeValue = raw.replace(trimmed, ZH_DEMO_EXACT.get(trimmed));
+    }
+  }
+}
+
 export function localizeViewer(root) {
   if (!root || typeof document === 'undefined') return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

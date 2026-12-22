@@ -187,6 +187,30 @@ root.addEventListener('click', event => {
   if (target.classList.contains('mobile-menu-btn')) return menu(!state.mobileMenuOpen);
   const action = target.dataset.action;
   if (action === 'close-menu') return menu(false);
+  if (action === 'set-hero-view') {
+    const mode = target.dataset.heroMode === 'after' ? 'after' : 'before';
+    const t = COPY[state.locale];
+    const specimen = query('.hero-specimen');
+    specimen.dataset.heroView = mode;
+    for (const btn of all('.hero-view-btn')) {
+      const active = btn.dataset.heroMode === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    }
+    const img = query<HTMLImageElement>('#hero-specimen-img');
+    img.src = mode === 'after' ? '/demo/screens/f03-meta-panel-fixed.png' : '/demo/screens/f03-meta-panel.png';
+    img.alt = mode === 'after' ? t.hero_after_alt : t.hero_art_alt;
+    query('#hero-specimen-hotspot').hidden = mode === 'after';
+    const pill = query('#hero-specimen-pill');
+    pill.textContent = mode === 'after' ? t.hero_stage_tag_after : t.hero_stage_tag_before;
+    pill.classList.toggle('is-pass', mode === 'after');
+    pill.classList.toggle('is-fail', mode !== 'after');
+    const verdict = query('#hero-specimen-verdict');
+    verdict.classList.toggle('is-pass', mode === 'after');
+    verdict.classList.toggle('is-fail', mode !== 'after');
+    verdict.querySelector('span:last-child')!.textContent = mode === 'after' ? t.hero_stage_verdict_after : t.hero_stage_verdict_before;
+    return;
+  }
   if (action === 'set-scenario' || action === 'set-atlas' || action === 'set-qs') return selectTab(target);
   if (action === 'set-stage') {
     showStage(Number(target.dataset.step));

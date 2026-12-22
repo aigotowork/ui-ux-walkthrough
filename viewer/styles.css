@@ -1438,22 +1438,29 @@ details.clean-details .details-body .badge {
 }
 
 /* ===== Embedded Demo Polish ===== */
+html.is-embed .topbar,
+html.is-embed .space-subnav {
+  display: none !important;
+}
+html.is-embed .app-shell {
+  height: 100dvh;
+}
+html.is-embed .workspace {
+  height: 100%;
+}
 html.is-embed .floating-bar {
-  max-width: calc(100% - 210px);
+  max-width: calc(100% - 24px);
   flex-wrap: nowrap;
   overflow-x: auto;
 }
 html.is-embed .map-viewport {
-  padding-top: 76px;
+  padding-top: 64px;
 }
 
 @media (max-width: 900px) {
-  html.is-embed .topbar { padding: 6px 8px; gap: 6px; }
-  html.is-embed .brand, html.is-embed .lens-switch, html.is-embed #btnHelp, html.is-embed #btnReload { display: none; }
-  html.is-embed .mode-tabs { order: 1; }
   html.is-embed .journeys-rail, html.is-embed .studio-rail { display: none; }
   html.is-embed .dock-secondary-actions { display: none; }
   html.is-embed .filmstrip-scroll { justify-content: flex-start; padding-left: 8px; padding-right: 8px; }
   html.is-embed .journey-stage .shot-stage-wrap img,
-  html.is-embed .shot-stage-wrap img { max-height: 48dvh; }
+  html.is-embed .shot-stage-wrap img { max-height: 52dvh; }
 }

@@ -13,7 +13,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -29,7 +29,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 4px 10px;
@@ -78,7 +78,7 @@
 
 .tab-num {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   opacity: 0.72;
 }
 
@@ -145,7 +145,7 @@
 
 .compare-col-label {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--ink-3);
@@ -239,10 +239,17 @@
 }
 
 /* 02 · Evidence & Before/After */
+.evidence-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
 .evidence-brief {
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line);
-  margin-bottom: 28px;
 }
 
 .brief-row {
@@ -299,7 +306,7 @@
 
 .shot-meta {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -317,7 +324,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .shot-hotspot {
@@ -335,7 +342,7 @@
   background: var(--coral);
   color: #FFFFFF;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 4px;
@@ -412,7 +419,7 @@
 .bias-head {
   padding: 12px 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--ink-3);
@@ -536,7 +543,7 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  background: var(--paper-pure);
+  background: var(--paper-tint);
   box-shadow: var(--shadow-float);
 }
 
@@ -744,6 +751,7 @@
 
 /* Responsive */
 @media (max-width: 960px) {
+  .evidence-intro,
   .compare-columns,
   .before-after-grid,
   .cleanroom-grid,

@@ -24,6 +24,10 @@ VIEWER_FILES = [
     "view-map.js",
     "view-studio.js",
     "view-analysis.js",
+    "view-probes.js",
+    "view-visual-diff.js",
+    "view-reviews.js",
+    "view-flywheel.js",
     "atlas.js",
 ]
 

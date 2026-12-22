@@ -89,6 +89,11 @@ async function journey(width, locale) {
     await page.goto(`${base}${locale === 'zh' ? '/zh/' : '/'}`, { waitUntil: 'networkidle' });
     await shot('hero');
     await noOverflow('hero');
+    ok(await find('#hero-specimen-img').evaluate(el => el.complete && el.naturalWidth > 0), 'hero specimen decoded');
+    await find('[data-hero-mode="after"]').click();
+    ok((await find('#hero-specimen-img').getAttribute('src')).includes('f03-meta-panel-fixed.png'), 'hero toggle after');
+    ok(await find('#hero-specimen-hotspot').isHidden(), 'hero hotspot hidden after fix');
+    await find('[data-hero-mode="before"]').click();
 
     // 01 Comparison scenarios
     await visit('compare');
@@ -115,6 +120,7 @@ async function journey(width, locale) {
     await visit('atlas');
     const atlasFrame = page.frameLocator('#atlas-iframe');
     await atlasFrame.locator('#appTitle', { hasText: 'Field Notes' }).waitFor({ state: 'attached' });
+    ok(await atlasFrame.locator('.topbar').isHidden(), 'embed hides inner topbar (no double chrome)');
     await atlasFrame.locator('.shot-stage-wrap img').first().waitFor({ state: 'visible' });
     for (const mode of ATLAS_MODES) {
       await find(`[data-mode="${mode.id}"]`).click();

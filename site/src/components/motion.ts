@@ -21,10 +21,10 @@ export function bindMotion(root: HTMLElement) {
   }
 
   const fine = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const hero = root.querySelector<HTMLElement>('[data-tilt-target]')!;
+  const hero = root.querySelector<HTMLElement>('[data-tilt-target]');
   const clear = () => {
-    hero.style.removeProperty('--rx');
-    hero.style.removeProperty('--ry');
+    hero?.style.removeProperty('--rx');
+    hero?.style.removeProperty('--ry');
     html.style.removeProperty('--cursor-on');
     root.querySelectorAll<HTMLElement>('.magnetic > span').forEach(span => span.style.removeProperty('transform'));
   };
@@ -45,14 +45,14 @@ export function bindMotion(root: HTMLElement) {
       const x = (event.clientX - r.left) / r.width - 0.5;
       const y = (event.clientY - r.top) / r.height - 0.5;
       if (label) label.style.transform = `translate(${x * 6}px, ${y * 4}px)`;
-      else {
-        hero.style.setProperty('--rx', `${-y * 6}deg`);
-        hero.style.setProperty('--ry', `${x * 7}deg`);
+      else if (hero) {
+        hero.style.setProperty('--rx', `${-y * 2.5}deg`);
+        hero.style.setProperty('--ry', `${x * 3.5}deg`);
       }
     });
     el.addEventListener('pointerleave', () => {
       if (label) label.style.removeProperty('transform');
-      else {
+      else if (hero) {
         hero.style.removeProperty('--rx');
         hero.style.removeProperty('--ry');
       }

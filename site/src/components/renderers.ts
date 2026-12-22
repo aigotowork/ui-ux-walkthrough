@@ -149,8 +149,24 @@ export function renderApp(state: AppState): string {
               </div>
             </div>
             <div class="hero-stage" data-tilt-stage>
-              <div class="hero-sculpture" data-tilt-target>
-                <img src="/assets/hero-light-atelier.webp" alt="${escapeHtml(t.hero_art_alt)}" width="1280" height="720" fetchpriority="high" />
+              <div class="hero-specimen" data-tilt-target data-hero-view="before">
+                <div class="hero-specimen-bar">
+                  <div class="hero-view-switch" role="group" aria-label="${zh ? '切换修复前后实拍' : 'Toggle before and after capture'}">
+                    <button type="button" class="hero-view-btn active" data-action="set-hero-view" data-hero-mode="before" aria-pressed="true">${escapeHtml(t.hero_stage_before)}</button>
+                    <button type="button" class="hero-view-btn" data-action="set-hero-view" data-hero-mode="after" aria-pressed="false">${escapeHtml(t.hero_stage_after)}</button>
+                  </div>
+                  <span class="verdict-pill is-fail" id="hero-specimen-pill">${escapeHtml(t.hero_stage_tag_before)}</span>
+                </div>
+                <div class="hero-specimen-frame">
+                  <img id="hero-specimen-img" src="/demo/screens/f03-meta-panel.png" alt="${escapeHtml(t.hero_art_alt)}" width="1440" height="900" fetchpriority="high" />
+                  <span class="shot-hotspot" id="hero-specimen-hotspot" style="left:64%;top:30%;width:32%;height:56%" aria-hidden="true">
+                    <span class="shot-hotspot-tag">meta_body</span>
+                  </span>
+                </div>
+                <div class="hero-specimen-verdict is-fail" id="hero-specimen-verdict">
+                  <span class="signal-dot" aria-hidden="true"></span>
+                  <span>${escapeHtml(t.hero_stage_verdict_before)}</span>
+                </div>
               </div>
               <div class="hero-caption-bar">
                 <span>${escapeHtml(t.hero_caption_left)}</span>
@@ -196,20 +212,19 @@ export function renderApp(state: AppState): string {
       </section>
 
       <!-- 02 · EVIDENCE & BEFORE/AFTER FIX -->
-      <section id="evidence" class="section" tabindex="-1">
+      <section id="evidence" class="section section-evidence" tabindex="-1">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-eyebrow">${escapeHtml(t.ev_eyebrow)}</div>
+          <div class="evidence-intro">
+            <div class="section-head is-stacked">
               <h2 class="section-title">${escapeHtml(t.ev_title)}</h2>
+              <p class="section-desc">${escapeHtml(t.ev_desc)}</p>
             </div>
-            <p class="section-desc">${escapeHtml(t.ev_desc)}</p>
-          </div>
-          <div class="evidence-brief reveal">
-            <div class="brief-row"><span class="brief-k">${escapeHtml(t.ev_expect_k)}</span><span class="brief-v">${escapeHtml(t.ev_expect_v)}</span></div>
-            <div class="brief-row"><span class="brief-k is-fail">${escapeHtml(t.ev_actual_k)}</span><span class="brief-v">${escapeHtml(t.ev_actual_v)}</span></div>
-            <div class="brief-row"><span class="brief-k is-accent">${escapeHtml(t.ev_cause_k)}</span><span class="brief-v">${escapeHtml(t.ev_cause_v)}</span></div>
-            <div class="brief-row"><span class="brief-k is-pass">${escapeHtml(t.ev_fix_k)}</span><span class="brief-v">${escapeHtml(t.ev_fix_v)}</span></div>
+            <div class="evidence-brief reveal">
+              <div class="brief-row"><span class="brief-k">${escapeHtml(t.ev_expect_k)}</span><span class="brief-v">${escapeHtml(t.ev_expect_v)}</span></div>
+              <div class="brief-row"><span class="brief-k is-fail">${escapeHtml(t.ev_actual_k)}</span><span class="brief-v">${escapeHtml(t.ev_actual_v)}</span></div>
+              <div class="brief-row"><span class="brief-k is-accent">${escapeHtml(t.ev_cause_k)}</span><span class="brief-v">${escapeHtml(t.ev_cause_v)}</span></div>
+              <div class="brief-row"><span class="brief-k is-pass">${escapeHtml(t.ev_fix_k)}</span><span class="brief-v">${escapeHtml(t.ev_fix_v)}</span></div>
+            </div>
           </div>
           <div class="before-after-grid reveal">
             <figure class="shot-figure is-before">
@@ -253,7 +268,7 @@ export function renderApp(state: AppState): string {
       </section>
 
       <!-- 03 · CLEAN-ROOM ISOLATION -->
-      <section id="cleanroom" class="section" tabindex="-1">
+      <section id="cleanroom" class="section section-tinted" tabindex="-1">
         <div class="container">
           <div class="section-head">
             <div>
@@ -301,13 +316,10 @@ export function renderApp(state: AppState): string {
       </section>
 
       <!-- 04 · LIVE UX ATLAS -->
-      <section id="atlas" class="section" tabindex="-1">
+      <section id="atlas" class="section section-atlas" tabindex="-1">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-eyebrow">${escapeHtml(t.atlas_eyebrow)}</div>
-              <h2 class="section-title">${escapeHtml(t.atlas_title)}</h2>
-            </div>
+          <div class="section-head is-compact">
+            <h2 class="section-title">${escapeHtml(t.atlas_title)}</h2>
             <p class="section-desc">${escapeHtml(t.atlas_desc)}</p>
           </div>
           <div class="atlas-toolbar">
@@ -387,13 +399,10 @@ export function renderApp(state: AppState): string {
       </section>
 
       <!-- 06 · LICENSE -->
-      <section id="license" class="section license-section" tabindex="-1">
+      <section id="license" class="section section-tinted license-section" tabindex="-1">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-eyebrow">${escapeHtml(t.lic_eyebrow)}</div>
-              <h2 class="section-title">${escapeHtml(t.lic_title)}</h2>
-            </div>
+          <div class="section-head is-compact">
+            <h2 class="section-title">${escapeHtml(t.lic_title)}</h2>
             <p class="section-desc">${escapeHtml(t.lic_desc)}</p>
           </div>
           <div class="license-links">

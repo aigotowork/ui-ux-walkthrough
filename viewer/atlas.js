@@ -1,5 +1,5 @@
 import { h, mount, imgUrl, setActiveProject, IS_EN, IS_EMBED } from './ui.js';
-import { localizeViewer } from './i18n.js';
+import { localizeViewer, localizeDemoZh } from './i18n.js';
 import { AtlasStore } from './store.js';
 import { renderMap, renderMapCanvas, renderSearchDropdown, drawMapEdges } from './view-map.js';
 import { renderGuideBanner, renderStudio, renderStudioTree } from './view-studio.js';
@@ -274,12 +274,15 @@ function renderScope(st, scope) {
   else if (st.mode === 'reviews') renderReviews(st);
   else if (st.mode === 'flywheel') renderFlywheel(st);
   if (IS_EN) localizeViewer(document.body);
+  else if (IS_EMBED) localizeDemoZh(document.body);
 }
 
 if (IS_EMBED) document.documentElement.classList.add('is-embed');
 if (IS_EN) {
   document.documentElement.lang = 'en';
   localizeViewer(document.body);
+} else if (IS_EMBED) {
+  localizeDemoZh(document.body);
 }
 
 /* ===== Bootstrap & Static Shell Bindings ===== */
