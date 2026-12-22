@@ -1,0 +1,13 @@
+{
+  "name": "ui-ux-walkthrough-dissector",
+  "version": "7.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular 1:1 full-page dissection & real motion choreography capture engine",
+  "bin": {
+    "ux-dissect": "./capture.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

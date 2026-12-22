@@ -2,6 +2,15 @@
 
 All notable changes to `ui-ux-walkthrough` are documented in this file.
 
+## [7.0.0] - 2026-12-22
+
+### Changed & Refactored (Breaking Architectural Cleanup)
+- **Unified Python Package (`ui_ux_walkthrough/{storage,taste,kit,cli}`)**: Replaced procedural `reference_kit/` scripts and 8 disconnected hand-written JSON schemas with object-oriented `TasteEngine`, `KitCompiler`, and `AtomicFileStore` backed by **Pydantic v2** (single-source-of-truth validation + live Draft 2020-12 JSON Schema export via `ux-walkthrough schema taste|kit|all`), **Typer** CLI, and cross-platform **filelock**.
+- **Read-Only Seed vs Mutable State Separation**: Immutable seed catalogs and primitives live in `ui_ux_walkthrough/data/` (packaged cleanly via `pyproject.toml` `package-data`), while runtime overlays (`proposals.jsonl`, `taste-calibrations.jsonl`, `metabolism.json`, `slice-usage.json`, `custom-slices.json`) persist safely in `UX_WALKTHROUGH_STATE_DIR` / `.pm/walkthrough-state/` / `~/.local/share/ui-ux-walkthrough/` — never mutating `site-packages`.
+- **Experience Library ↔ Taste Bridge (`ui_ux_walkthrough/domain/taste_bridge.py`)**: Unified v6 `surface_mode`/`page_role` and 6 dimensions with Taste `D1–D8` and 10 archetypes; `ux-walkthrough context` now embeds `design_kit_recommendation` directly, and `ux-walkthrough kit compile` accepts `--surface-mode`.
+- **Modular Node Dissector (`dissector/`)**: Split the 1,796-line `capture_dissection.mjs` monolith into `dissector/{package.json, browser.mjs, motion.mjs, capture.mjs}` with explicit `playwright-core` dependency declaration.
+- **Zero Legacy Duplication**: Removed the legacy `reference_kit/` directory completely and reduced `scripts/ux.py` to a 14-line shim delegating to `ui_ux_walkthrough.cli:main`.
+
 ## [6.3.0] - 2026-12-22
 
 ### Added

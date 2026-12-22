@@ -14,9 +14,7 @@ site/node_modules/
 site/dist/
 site/.wrangler/
 site/public/demo/
+dissector/node_modules/
 .pm/experiments/*-screens/
+.pm/walkthrough-state/
 .ea/
-reference_kit/judgment/ledgers/.judgment.lock
-reference_kit/judgment/ledgers/proposals.jsonl
-reference_kit/judgment/ledgers/taste-calibrations.jsonl
-reference_kit/slices/.slices.lock

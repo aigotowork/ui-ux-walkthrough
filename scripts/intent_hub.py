@@ -32,6 +32,7 @@ from review_hub import (  # noqa: E402
     validate_review,
 )
 from ui_ux_walkthrough.domain import discover_product_spec, evaluate_review_quality, load_product_spec  # noqa: E402
+from ui_ux_walkthrough.kit import KitCompiler  # noqa: E402
 
 
 def _load_script(name: str, filename: str):
@@ -210,6 +211,7 @@ def build_context(
         "open_p0_p1": open_p0_p1,
         "conflict_challenges": (agg.get("conflict_challenges") or [])[:5],
         "tactic_health": (agg.get("tactic_metrics") or {}).get("summary") or {},
+        "design_kit_recommendation": KitCompiler().recommend_for_surface(inferred_mode, inferred_role),
         "next_actions": next_actions,
     }
 

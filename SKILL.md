@@ -2,11 +2,11 @@
 name: ui-ux-walkthrough
 description: Unified UI Interaction Ontology, Differential StateFrame (I/P/T), Dual-Track Clean-Room UX Walkthrough, unified machine probe (DOM + axe-core + Anti-Slop/Token-Drift), baseline Visual Diff, 4-lens + Nielsen heuristics diagnostics, root-cause layering, and reverse sanity checks.
 metadata:
-  version: "6.3.0"
+  version: "7.0.0"
   date: "2026-12-22"
 ---
 
-# UI/UX Walkthrough v6.3 — 多审查面产品品质评审引擎、参考装包编译与 3 空间决策工作台
+# UI/UX Walkthrough v7.0 — 统一领域内核、Pydantic v2 品位引擎、Design Kit 编译器与 3 空间决策工作台
 
 ## 零、角色与工具快速路由（先看你属于哪种角色）
 
@@ -15,7 +15,7 @@ metadata:
 | **主控 Agent（Orchestrator）** | `references/orchestrator-guide.md` | `ux.py context` → `ux.py knowledge plan` → `ux.py brief` → `ux.py guard-prompt --strict` → `ux.py submit` + `ux.py review audit` → `ux.py verify` | **严禁向盲评子 Agent 泄露源码路径、代码符号、刚做的修改方案、点击步骤或预设立场** |
 | **评审子 Agent（Clean-Room Reviewer）** | `references/reviewer-guide.md` | 仅凭 Brief 盲测 → `ux.py brief --phase diagnose` → `ux.py schema review` → `ux.py submit` | **严禁读目标源码；若主控泄题，主动忽略并标注 `prompt_leakage`** |
 | **分歧复核 / 人类决策** | `references/orchestrator-guide.md` | `ux.py review challenge`（无偏见质证）/ `ux.py atlas`（空间 `02` 决策、空间 `03` 飞轮） | 严禁主控凭印象替多 Agent 拍板 |
-| **参考解剖与设计装包（M3）** | `reference_kit/README.md` | `ux.py taste`（品位评判与账本代谢）/ `ux.py kit`（黄金切片与 `<3000 tokens` Design Kit 编译）/ `ux.py dissect`（1:1 外部标杆长图与动效编排采集） | 严禁跨品类拿官网切片凑数给工作台；严禁在 Design Kit 中照抄原品牌皮囊 |
+| **参考解剖与设计装包（v7）** | `ui_ux_walkthrough/taste/` & `kit/` | `ux-walkthrough taste`（Pydantic v2 品位评判与账本代谢）/ `ux-walkthrough kit`（黄金切片与 `<3000 tokens` Design Kit 编译）/ `ux-walkthrough dissect`（1:1 外部标杆长图与动效编排采集） | 严禁跨品类拿官网切片凑数给工作台；严禁在 Design Kit 中照抄原品牌皮囊 |
 
 ---
 

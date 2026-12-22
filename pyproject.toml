@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ui-ux-walkthrough"
-version = "6.3.0"
-description = "See like a user. Prove with state frames. Fix at the root. Interaction Ontology, Differential StateFrames (I/P/T), Clean-Room UX Walkthrough CLI & Interactive UX Atlas."
+version = "7.0.0"
+description = "See like a user. Prove with state frames. Fix at the root. Interaction Ontology, Clean-Room Review Engine, Pydantic v2 Taste System, Golden Slice Design Kit Compiler & UX Atlas."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -19,6 +19,7 @@ keywords = [
   "interaction-ontology",
   "state-frames",
   "ux-atlas",
+  "design-kit",
   "ai-agent-skill",
   "clean-room-audit"
 ]
@@ -36,8 +37,16 @@ classifiers = [
   "Topic :: Software Development :: User Interfaces"
 ]
 dependencies = [
-  "PyYAML>=6.0,<7.0"
+  "PyYAML>=6.0,<7.0",
+  "pydantic>=2.7,<3.0",
+  "typer>=0.12,<1.0",
+  "filelock>=3.13,<4.0"
 ]
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.7"]
+images = ["Pillow>=10.0"]
+dev = ["pytest>=8.0", "Pillow>=10.0"]
 
 [project.urls]
 Homepage = "https://github.com/aigotowork/ui-ux-walkthrough"
@@ -50,3 +59,9 @@ ux-walkthrough = "ui_ux_walkthrough.cli:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["ui_ux_walkthrough*"]
+
+[tool.setuptools.package-data]
+ui_ux_walkthrough = [
+  "data/*.json",
+  "data/primitives/*"
+]

@@ -201,7 +201,7 @@ def _sample_v6_review(*, review_id: str, agent_id: str, tactic_id: str, has_prob
 
 class TestV6Platform(unittest.TestCase):
     def test_version_and_evidence_strength_weighting(self) -> None:
-        self.assertTrue(PLATFORM_VERSION.startswith("6."))
+        self.assertEqual(PLATFORM_VERSION, "7.0.0")
         weak = compute_evidence_strength({"screenshots": ["a.png"]})
         strong = compute_evidence_strength({"probe_refs": ["p1"], "metrics": "cls=0.3", "frame_refs": ["F-01"]})
         self.assertEqual(weak.tier, "observational")

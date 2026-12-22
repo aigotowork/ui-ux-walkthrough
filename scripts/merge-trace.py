@@ -15,16 +15,26 @@ from __future__ import annotations
 
 import argparse
 import copy
+import importlib.util
 import sys
 from datetime import date
-from tempfile import NamedTemporaryFile
-from ux import _load
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
+
+
+def _load(name: str, filename: str):
+    path = SCRIPT_DIR / filename
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load {path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 from _yaml_util import dump_yaml, load_doc  # noqa: E402
 

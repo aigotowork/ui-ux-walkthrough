@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-6.3.0-0ea5e9?style=flat-square" alt="Version 6.3.0" />
+  <img src="https://img.shields.io/badge/version-7.0.0-0ea5e9?style=flat-square" alt="Version 7.0.0" />
   <img src="https://img.shields.io/badge/python-3.10%2B-3b82f6?style=flat-square" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-6366f1?style=flat-square" alt="PolyForm Noncommercial 1.0.0" />
 </p>
@@ -33,7 +33,7 @@ Most UI reviews fail in one of two ways: vague prose feedback with dead screensh
 3. **Phase-Gated Clean-Room Walkthroughs** — Isolates first-person user intuition (Stage 1) from rule-based diagnosis (Stage 2–3) and reverse sanity checks (Stage 4), preventing source-code contamination and false-positive nitpicks.
 4. **Multi-Facet Mental-Model Reviews & Experience Library (`knowledge/`, `*-review.yaml`)** — Decouples the platform kernel from scenario knowledge (`4 surface_mode`s, `6` dimensions, `6` review facets, `8 page_role`s, `26` tactics), supports single-agent comprehensive or multi-agent parallel dispatch (`ux.py knowledge plan`), enforces anti-leakage prompt hygiene (`ux.py guard-prompt`) and post-dispatch quality audits (`ux.py review audit`), grades commercial maturity (`toy` / `functional` / `commercial`) with high-leverage `elevations[]`, aligns bidirectionally with `ProductProject V6 / ProductPRD`, tracks cross-round closure (`ux.py review diff`), and exports prioritized Optimization Briefs.
 5. **3-Space Interactive UX Atlas (`ux.py atlas`)** — A zero-build human decision workbench organized by task space (**01 Product & Journeys** / **02 Reviews & Decisions** with inline evidence dock & `expected_rev` optimistic concurrency / **03 Evolution & Experience Flywheel**), plus 3 intent-level agent primitives (`ux.py context` / `submit` / `verify`) and upstream V6 `ProductProject` ChangeSet export.
-6. **Reference Dissection, Taste Judgment & Design Kit Compiler (`reference_kit/`, `ux.py taste|kit|dissect`)** — Breaks LLM regression-to-the-mean with strict category-isolated golden slices, 1:1 full-page dissection & motion choreography capture, ledger metabolism (Top-6 injection budget + hit/dismissed tracking), and `<3000 tokens` executable Implementation Design Kits proven via double-blind cross-category A/B experiments.
+6. **Unified Taste Engine, Golden Slice Design Kit Compiler & Modular Dissector (`ui_ux_walkthrough.{taste,kit}`, `dissector/`, `ux-walkthrough taste|kit|dissect`)** — Built on **Pydantic v2** (live Draft 2020-12 JSON Schema SSOT), **Typer** CLI, and cross-platform **filelock** with strict Read-Only Seed vs Mutable State separation. Breaks LLM regression-to-the-mean with category-isolated golden slices, ledger metabolism (Top-6 budget), `surface_mode` bridging into `ux-walkthrough context`, and `<3000 tokens` executable Implementation Design Kits proven via double-blind cross-category A/B experiments.
 
 ## Core Workflow
 
@@ -135,10 +135,10 @@ ui-ux-walkthrough/
 ├── ARCHITECTURE.md           # Architecture & contract design
 ├── assets/                   # SVG brand marks (logo.svg, logo-mark.svg)
 ├── references/               # Ontology, StateFrame, Pattern Invariants & Lens specs
-├── reference_kit/            # Taste judgment engine, golden slices, primitives & Design Kit compiler
-├── scripts/                  # Unified CLI (ux.py), validators, compiler, probes & Atlas server
+├── ui_ux_walkthrough/        # Unified Python package (domain, storage, taste, kit, Typer CLI, seed data)
+├── dissector/                # Modular Node/Playwright 1:1 dissection & motion choreography package
+├── scripts/                  # Thin ux.py shim, validators, probes & Atlas server
 ├── viewer/                   # Zero-build modular frontend for UX Atlas
-├── ui_ux_walkthrough/        # Python package entry point for pip / console script
 ├── examples/minimal/         # Runnable example ontology + trace
 └── tests/                    # Automated unittest regression suite
 ```

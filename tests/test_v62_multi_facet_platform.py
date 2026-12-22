@@ -27,7 +27,7 @@ def _load(name: str, filename: str):
 
 class TestV62MultiFacetPlatform(unittest.TestCase):
     def test_knowledge_six_dimensions_six_facets_and_lint(self) -> None:
-        self.assertEqual(PLATFORM_VERSION, "6.3.0")
+        self.assertEqual(PLATFORM_VERSION, "7.0.0")
         kr = _load("knowledge_registry", "knowledge_registry.py")
         reg = kr.load_registry()
         lint = reg.lint_knowledge()

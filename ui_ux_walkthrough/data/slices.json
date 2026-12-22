@@ -81,7 +81,7 @@
         "motion": [
           "hero-reveal · 720ms · cubic-bezier(0.16, 1, 0.3, 1) · +120ms stagger (<=4 children)"
         ],
-        "primitive_ref": "patterns/primitives/staggered-hero-entrance.css",
+        "primitive_ref": "primitives/staggered-hero-entrance.css",
         "controls": [
           "Primary CTA (>=44px)",
           "Secondary CTA / Copy Action"
@@ -173,7 +173,7 @@
         "motion": [
           "tab-indicator · 160ms · cubic-bezier(0.22, 1, 0.36, 1)"
         ],
-        "primitive_ref": "patterns/primitives/two-tier-sdk-stage.css",
+        "primitive_ref": "primitives/two-tier-sdk-stage.css",
         "controls": [
           "Tab Bar (role=tablist, keyboard ArrowLeft/Right)",
           "Capability-aware Copy Button (HTTPS writeText / HTTP selectAll)"
@@ -353,7 +353,7 @@
           ]
         },
         "motion": [],
-        "primitive_ref": "patterns/primitives/anchored-magnetic.ts",
+        "primitive_ref": "primitives/anchored-magnetic.ts",
         "controls": [
           "Focused interactive micro-demo inside primary span-7 cell"
         ]
@@ -435,7 +435,7 @@
           ]
         },
         "motion": [],
-        "primitive_ref": "patterns/primitives/capability-clipboard.ts",
+        "primitive_ref": "primitives/capability-clipboard.ts",
         "controls": [
           "Collapsible raw JSON/YAML evidence drawer",
           "Capability-aware Copy Button"
@@ -529,7 +529,7 @@
         "motion": [
           "row-select · 120ms background/border transition (zero layout shift)"
         ],
-        "primitive_ref": "patterns/primitives/master-detail-workbench.css",
+        "primitive_ref": "primitives/master-detail-workbench.css",
         "controls": [
           "J/K Keyboard Queue Navigation",
           "Mobile List/Detail Explicit Switcher (>=44px)",
@@ -618,7 +618,7 @@
         "motion": [
           "filter-chip · 140ms border/color transition"
         ],
-        "primitive_ref": "patterns/primitives/health-distribution-strip.css",
+        "primitive_ref": "primitives/health-distribution-strip.css",
         "controls": [
           "Clickable severity filter chips synced with queue list"
         ]
@@ -703,7 +703,7 @@
         "motion": [
           "inline-confirm-reveal · 150ms opacity transition"
         ],
-        "primitive_ref": "patterns/primitives/keyboard-list-nav.ts",
+        "primitive_ref": "primitives/keyboard-list-nav.ts",
         "controls": [
           "J/K Queue Shortcuts",
           "Inline Destructive Confirm + Undo Toast"
@@ -791,7 +791,7 @@
         "motion": [
           "filter-toggle · 120ms active background transition"
         ],
-        "primitive_ref": "patterns/primitives/diagnostic-metric-sparkline.css",
+        "primitive_ref": "primitives/diagnostic-metric-sparkline.css",
         "controls": [
           "ALL / ERROR / WARN Log Level Filter",
           "Capability-aware Copy Log Button"

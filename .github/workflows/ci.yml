@@ -25,20 +25,25 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install dependencies
-        run: python -m pip install --upgrade pip "PyYAML>=6,<7"
+      - name: Install package and dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e .
 
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Check UX Atlas JS syntax
+      - name: Check JS/MJS syntax
         run: |
-          for f in viewer/*.js scripts/*.js; do
+          for f in viewer/*.js scripts/*.js dissector/*.mjs; do
             node --check "$f"
           done
 
-      - name: Smoke test CLI on minimal example
+      - name: Smoke test CLI on minimal example & Taste/Kit engines
         run: |
-          python scripts/ux.py lint examples/minimal/.pm/ux-scene-graph.yaml
-          python scripts/ux.py validate examples/minimal/.pm/experiments/onboarding-frames.yaml --ontology examples/minimal/.pm/ux-scene-graph.yaml
-          python scripts/ux.py summarize examples/minimal/.pm/experiments/onboarding-frames.yaml --ontology examples/minimal/.pm/ux-scene-graph.yaml > /dev/null
+          ux-walkthrough --version
+          ux-walkthrough taste validate
+          ux-walkthrough kit list-slices > /dev/null
+          ux-walkthrough schema taste > /dev/null
+          ux-walkthrough schema kit > /dev/null
+          ux-walkthrough lint examples/minimal/.pm/ux-scene-graph.yaml
+          ux-walkthrough validate examples/minimal/.pm/experiments/onboarding-frames.yaml --ontology examples/minimal/.pm/ux-scene-graph.yaml
+          ux-walkthrough summarize examples/minimal/.pm/experiments/onboarding-frames.yaml --ontology examples/minimal/.pm/ux-scene-graph.yaml > /dev/null

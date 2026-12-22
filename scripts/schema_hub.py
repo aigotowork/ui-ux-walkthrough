@@ -42,7 +42,7 @@ from ui_ux_walkthrough.domain import (  # noqa: E402
 )
 
 SCHEMA_DRAFT = "https://json-schema.org/draft/2020-12/schema"
-VALID_TARGETS = ("review", "ontology", "knowledge", "decision", "all")
+VALID_TARGETS = ("review", "ontology", "knowledge", "decision", "taste", "kit", "all")
 
 
 def _registry_enums() -> dict[str, list[str]]:
@@ -415,15 +415,25 @@ def build_schema(target: str) -> dict[str, Any]:
         return _build_knowledge_schema(enums)
     if target == "decision":
         return _build_decision_schema()
+    if target == "taste":
+        from ui_ux_walkthrough.taste import TasteEngine
+        return TasteEngine.json_schemas()
+    if target == "kit":
+        from ui_ux_walkthrough.kit import KitCompiler
+        return KitCompiler.json_schemas()
+    from ui_ux_walkthrough.kit import KitCompiler
+    from ui_ux_walkthrough.taste import TasteEngine
     return {
         "$schema": SCHEMA_DRAFT,
-        "$id": "ui-ux-walkthrough/v5/all",
-        "title": "UI/UX Walkthrough v5 Combined Schemas",
+        "$id": "ui-ux-walkthrough/v7/all",
+        "title": "UI/UX Walkthrough v7 Combined Schemas",
         "schemas": {
             "review": _build_review_schema(enums),
             "ontology": _build_ontology_schema(enums),
             "knowledge": _build_knowledge_schema(enums),
             "decision": _build_decision_schema(),
+            "taste": TasteEngine.json_schemas(),
+            "kit": KitCompiler.json_schemas(),
         },
     }
 

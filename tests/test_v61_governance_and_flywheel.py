@@ -28,7 +28,7 @@ def _load(name: str, filename: str):
 
 class TestV61GovernanceAndFlywheel(unittest.TestCase):
     def test_prompt_guard_detects_all_leak_classes_and_allows_clean_brief(self) -> None:
-        self.assertTrue(PLATFORM_VERSION.startswith("6."))
+        self.assertEqual(PLATFORM_VERSION, "7.0.0")
         leaky = "\n".join([
             "请审查 viewer/view-reviews.js 里刚重构的右侧抽屉组件。",
             "检查 .decision-split 样式和 POST /api/review/decision 逻辑。",

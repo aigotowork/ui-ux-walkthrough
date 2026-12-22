@@ -51,6 +51,14 @@ from .prompt_guard import (
     PromptViolation,
     lint_delegation_prompt,
 )
+from .taste_bridge import (
+    DIMENSION_TO_TASTE_DIMS,
+    MODE_TO_ARCHETYPES,
+    PAGE_ROLE_TO_ARCHETYPE,
+    TASTE_DIM_TO_EXPERIENCE_DIM,
+    default_expectation_for_surface,
+    resolve_archetypes_for_surface,
+)
 
 __all__ = [
     "EFFORT_RANK",
@@ -96,4 +104,10 @@ __all__ = [
     "PromptHygieneReport",
     "PromptViolation",
     "lint_delegation_prompt",
+    "DIMENSION_TO_TASTE_DIMS",
+    "MODE_TO_ARCHETYPES",
+    "PAGE_ROLE_TO_ARCHETYPE",
+    "TASTE_DIM_TO_EXPERIENCE_DIM",
+    "default_expectation_for_surface",
+    "resolve_archetypes_for_surface",
 ]
