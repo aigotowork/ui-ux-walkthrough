@@ -1,14 +1,25 @@
 #!/usr/bin/env python3
-"""Unified CLI entry point for ui-ux-walkthrough v4.2.
+"""Unified CLI entry point for ui-ux-walkthrough v6.0.
 
-Subcommands:
-  lint       Validate .pm/ux-scene-graph.yaml structure & coverage
-  brief      Compile a JIT Phase-Gated Clean-Room delegation prompt
-  validate   Validate *-frames.yaml trace (or --resolve <frame_id>)
-  summarize  Auto-derive Markdown report skeleton from *-frames.yaml
-  diff       Viewport-aware cross-version semantic diff between two traces
-  merge      Merge trace coverage, preview_image & broken edges back into ontology
-  atlas      Start the Interactive UX Atlas web viewer
+Primary Intent Primitives (recommended for collaborating agents):
+  context      One-shot focused project context (ontology, mode/tactics, PRD/V6, open P0/P1, rev)
+  submit       Validate & aggregate frames/reviews, with optional ontology coverage merge
+  verify       Unified closure gate across ontology, PRD/V6, reviews, diff, and probes
+
+Underlying Orthogonal Toolset:
+  lint         Validate .pm/ux-scene-graph.yaml structure & coverage
+  brief        Compile a JIT Phase-Gated Clean-Room delegation prompt
+  validate     Validate *-frames.yaml trace (or --resolve <frame_id>)
+  summarize    Auto-derive Markdown report skeleton from *-frames.yaml
+  diff         Viewport-aware cross-version semantic diff between two traces
+  merge        Merge trace coverage, preview_image & broken edges back into ontology
+  probe        Run unified deterministic UI/UX probe (static + DOM + axe + optional impeccable)
+  visual-diff  Verify visual baseline fidelity against observed I/P frames
+  knowledge    Inspect, resolve, lint, stats, or propose v6 experience library entries
+  review       Validate, aggregate, diff, changeset, and export multi-agent *-review.yaml records
+  schema       Emit Draft 2020-12 JSON Schema for v6 contracts (zero-guesswork agent access)
+  prd-check    Verify bidirectional alignment between SceneGraph, V6 ProductProject/PRD, and reviews
+  atlas        Start the 3-Space Interactive UX Atlas Decision Workbench
 """
 
 from __future__ import annotations
@@ -32,14 +43,26 @@ def _load(name: str, filename: str):
 
 USAGE = """Usage: ux.py <command> [args...]
 
-Commands:
-  lint       <ux-scene-graph.yaml> [--json]
-  brief      --ontology <graph.yaml> [--track leaf|spine] [--scenes a,b | --auto-next N] ...
-  validate   <frames.yaml> [--ontology <graph.yaml>] [--resolve <frame_id>] [--json]
-  summarize  <frames.yaml> [--ontology <graph.yaml>]
-  diff       <old-frames.yaml> <new-frames.yaml> [--json]
-  merge      --ontology <graph.yaml> [--frames <f.yaml> ...] [--mark-stale a,b] [--write]
-  atlas      [--project-dir .] [--port 8790] [--host 0.0.0.0]
+Primary Agent Intent Primitives (v6):
+  context      [--project-dir .] [--scene <id>] [--mode ...] [--facets ...] [--dispatch single|multi|auto] [--focus ...] [--json]
+  submit       [--project-dir .] [--review <f.yaml> ...] [--frames <f.yaml> ...] [--merge] [--json]
+  verify       [--project-dir .] [--baseline-reviews <dir>] [--fail-on-p0-p1] [--json]
+
+Orthogonal Toolset:
+  lint         <ux-scene-graph.yaml> [--json]
+  brief        --ontology <graph.yaml> [--track leaf|spine] [--scenes a,b | --auto-next N] ...
+  validate     <frames.yaml> [--ontology <graph.yaml>] [--resolve <frame_id>] [--json]
+  summarize    <frames.yaml> [--ontology <graph.yaml>]
+  diff         <old-frames.yaml> <new-frames.yaml> [--json]
+  merge        --ontology <graph.yaml> [--frames <f.yaml> ...] [--mark-stale a,b] [--write]
+  probe        <target|url> [--live] [--stress [all|long-text,empty,large-list,reduced-motion,cls]] [--viewports 1440x900,390x844] [--design-md <path>] [--group <name> --workspace <dir>] [--dom-report <json>] [--axe-report <json>] [--out <json>] [--json]
+  visual-diff  --contract <visual-contract.json> (--frames <frames.yaml> | --actual <shot.png> --scene <scene> --region <region> --viewport <WxH> [--variant default]) [--out <json>] [--json]
+  knowledge    <list|resolve|plan|lint|propose|stats> [--dir <dir>] [--reviews-dir <dir>] [--mode ...] [--facets ...] [--dispatch single|multi|auto] [--page-role ...] [--dimensions ...] [--focus ...] [--has-prd] [--json]
+  review       <validate|audit|aggregate|diff|brief-export|changeset|challenge> [args...]
+  guard-prompt <prompt-file|-> [--strict] [--json]
+  schema       <review|ontology|knowledge|decision|all>
+  prd-check    --ontology <graph.yaml> --prd <v6-dir|prd.json> [--reviews-dir <dir>] [--json]
+  atlas        [--project <id>=<dir> ... | --project-dir .] [--port 8790] [--host 0.0.0.0]
 """
 
 
@@ -50,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     cmd, rest = args[0], args[1:]
+    if cmd in ("context", "submit", "verify"):
+        return _load("intent_hub", "intent_hub.py").main(rest, subcmd=cmd)
     if cmd == "lint":
         return _load("validate_ontology", "validate-ontology.py").main(rest)
     if cmd == "brief":
@@ -68,6 +93,20 @@ def main(argv: list[str] | None = None) -> int:
         return _load("validate_frames", "validate-frames.py").main(["--diff", *rest])
     if cmd == "merge":
         return _load("merge_trace", "merge-trace.py").main(rest)
+    if cmd == "probe":
+        return _load("probe_hub", "probe_hub.py").main(rest)
+    if cmd == "visual-diff":
+        return _load("visual_diff", "visual_diff.py").main(rest)
+    if cmd == "knowledge":
+        return _load("knowledge_registry", "knowledge_registry.py").main(rest)
+    if cmd == "review":
+        return _load("review_hub", "review_hub.py").main(rest)
+    if cmd == "guard-prompt":
+        return _load("prompt_guard_cli", "prompt_guard_cli.py").main(rest)
+    if cmd == "schema":
+        return _load("schema_hub", "schema_hub.py").main(rest)
+    if cmd == "prd-check":
+        return _load("prd_check", "prd_check.py").main(rest)
     if cmd == "atlas":
         mod = _load("serve_atlas", "serve-atlas.py")
         old_argv = sys.argv

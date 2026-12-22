@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ui-ux-walkthrough"
-version = "4.2.0"
+version = "6.2.0"
 description = "See like a user. Prove with state frames. Fix at the root. Interaction Ontology, Differential StateFrames (I/P/T), Clean-Room UX Walkthrough CLI & Interactive UX Atlas."
 readme = "README.md"
 license = { file = "LICENSE" }

@@ -1,0 +1,119 @@
+version: 1
+schema: ux-facets/v6
+facets:
+  - id: scenario_completeness
+    title: 场景封装与产品完整度
+    pillar: baseline
+    default_role: product_completeness_reviewer
+    dimensions: [product_completeness]
+    tactic_ids:
+      - scenario_encapsulation_completeness
+      - domain_abstraction_vs_tech_leak
+      - prd_implementation_alignment
+    core_principles:
+      - 专业不等于复杂，而是把核心场景清晰封装好，把技术细节藏在背后。
+      - 只跑通主路径但缺边界自愈、检索、撤销、记忆或真实体量承载的，一律定性为 toy（玩具级）。
+    commercial_vs_toy_bar:
+      toy: 仅跑通 Happy Path 壳子，暴露内部术语/裸参数，缺默认值、空态引导与高频辅助闭环。
+      functional: 主链路与基础边界可用，但缺少专业场景的顺手封装（筛选/记忆/撤销/导出）。
+      commercial: 场景边界干净、领域语言纯粹，复杂能力按需渐进披露，真实负载下依然从容。
+    recommended_elevation_categories: [encapsulation, workflow_shortcut]
+
+  - id: commercial_value
+    title: 商业价值与转化逻辑
+    pillar: skeleton
+    default_role: conversion_critic
+    dimensions: [commercial_conversion]
+    tactic_ids:
+      - hero_3s_value_hook
+      - narrative_arc_and_proof_chain
+      - conversion_cta_friction
+      - pricing_trust_clarity
+      - quickstart_time_to_first_value
+      - prd_implementation_alignment
+    core_principles:
+      - 先回应用户真实痛点与“嗨点”，再谈功能清单。
+      - 每个价值宣称必须有可信实景、数据或可交互样本佐证，不靠空洞口号。
+    commercial_vs_toy_bar:
+      toy: 堆砌内部术语，看不出解决什么问题，无真实证据，CTA 模糊或断链。
+      functional: 说清了功能点，但缺少情绪钩子、差异化对比与异议消除。
+      commercial: 3 秒击中痛点，叙事层层建立信任，从心动到首次价值闭环零阻力。
+    recommended_elevation_categories: [media_asset, encapsulation, micro_widget]
+
+  - id: ia_cognitive_efficiency
+    title: 信息架构与认知效率
+    pillar: skeleton
+    default_role: ia_reviewer
+    dimensions: [information_architecture]
+    tactic_ids:
+      - info_density_signal_ratio
+      - data_table_scan_and_triage
+      - reading_findability_scannability
+    core_principles:
+      - 每一寸屏幕都应服务当前核心决策；删掉不影响理解的解释文案全算噪音。
+      - 同屏视觉主次 ≤3 级，结构清晰自然，不靠大卡片堆砌。
+    commercial_vs_toy_bar:
+      toy: 信息平铺无主次、大段废话解释、裸 JSON/技术字段直接倒给用户。
+      functional: 信息基本归类，但密度失衡或扫视路径仍有频繁跳转。
+      commercial: 一眼抓住核心决策信号，次级信息按需优雅展开，桌面与窄屏均高效可读。
+    recommended_elevation_categories: [encapsulation, micro_widget, visual_craft]
+
+  - id: interaction_flow
+    title: 交互心流与精致组件体验
+    pillar: skeleton
+    default_role: ux_flow_reviewer
+    dimensions: [interaction_experience]
+    tactic_ids:
+      - high_freq_x10_cost
+      - primary_secondary_split
+      - context_continuity_reversibility
+      - micro_widget_and_component_polish
+      - multi_step_form_recovery
+      - canvas_spatial_clarity
+      - mobile_ergonomics_thumb_reach
+    core_principles:
+      - 高频动作 1-click 直达，连续操作无累计疲劳，上下文切换无损可逆。
+      - 善用恰到好处的微组件与小挂件（快捷悬浮条、内联预览、状态微件）让简单结构也极其顺手。
+    commercial_vs_toy_bar:
+      toy: 反复开关弹窗、返回丢位置、全是默认原生控件，操作生硬割裂。
+      functional: 主路径可完成，但高频操作点击税高、缺少键盘流或就地快捷微件。
+      commercial: 路径如丝般顺滑，微组件与快捷入口恰到好处，桌面键盘流与移动端手感俱佳。
+    recommended_elevation_categories: [micro_widget, workflow_shortcut, motion_microinteraction]
+
+  - id: craft_media_motion
+    title: 视觉气质、媒体素材与动效工艺
+    pillar: soul
+    default_role: craft_visual_reviewer
+    dimensions: [aesthetic_metaphor]
+    tactic_ids:
+      - visual_rhythm_anti_slop
+      - domain_metaphor_coherence
+      - media_asset_richness_fidelity
+      - motion_microinteraction_craft
+    core_principles:
+      - 根据产品场景定风格，不做千篇一律的 AI 模板和同构大卡片。
+      - 结构简单的产品更应通过高质量图片、定制插画、微视频演示与克制物理动效拉开商业级质感。
+    commercial_vs_toy_bar:
+      toy: 干瘪纯文字或廉价占位符，满屏同构卡片，状态切换生硬闪跳，审美平庸。
+      functional: 配色排版整齐无硬伤，但缺少视觉记忆点、媒体表达力与微动效温度。
+      commercial: 场景气质鲜明，实景图/插画/微视频极具说服力，微动效与材质细节克制高级。
+    recommended_elevation_categories: [media_asset, motion_microinteraction, visual_craft, micro_widget]
+
+  - id: safety_engineering
+    title: 安全护栏、防错与工程体感
+    pillar: baseline
+    default_role: safety_engineering_reviewer
+    dimensions: [safety_trust]
+    tactic_ids:
+      - state_feedback_and_dirty_guard
+      - engineering_responsiveness_resilience
+      - settings_danger_zone_guard
+      - agent_chat_transparency_control
+    core_principles:
+      - 绝不让用户因误触、异步竞态、弱网或未保存离开而丢失心血。
+      - 工程级可用性意味着诚实的加载/骨架屏反馈、零布局抖动、可中断可回滚与严格无障碍底线。
+    commercial_vs_toy_bar:
+      toy: 裸露原生 alert/confirm，异步点击无禁用、报错白屏或静默失败、无脏态保护。
+      functional: 基础错误提示存在，但缺少撤销保护、骨架屏/乐观更新与高危区隔离。
+      commercial: 防错自然无感，加载与异常恢复优雅稳健，权限/AI 边界与无障碍全面达标。
+    recommended_elevation_categories: [encapsulation, motion_microinteraction, micro_widget]

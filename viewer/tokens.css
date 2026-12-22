@@ -21,25 +21,25 @@
 
   /* Typography */
   --text: #0f172a;
-  --text-sec: #475569;
-  --text-muted: #64748b;
+  --text-sec: #334155;
+  --text-muted: #526071;
   --text-on-solid: #ffffff;
   --text-on-warn: #451a03;
 
   /* Semantic Palette: Base / Text / Soft / Border */
-  --accent: #0284c7;
+  --accent: #0369a1;
   --accent-text: #0369a1;
   --accent-soft: #e0f2fe;
   --accent-border: #7dd3fc;
   --accent-ring: rgba(2, 132, 199, 0.18);
 
-  --ok: #059669;
-  --ok-text: #047857;
+  --ok: #047857;
+  --ok-text: #065f46;
   --ok-soft: #d1fae5;
   --ok-border: #6ee7b7;
 
-  --warn: #d97706;
-  --warn-text: #b45309;
+  --warn: #b45309;
+  --warn-text: #92400e;
   --warn-soft: #fef3c7;
   --warn-border: #fcd34d;
   --warn-ring: rgba(217, 119, 6, 0.24);

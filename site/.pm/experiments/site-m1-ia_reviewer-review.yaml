@@ -1,0 +1,129 @@
+version: 5
+schema: ui-review-record/v5
+review_id: site-m1-ia-craft
+created_at: "2026-12-21T16:36:00Z"
+author:
+  agent_id: ia-craft-agent
+  role: ia_reviewer
+context:
+  surface_mode: persuade
+  page_role: landing_hero
+  selection_mode: agent_selected
+  dimensions:
+    - information_architecture
+    - aesthetic_metaphor
+    - commercial_conversion
+  scenes:
+    - home
+    - inspect
+    - start
+  prd_path: site/.pm/prd.json
+  trace_ids:
+    - site-m1-persuade
+layer_verdicts:
+  L1_mental_value:
+    status: pass
+    summary: "Interactive X-Ray lens proves the problem concretely instead of relying on abstract marketing claims."
+  L2_structure_flow:
+    status: warn
+    summary: "Document height (7348px) is long and some micro-labels drop below 12px readability threshold."
+  L3_interaction_craft:
+    status: warn
+    summary: "Live probe flagged 2 P2 advisory issues: sub-12px tiny text and em-dash cadence saturation."
+annotations:
+  - id: ann-ia1
+    target:
+      kind: scene
+      ref: home
+    dimension: information_architecture
+    sentiment: friction
+    tags:
+      - tiny_text
+      - low_info_density
+    note: "Hero metadata pill and micro-captions use sub-12px sizing; while visually refined, dense specs hurt quick scanning."
+  - id: ann-ia2
+    target:
+      kind: scene
+      ref: inspect
+    dimension: aesthetic_metaphor
+    sentiment: positive
+    tags:
+      - strong_craft
+      - visual_proof
+    note: "X-Ray lens optical metaphor aligns tightly with the product domain."
+findings:
+  - id: F-IA-01
+    title: "Hero and section metadata pills drop below 12px readability floor"
+    severity: P2
+    layer: L3_interaction_craft
+    dimension: information_architecture
+    tactic_id: info_density_signal_ratio
+    root_cause_layer: Style
+    target:
+      scene_id: home
+      component_id: intro
+      prd_screen_id: site-home
+    diagnosis:
+      user_expectation: "All scannable UI captions and version/stat labels remain legible (>=12px) on standard desktop and mobile screens."
+      observed_behavior: "Live probe detected sub-12px font size in hero/stat micro-labels."
+      impact: "Reduces scanning comfort on non-Retina displays and mobile."
+    evidence:
+      trace_id: site-m1-persuade
+      frame_refs:
+        - F-01
+        - F-04
+      screenshots:
+        - .pm/experiments/site-m1-screens/01-home-desktop.png
+        - .pm/experiments/site-m1-screens/04-home-mobile.png
+      probe_refs:
+        - tiny-text
+      metrics: "live probe advisory: tiny-text at line 342"
+    prd_alignment:
+      status: matches
+      prd_screen_id: site-home
+      note: "Matches PRD structure; pure typographic craft refinement."
+    optimization:
+      target_state: "Raise micro-label floor to >=12px (0.75rem) while keeping uppercase tracking crisp."
+      fix_scope:
+        - css
+      verification_criteria: "ux.py probe --live reports 0 tiny-text findings."
+    reverse_check:
+      verdict: keep
+      rationale: "Objective probe signal backed by readability baseline."
+  - id: F-IA-02
+    title: "Version & capability drift across Hero (v4.2) and Atlas preview (4 lenses)"
+    severity: P1
+    layer: L1_mental_value
+    dimension: commercial_conversion
+    tactic_id: hero_3s_value_hook
+    root_cause_layer: Narrative
+    target:
+      scene_id: home
+      component_id: intro
+      prd_screen_id: site-home
+    diagnosis:
+      user_expectation: "Site copy reflects current shipped product capabilities."
+      observed_behavior: "Hero and Atlas section reflect v4.2 instead of v5.0."
+      impact: "Confuses returning users who run CLI v5 and see different capabilities."
+    evidence:
+      trace_id: site-m1-persuade
+      frame_refs:
+        - F-01
+        - F-03
+      screenshots:
+        - .pm/experiments/site-m1-screens/01-home-desktop.png
+        - .pm/experiments/site-m1-screens/03-start-desktop.png
+    prd_alignment:
+      status: prd_gap
+      prd_screen_id: site-home
+      note: "Both site copy and PRD need v5 alignment."
+    optimization:
+      target_state: "Sync Hero, Section 04, and PRD to v5.0."
+      fix_scope:
+        - prd
+        - copy
+      verification_criteria: "All version cues and Atlas lenses match current CLI/Viewer."
+    reverse_check:
+      verdict: keep
+      rationale: "Confirmed independently across conversion and IA perspectives."
+prd_feedback: []

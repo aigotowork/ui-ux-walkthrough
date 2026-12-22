@@ -1,0 +1,55 @@
+{
+  "group": "ux-walkthrough-site",
+  "version": "1.0",
+  "summary": "Official bilingual landing page for ui-ux-walkthrough: demonstrates why passing tests still miss UX defects, interactive attribution specimen, and quickstart commands.",
+  "ux_scene_graph_path": "site/.pm/ux-scene-graph.yaml",
+  "journeys": [
+    "First-time visitor grasps core value in 3s, inspects interactive attribution specimen, and copies quickstart command",
+    "Returning developer switches language (EN/ZH) and opens runnable minimal example"
+  ],
+  "entities": [
+    {
+      "name": "WalkthroughSpecimen",
+      "fields": ["defect_example", "attribution_scope", "tap_target_overlay", "atlas_preview"],
+      "invariants": ["Must show concrete real defect evidence rather than abstract marketing claims"]
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "site-home",
+      "title": "Product Introduction (Hero)",
+      "route": "/",
+      "role": "anchor",
+      "ux_scene_id": "home",
+      "platforms": ["web", "mobile"],
+      "states": ["default"],
+      "summary": "Above-the-fold value proposition with immediate entry to interactive demo and quick start.",
+      "key_blocks": ["hero-headline", "primary-cta-inspect", "secondary-cta-quickstart", "visual-proof"],
+      "transitions_to": ["site-inspect", "site-start"]
+    },
+    {
+      "screen_id": "site-inspect",
+      "title": "Interactive Compare & Attribution Specimen",
+      "route": "/#inspect",
+      "role": "companion",
+      "ux_scene_id": "inspect",
+      "platforms": ["web", "mobile"],
+      "states": ["default", "active"],
+      "summary": "Hands-on comparison showing tap area overlap, 3-level attribution (control/component/scene), and Atlas preview.",
+      "key_blocks": ["tap-area-toggle", "attribution-pins", "stage-inspector", "atlas-preview"],
+      "transitions_to": ["site-start"]
+    },
+    {
+      "screen_id": "site-start",
+      "title": "Quick Start & Copyable Commands",
+      "route": "/#start",
+      "role": "companion",
+      "ux_scene_id": "start",
+      "platforms": ["web", "mobile"],
+      "states": ["default"],
+      "summary": "Zero-friction setup selector and one-click copyable CLI commands with license clarity.",
+      "key_blocks": ["setup-tabs", "copyable-command", "license-note"],
+      "transitions_to": []
+    }
+  ]
+}

@@ -2,6 +2,15 @@
 
 All notable changes to `ui-ux-walkthrough` are documented in this file.
 
+## [6.2.0] - 2026-12-22
+
+### Added
+- **Multi-Facet Product Quality & Craft System (`ADR-07`)**: Expanded Experience Library to **6 dimensions × 6 review facets × 26 tactics** (`knowledge/{dimensions,facets,modes,tactics}.yaml`), covering anti-toy scenario encapsulation, media asset fidelity, motion/micro-interaction craft, micro-widgets, and engineering resilience.
+- **Unified Single/Multi-Agent Dispatch (`ux.py knowledge plan`)**: Supports `--dispatch single|multi|auto` and `ux.py brief --facets` so teams can run either one comprehensive agent or parallel specialist agents sharing immutable evidence.
+- **Commercial Maturity & Elevation Proposals**: Extended `ui-review-record/v6` with `maturity` (`toy` | `functional` | `commercial`) and `elevations[]` across Schema, validation, aggregation, dual-track Optimization Brief export, and UX Atlas Space `02` (3×6 matrix + Elevations view).
+- **Pre-Dispatch Anti-Leakage & Post-Dispatch Quality Gates (`ADR-06`, M12)**: Added `ux.py guard-prompt` (blocks source path/symbol/solution/step leaks before dispatch), `ux.py review audit` (5-dimension 100-pt deliverable quality gate with auto `rework_prompt`), role-routed `SKILL.md`, `references/orchestrator-guide.md`, and `references/reviewer-guide.md`.
+- **Unified Domain Kernel, 3 Intent Primitives & 3-Space UX Atlas (`v6.0`, `ADR-05`)**: Added `ui_ux_walkthrough/domain/`, `ux.py context|submit|verify`, `ProductProject V6` bridge + `ux.py review changeset`, `Persona × JourneyStage`, evidence weighting, `expected_rev` optimistic concurrency (HTTP 409), conflict challenge briefs (`ux.py review challenge`), and flywheel calibration (`ux.py knowledge stats`).
+
 ## [4.2.0] - 2026-12-20
 
 ### Added

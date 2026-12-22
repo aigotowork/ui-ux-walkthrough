@@ -1,0 +1,21 @@
+version: 5
+schema: ui-review-record/v5
+review_id: human-decisions
+created_at: '2026-12-21T08:35:19Z'
+author:
+  agent_id: human-po
+  role: human
+context:
+  surface_mode: operate
+  selection_mode: user_directed
+  dimensions:
+  - interaction_experience
+decisions:
+- decision_id: D-001
+  action: accept
+  target_key: component:home.intro
+  finding_id: F-CONV-01
+  review_id: site-m1-conversion
+  severity_override: null
+  note: 采纳并进入优化队列
+  decided_at: '2026-12-21T08:38:49Z'

@@ -1,4 +1,32 @@
-# UI/UX Walkthrough v4.2 — 问题梳理与终态架构设计
+# UI/UX Walkthrough v6.2 — 终态架构设计（统一领域内核 + 多审查面经验库 + 防泄题治理 + 3 空间工作台）
+
+> **v6.2** 在 v6.0 统一领域内核与 3 空间决策工作台基础上，完成了防泄题治理（v6.1 · `ADR-06`）与多审查面产品品质/微工艺体系（v6.2 · `ADR-07`）：6 维 × 6 Facet × 26 策略、单/多 Agent 统一调度（`ux.py knowledge plan`）、派发前防泄题拦截（`ux.py guard-prompt`）、派发后 5 维质量验收（`ux.py review audit`）、商业成熟度定级（`maturity`）与高杠杆跃迁提案（`elevations[]`）。
+
+## v6.2 终态数据流（单一真源 + 意图原语 + 双重治理 + 经验飞轮）
+
+```text
+设计/建模态:  .pm/ux-scene-graph.yaml + V6 ProductProject 目录聚合 (或 prd.json)
+                 │
+                 ├── ux.py context           ──▶ 单次聚焦上下文（图谱/策略/PRD/未决 P0-P1/rev）
+                 ├── ux.py lint / prd-check  ──▶ 结构过载拦截 + SceneGraph <-> V6 ProductProject 覆盖体检
+                 ├── ux.py schema <target>   ──▶ Draft 2020-12 JSON Schema（Agent 零猜测接入）
+                 ├── ux.py brief             ──▶ 按 surface_mode + page_role + --focus 动态编译 Pass A/B
+                 ▼
+走查/取证态:  浏览器 + dom-invariants.js + telemetry-snippet.js + ux.py probe
+                 │
+                 ├── .pm/experiments/<run>-frames.yaml        (共享观察事实源：I/P/T StateFrames)
+                 ├── .pm/experiments/<run>-<role>-review.yaml (多 Agent 并发评审：schema v5/v6 + Persona)
+                 └── .pm/experiments/human-decisions-review.yaml (expected_rev 乐观并发人类裁决)
+                          │
+                          ├── ux.py submit / verify               ──▶ 统一校验、聚合、回写与闭环门禁
+                          ├── ux.py review changeset/brief-export ──▶ 导出 V6 ChangeSet 提案 / 优化 Brief
+                          ├── ux.py knowledge stats / propose     ──▶ 基于人类裁决的策略信噪比飞轮
+                          └── ux.py atlas                         ──▶ 3 空间人机决策工作台（探索/决策/演进）
+```
+
+---
+
+# 附：v4.2 历史演进记录（问题梳理与基础架构）
 
 本文档系统梳理 `ui-ux-walkthrough` 工具链从 v1 演进至 v4.1 后遗留的模型、契约、代码与工程问题，并定义 v4.2 收口终态的统一架构与接口契约。
 

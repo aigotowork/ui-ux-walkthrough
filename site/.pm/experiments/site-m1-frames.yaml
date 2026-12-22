@@ -1,0 +1,61 @@
+version: 2
+schema: ui-state-frames/v2
+run_id: site-m1-persuade
+entry_url: http://127.0.0.1:18891/
+frames:
+  - frame_id: F-01
+    frame_type: keyframe
+    scene_id: home
+    viewport: "1440x900"
+    image_path: .pm/experiments/site-m1-screens/01-home-desktop.png
+    situated_cognition:
+      expectation: "3 seconds to grasp what ui-ux-walkthrough does and why it beats standard E2E tests."
+      observation: "Hero headline 'See like a user. Prove with state frames. Fix at the root.' is crisp, with clean optical prism visual and two clear CTAs. However, the version pill says v4.2 and omits the v5 multi-agent review platform."
+      friction_delta: hesitation
+    friction_target:
+      scope: component
+      scene_id: home
+      component_id: intro
+    assertions:
+      inline_disclosure.1__scannable_summary: true
+
+  - frame_id: F-02
+    frame_type: keyframe
+    scene_id: inspect
+    viewport: "1440x900"
+    image_path: .pm/experiments/site-m1-screens/02-inspect-desktop.png
+    via_ux_id: home.intro.inspect
+    situated_cognition:
+      expectation: "See concrete proof of a defect that green E2E tests miss."
+      observation: "Interactive X-Ray lens slider clearly contrasts '42/42 E2E clicks passed' against 8px HUD overlap with exact friction_target and boolean invariant."
+      friction_delta: smooth
+    assertions:
+      inline_disclosure.1__scannable_summary: true
+
+  - frame_id: F-03
+    frame_type: keyframe
+    scene_id: start
+    viewport: "1440x900"
+    image_path: .pm/experiments/site-m1-screens/03-start-desktop.png
+    via_ux_id: home.intro.start
+    situated_cognition:
+      expectation: "Understand workflow isolation and UX Atlas capabilities before installing."
+      observation: "Clean-room 4-stage accordion is clear, but Section 04 still advertises 'Four operational lenses' instead of the full v5 7-mode workbench (Probes, Visual Diff, Multi-Agent Reviews)."
+      friction_delta: mismatch
+    friction_target:
+      scope: scene
+      scene_id: start
+    assertions:
+      inline_disclosure.1__scannable_summary: true
+
+  - frame_id: F-04
+    frame_type: keyframe
+    scene_id: home
+    viewport: "390x844"
+    image_path: .pm/experiments/site-m1-screens/04-home-mobile.png
+    situated_cognition:
+      expectation: "Mobile hero fits cleanly without horizontal overflow and keeps primary CTA above the fold."
+      observation: "Zero horizontal overflow, crisp typography, both CTAs visible above the fold with optical illustration below."
+      friction_delta: smooth
+    assertions:
+      inline_disclosure.1__scannable_summary: true

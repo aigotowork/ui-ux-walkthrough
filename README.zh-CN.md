@@ -25,7 +25,8 @@
 1. **静态交互语义本体（`.pm/ux-scene-graph.yaml`）**：用 `UserNeed → Scene → Pattern → Component → Affordance` 与 `TransitionEdge` 建模产品结构，上线前用 `ux.py lint` 拦截页面过载、热区拥挤与死胡同跳转。
 2. **差分视觉状态帧（`*-frames.yaml`）**：借鉴视频编码 I/P/T 帧思想，将每次截图沉淀为可继承、可检索的认知节点，配备正向布尔断言与**三级摩擦归因（`control` / `component` / `scene`）**。
 3. **分阶段 Clean-Room 走查（Phase-Gated）**：将“第一人称纯净体验（Stage 1）”“命中模式诊断（Stage 2~3）”与“反向合理性重审（Stage 4）”严格隔离，杜绝源码污染与吹毛求疵的伪需求。
-4. **交互式 UX Atlas（`ux.py atlas`）**：零构建前端工作台，将本体与轨迹渲染为产品活地图、实景热区工作台、全站问题聚合清单与视口感知语义 Diff。
+4. **多审查面心智评审与可生长经验库（`knowledge/`、`*-review.yaml`）**：将平台内核与场景经验库彻底解耦（4 套 `surface_mode`、6 大正交维度、6 大审查面 Facet、8 类 `page_role`、26 条可召回策略），支持单 Agent 综合或多 Agent 并发调度（`ux.py knowledge plan`）、防泄题派发门禁（`ux.py guard-prompt`）、子 Agent 交付质检（`ux.py review audit`）、商业成熟度定级（`toy`/`functional`/`commercial`）与高杠杆跃迁提案（`elevations[]`），并与上游 `ProductProject V6 / ProductPRD` 双向对齐。
+5. **3 空间交互式 UX Atlas（`ux.py atlas`）**：零构建人机决策工作台，按任务收口为 **01 产品与旅程 / 02 评审与决策（内联证据抽屉 + `expected_rev` 乐观并发裁决）/ 03 演进与经验库（语义对照、机器探针、视觉基准与策略信噪比飞轮）**，并面向协作 Agent 提供 `context / submit / verify` 三大意图原语与上游 V6 `ProductProject` ChangeSet 导出。
 
 ## 快速开始
 

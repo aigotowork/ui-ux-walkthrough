@@ -1,0 +1,102 @@
+version: 2
+schema: ux-dimensions/v6
+dimensions:
+  - id: product_completeness
+    title: 场景封装与产品完整度
+    primary_layer: L1_mental_value
+    pillar: baseline
+    summary: 评估产品是仅跑通主路径的“玩具/Demo”，还是把真实用户场景完整封装、具备工程与商业级可用性的专业产品。
+    core_questions:
+      - 核心场景是否形成完整闭环（合理默认值、检索/筛选/排序、撤销重做、状态记忆、导入导出、异常自愈），而非只做 Happy Path 壳子？
+      - 系统是否把底层技术复杂度优雅封装，只向用户暴露清晰、符合直觉的领域概念？
+      - 在真实数据体量、冷启动空态与跨步回退下，产品是否仍像专业工具一样可靠顺手？
+    default_tags:
+      - toy_feel
+      - happy_path_only
+      - missing_workflow_loop
+      - tech_complexity_leak
+      - commercial_grade
+
+  - id: commercial_conversion
+    title: 商业逻辑与转化
+    primary_layer: L1_mental_value
+    pillar: skeleton
+    summary: 评估产品是否精准击中用户核心诉求与“嗨点”，建立信任并顺畅促成转化行动。
+    core_questions:
+      - 首屏 3 秒内能否说清“是什么、解决什么痛点、为什么值得现在用”？
+      - 价值主张是否有可感知的真实证据（实景、数据、案例、可体验样本）支撑，而非空洞口号？
+      - 主 CTA 是否与当前用户心智阶段匹配，转化路径有没有多余阻力或信任断点？
+    default_tags:
+      - hero_value_unclear
+      - weak_proof
+      - cta_buried
+      - conversion_friction
+      - strong_hook
+
+  - id: information_architecture
+    title: 信息层级与密度
+    primary_layer: L2_structure_flow
+    pillar: skeleton
+    summary: 评估信息组织、主次层级、屏幕信息效率、可读性与视觉噪音控制。
+    core_questions:
+      - 每一寸屏幕是否服务于当前核心决策，而非被装饰大卡片、解释型废话或裸数据挤占？
+      - 同屏视觉主次是否控制在 3 级以内，扫视路径是否清晰无跳跃？
+      - 折叠/展开与详情区的次级信息是否面向人类可读？
+    default_tags:
+      - low_info_density
+      - filler_copy
+      - hierarchy_flat
+      - raw_data_dump
+      - clean_hierarchy
+
+  - id: interaction_experience
+    title: 交互体验与心流
+    primary_layer: L3_interaction_craft
+    pillar: skeleton
+    summary: 评估操作路径顺畅度、高频动作成本、视角连续性、精致组件/小挂件巧思与键盘/移动端手感。
+    core_questions:
+      - 高频核心意图能否 1-click 直达，连续重复操作是否存在累计疲劳？
+      - 跨场景跳转与弹窗栈是否保持上下文连续且无损可逆？
+      - 关键场景是否配备恰到好处的微组件与小挂件（快捷工具条、状态微件、内联预览、空态引导）显著提升顺手度？
+    default_tags:
+      - click_tax
+      - context_loss
+      - dead_end
+      - missing_feedback
+      - missing_micro_widget
+      - smooth_flow
+
+  - id: aesthetic_metaphor
+    title: 视觉气质、媒体素材与微工艺
+    primary_layer: L3_interaction_craft
+    pillar: soul
+    summary: 评估场景定风格、视觉隐喻、高质量图片/插画/微视频素材、动效微交互手感与反模板化工艺。
+    core_questions:
+      - 整体视觉气质、材质光影与情绪温度是否由场景自然长出，而非生套后台或 AI 模板？
+      - 关键表达位置是否善用高质量实景图、定制插画或微视频/动态演示替代干瘪文案与粗糙占位符？
+      - 状态转场、悬停反馈与微动效是否具备克制而愉悦的物理手感，无生硬跳变或廉价炫技？
+    default_tags:
+      - tone_mismatch
+      - ai_slop
+      - monotone_rhythm
+      - weak_media_assets
+      - stiff_motion
+      - metaphor_broken
+      - strong_craft
+
+  - id: safety_trust
+    title: 安全、防错与工程体感
+    primary_layer: L3_interaction_craft
+    pillar: baseline
+    summary: 评估防误触、未保存保护、破坏性操作确认、权限/AI 边界透明、无障碍底线与性能响应体感。
+    core_questions:
+      - 破坏性操作或不可逆变更是否有清晰边界、确认或可撤销机制？
+      - 表单脏态、异步并发、大列表与弱网下是否防丢数据、防闪烁卡顿并提供诚实加载/恢复反馈？
+      - 权限范围、数据来源、隐私或 AI 行为边界是否对用户透明诚实？
+    default_tags:
+      - destructive_unprotected
+      - dirty_state_loss
+      - native_ui_leak
+      - sluggish_or_janky
+      - a11y_blocker
+      - trust_transparent

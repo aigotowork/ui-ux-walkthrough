@@ -8,23 +8,33 @@ import { isMobile, copyText } from './ui.js';
 import { buildDomainIndex, searchDomain, guessDefaultDiffPair, describeFrame } from './domain.js';
 
 export class AtlasStore {
-  constructor(data) {
+  constructor(data, { projects = [], activeProjectId = null } = {}) {
     this._listeners = new Set();
     this._toastTimer = null;
     this._initialized = false;
+    this.projects = Array.isArray(projects) ? projects : [];
+    this.activeProjectId = activeProjectId || data?.project_id || null;
     this.loadPayload(data);
   }
 
-  loadPayload(data) {
-    this.domain = buildDomainIndex(data);
+  setProjects(projects, activeProjectId) {
+    this.projects = Array.isArray(projects) ? projects : [];
+    if (activeProjectId !== undefined) this.activeProjectId = activeProjectId;
+  }
 
-    if (!this._initialized) {
-      this.mode = 'map';
-      this.lens = 'guide';
+  loadPayload(data, { resetSelection = false } = {}) {
+    this.domain = buildDomainIndex(data);
+    if (data?.project_id) this.activeProjectId = data.project_id;
+
+    if (!this._initialized || resetSelection) {
+      if (!this._initialized) {
+        this.mode = 'map';
+        this.lens = 'guide';
+        this.showHotspots = true;
+        this.mapRailCollapsed = isMobile();
+        this.studioRailHidden = false;
+      }
       this.selectedSceneId = this.scenes[0]?.id || null;
-      this.showHotspots = true;
-      this.mapRailCollapsed = isMobile();
-      this.studioRailHidden = false;
       this.searchQuery = '';
       this.studioSearchQuery = '';
       this.mapZoom = 1;
@@ -46,6 +56,23 @@ export class AtlasStore {
       this.diffFilter = 'all';
       this.auditSubTab = 'diff';
       this.uxFilterQuery = '';
+      this.probeIdx = 0;
+      this.probeTierFilter = 'all';
+      this.probeEngineFilter = 'all';
+      this.visualDiffIdx = 0;
+      this.visualBindingId = null;
+      this.visualCompareMode = 'side-by-side';
+      this.visualSliderPos = 50;
+      this.visualCriteriaChecks = {};
+      this.reviewLayerFilter = 'all';
+      this.reviewDimFilter = 'all';
+      this.reviewAgentFilter = 'all';
+      this.reviewPersonaFilter = 'all';
+      this.reviewSubTab = 'queue'; // 'queue' | 'targets' | 'prd'
+      this.selectedFindingKey = null;
+      this.showDismissedReviews = false;
+      this._spaceLastMode = { explore: 'map', decide: 'reviews', evolve: 'audit' };
+      this._onConflictReload = null;
       this._initialized = true;
     } else if (!this.byId.has(this.selectedSceneId)) {
       this.selectedSceneId = this.scenes[0]?.id || null;
@@ -97,6 +124,35 @@ export class AtlasStore {
   get issuesByScene() { return this.domain.issuesByScene; }
   get issuesByComponent() { return this.domain.issuesByComponent; }
   get sceneCoverageRows() { return this.domain.sceneCoverageRows; }
+  get probes() { return this.domain.probes; }
+  get visualDiffs() { return this.domain.visualDiffs; }
+  get totalProbeHardDefects() { return this.domain.totalProbeHardDefects; }
+  get totalProbeAdvisory() { return this.domain.totalProbeAdvisory; }
+  get totalVisualComparable() { return this.domain.totalVisualComparable; }
+  get reviewsAggregate() { return this.domain.reviewsAggregate; }
+  get knowledge() { return this.domain.knowledge; }
+  get prd() { return this.domain.prd; }
+  get prdCheck() { return this.domain.prdCheck; }
+
+  get space() {
+    if (this.mode === 'reviews') return 'decide';
+    if (['audit', 'probes', 'visual-diff', 'flywheel'].includes(this.mode)) return 'evolve';
+    return 'explore';
+  }
+
+  get currentProbe() {
+    const list = this.probes;
+    if (!list.length) return null;
+    if (this.probeIdx >= list.length) this.probeIdx = 0;
+    return list[this.probeIdx];
+  }
+
+  get currentVisualDiff() {
+    const list = this.visualDiffs;
+    if (!list.length) return null;
+    if (this.visualDiffIdx >= list.length) this.visualDiffIdx = 0;
+    return list[this.visualDiffIdx];
+  }
 
   /* ===== UI Derived Getters ===== */
 
@@ -180,11 +236,23 @@ export class AtlasStore {
     if (mode === 'audit' && this.lens !== 'audit') this.lens = 'audit';
     if (mode !== 'journeys') this.returnTo = null;
     this.mode = mode;
+    if (this._spaceLastMode) this._spaceLastMode[this.space] = mode;
     if (mode === 'map') this.needsMapScroll = true;
     if (mode === 'journeys' && this.currentFrame) this.selectedSceneId = this.currentFrame.scene_id;
     if (mode === 'audit' && !this.diffResult && !this.diffLoading && this.diffOldId && this.diffNewId) {
       this.loadDiff();
     }
+    this.emit('all');
+  }
+
+  setSpace(space) {
+    const fallback = { explore: 'map', decide: 'reviews', evolve: 'audit' };
+    const nextMode = (this._spaceLastMode && this._spaceLastMode[space]) || fallback[space] || 'map';
+    this.setMode(nextMode);
+  }
+
+  selectFinding(key) {
+    this.selectedFindingKey = key;
     this.emit('all');
   }
 
@@ -391,6 +459,124 @@ export class AtlasStore {
     this.emit('all');
   }
 
+  /* ===== Probes & Visual Diff ===== */
+
+  selectProbe(idx) {
+    if (idx < 0 || idx >= this.probes.length) return;
+    this.probeIdx = idx;
+    this.probeTierFilter = 'all';
+    this.probeEngineFilter = 'all';
+    this.emit('all');
+  }
+
+  setProbeTierFilter(tier) {
+    this.probeTierFilter = tier;
+    this.emit('all');
+  }
+
+  setProbeEngineFilter(engine) {
+    this.probeEngineFilter = engine;
+    this.emit('all');
+  }
+
+  selectVisualDiff(idx) {
+    if (idx < 0 || idx >= this.visualDiffs.length) return;
+    this.visualDiffIdx = idx;
+    this.visualBindingId = null;
+    this.emit('all');
+  }
+
+  selectVisualBinding(bindingId) {
+    this.visualBindingId = bindingId;
+    this.emit('all');
+  }
+
+  setVisualCompareMode(mode) {
+    this.visualCompareMode = mode === 'slider' ? 'slider' : 'side-by-side';
+    this.emit('all');
+  }
+
+  toggleVisualCriterionCheck(key, checked) {
+    this.visualCriteriaChecks[key] = Boolean(checked);
+    this.emit('all');
+  }
+
+  setReviewSubTab(tab) {
+    this.reviewSubTab = tab;
+    this.emit('all');
+  }
+
+  setReviewFilter(kind, value) {
+    if (kind === 'layer') this.reviewLayerFilter = value;
+    else if (kind === 'dim') this.reviewDimFilter = value;
+    else if (kind === 'agent') this.reviewAgentFilter = value;
+    else if (kind === 'persona') this.reviewPersonaFilter = value;
+    this.emit('all');
+  }
+
+  toggleShowDismissedReviews() {
+    this.showDismissedReviews = !this.showDismissedReviews;
+    this.emit('all');
+  }
+
+  async copyChangesetProposal() {
+    try {
+      const url = this.activeProjectId
+        ? `/api/changeset?project=${encodeURIComponent(this.activeProjectId)}`
+        : '/api/changeset';
+      const resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const ok = await copyText(JSON.stringify(data, null, 2));
+      this.toast(ok ? `已复制 V6 ChangeSet 提案 (${(data.ops || []).length} ops)` : '复制失败，请检查剪贴板权限');
+      return data;
+    } catch (err) {
+      this.toast(`ChangeSet 导出失败：${err?.message || '网络异常'}`);
+      return null;
+    }
+  }
+
+  async submitReviewDecision(payload) {
+    try {
+      const url = this.activeProjectId
+        ? `/api/review/decision?project=${encodeURIComponent(this.activeProjectId)}`
+        : '/api/review/decision';
+      const currentRev = typeof this.reviewsAggregate?.decisions_rev === 'number'
+        ? this.reviewsAggregate.decisions_rev
+        : 0;
+      const body = { expected_rev: currentRev, ...(payload || {}) };
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 409) {
+        this.toast(`裁决版本冲突 (expected rev ${data.expected_rev} ≠ current ${data.current_rev})，已刷新最新数据`);
+        if (typeof this._onConflictReload === 'function') this._onConflictReload();
+        return null;
+      }
+      if (!resp.ok) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      if (data.reviews_aggregate) {
+        this.domain.reviewsAggregate = data.reviews_aggregate;
+      }
+      const actionMsg = {
+        accept: '已采纳并进入优化队列',
+        reject: '已驳回该评审项',
+        resolve_conflict: '已标记视角分歧为已裁决',
+        note: '已保存裁决说明',
+      }[payload?.action] || '已保存人工裁决';
+      this.toast(actionMsg);
+      this.emit('all');
+      return data;
+    } catch (err) {
+      this.toast(`裁决保存失败：${err?.message || '网络异常'}`);
+      return null;
+    }
+  }
+
   jumpToDiffFrame(runId, frameId, { fromAudit = true, returnLabel = null, returnMode = null, returnSubTab = null } = {}) {
     let idx = this.visibleTraces.findIndex((t) => t.run_id === runId);
     if (idx < 0 && this.lens !== 'audit') {
@@ -435,6 +621,7 @@ export class AtlasStore {
     this.emit('all');
     try {
       const q = new URLSearchParams({ old: this.diffOldId, new: this.diffNewId });
+      if (this.activeProjectId) q.set('project', this.activeProjectId);
       const resp = await fetch(`/api/diff?${q}`, { cache: 'no-store' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       this.diffResult = await resp.json();
@@ -450,6 +637,7 @@ export class AtlasStore {
 
   toHash() {
     const p = new URLSearchParams();
+    if (this.projects.length > 1 && this.activeProjectId) p.set('project', this.activeProjectId);
     if (this.mode !== 'map') p.set('mode', this.mode);
     if (this.lens !== 'guide') p.set('lens', this.lens);
     if (this.selectedSceneId) p.set('scene', this.selectedSceneId);
@@ -472,6 +660,16 @@ export class AtlasStore {
       if (this.diffOldId) p.set('old', this.diffOldId);
       if (this.diffNewId) p.set('new', this.diffNewId);
     }
+    if (this.mode === 'probes' && this.currentProbe) {
+      p.set('probe', this.currentProbe.run_id);
+    }
+    if (this.mode === 'visual-diff' && this.currentVisualDiff) {
+      p.set('vdiff', this.currentVisualDiff.run_id);
+      if (this.visualBindingId) p.set('binding', this.visualBindingId);
+    }
+    if (this.mode === 'reviews' && this.reviewSubTab !== 'queue') {
+      p.set('tab', this.reviewSubTab);
+    }
     const str = p.toString();
     return str ? `#${str}` : '';
   }
@@ -483,8 +681,9 @@ export class AtlasStore {
     const lens = p.get('lens');
     if (lens === 'guide' || lens === 'audit') this.lens = lens;
     const mode = p.get('mode');
-    if (['map', 'studio', 'journeys', 'audit'].includes(mode)) {
+    if (['map', 'studio', 'journeys', 'audit', 'probes', 'visual-diff', 'reviews', 'flywheel'].includes(mode)) {
       this.mode = mode;
+      if (this._spaceLastMode) this._spaceLastMode[this.space] = mode;
       if (mode === 'audit') this.lens = 'audit';
     }
     const scene = p.get('scene');
@@ -507,6 +706,7 @@ export class AtlasStore {
     const tab = p.get('tab');
     this.journeysSubTab = tab === 'issues' ? 'issues' : 'replay';
     if (tab === 'diff' || tab === 'health') this.auditSubTab = tab;
+    if (tab === 'queue' || tab === 'targets' || tab === 'prd') this.reviewSubTab = tab;
     const traceId = p.get('trace');
     if (traceId) {
       const tIdx = this.visibleTraces.findIndex((t) => t.run_id === traceId);
@@ -519,6 +719,18 @@ export class AtlasStore {
     const newId = p.get('new');
     if (oldId && this.validTraces.some((t) => t.run_id === oldId)) this.diffOldId = oldId;
     if (newId && this.validTraces.some((t) => t.run_id === newId)) this.diffNewId = newId;
+    const probeId = p.get('probe');
+    if (probeId) {
+      const pIdx = this.probes.findIndex((pr) => pr.run_id === probeId);
+      if (pIdx >= 0) this.probeIdx = pIdx;
+    }
+    const vdiffId = p.get('vdiff');
+    if (vdiffId) {
+      const vIdx = this.visualDiffs.findIndex((vd) => vd.run_id === vdiffId);
+      if (vIdx >= 0) this.visualDiffIdx = vIdx;
+    }
+    const bindingId = p.get('binding');
+    if (bindingId) this.visualBindingId = bindingId;
     if (this.mode === 'audit' && this.diffOldId && this.diffNewId) this.loadDiff();
   }
 

@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.2.0-0ea5e9?style=flat-square" alt="Version 4.2.0" />
+  <img src="https://img.shields.io/badge/version-6.2.0-0ea5e9?style=flat-square" alt="Version 6.2.0" />
   <img src="https://img.shields.io/badge/python-3.10%2B-3b82f6?style=flat-square" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-6366f1?style=flat-square" alt="PolyForm Noncommercial 1.0.0" />
 </p>
@@ -31,25 +31,27 @@ Most UI reviews fail in one of two ways: vague prose feedback with dead screensh
 1. **Static Interaction Ontology (`.pm/ux-scene-graph.yaml`)** — Models `UserNeed -> Scene -> Pattern -> Component -> Affordance` and `TransitionEdge` so structural overload and dead-end flows are caught *before* release.
 2. **Differential StateFrames (`*-frames.yaml`)** — Turns every walkthrough screenshot into structured **I-Frame / P-Frame / T-Frame** cognitive evidence with positive boolean assertions and 3-level friction attribution (`control` / `component` / `scene`).
 3. **Phase-Gated Clean-Room Walkthroughs** — Isolates first-person user intuition (Stage 1) from rule-based diagnosis (Stage 2–3) and reverse sanity checks (Stage 4), preventing source-code contamination and false-positive nitpicks.
-4. **Interactive UX Atlas (`ux.py atlas`)** — A zero-build web viewer that turns your ontology and traces into a live product map, hotspot studio, global issues list, and viewport-aware semantic diff dashboard.
+4. **Multi-Facet Mental-Model Reviews & Experience Library (`knowledge/`, `*-review.yaml`)** — Decouples the platform kernel from scenario knowledge (`4 surface_mode`s, `6` dimensions, `6` review facets, `8 page_role`s, `26` tactics), supports single-agent comprehensive or multi-agent parallel dispatch (`ux.py knowledge plan`), enforces anti-leakage prompt hygiene (`ux.py guard-prompt`) and post-dispatch quality audits (`ux.py review audit`), grades commercial maturity (`toy` / `functional` / `commercial`) with high-leverage `elevations[]`, aligns bidirectionally with `ProductProject V6 / ProductPRD`, tracks cross-round closure (`ux.py review diff`), and exports prioritized Optimization Briefs.
+5. **3-Space Interactive UX Atlas (`ux.py atlas`)** — A zero-build human decision workbench organized by task space (**01 Product & Journeys** / **02 Reviews & Decisions** with inline evidence dock & `expected_rev` optimistic concurrency / **03 Evolution & Experience Flywheel**), plus 3 intent-level agent primitives (`ux.py context` / `submit` / `verify`) and upstream V6 `ProductProject` ChangeSet export.
 
 ## Core Workflow
 
 ```text
-Design / Structure:  .pm/ux-scene-graph.yaml  (Static Ontology)
+Design / Structure:  .pm/ux-scene-graph.yaml + .pm/prd.json (Ontology + PRD)
                         │
-                        ├── ux.py lint        -> Structural warnings, overload & coverage
-                        ├── ux.py brief       -> JIT Phase-Gated Clean-Room brief
+                        ├── ux.py lint / prd-check -> Structural warnings & PRD coverage
+                        ├── ux.py schema review    -> Draft 2020-12 JSON Schema (zero-guesswork)
+                        ├── ux.py brief            -> Scenario-matched Pass A/B Clean-Room brief
                         ▼
-Live Walkthrough:    Browser + dom-invariants.js + telemetry-snippet.js
+Live Walkthrough:    Browser + dom-invariants.js + telemetry-snippet.js + ux.py probe
                         │
-                        └── .pm/experiments/<run>-frames.yaml  (I/P/T StateFrames)
+                        ├── .pm/experiments/<run>-frames.yaml       (Shared I/P/T facts)
+                        └── .pm/experiments/<run>-<role>-review.yaml (Per-agent judgments)
                                  │
-                                 ├── ux.py validate   -> Hard gate (Errors == 0) + attribution check
-                                 ├── ux.py summarize  -> Derived Markdown report skeleton
-                                 ├── ux.py diff       -> Viewport-aware semantic diff
-                                 ├── ux.py merge      -> Backfill coverage, previews & broken edges
-                                 └── ux.py atlas      -> Interactive UX Atlas web viewer
+                                 ├── ux.py review validate / aggregate / diff / brief-export
+                                 ├── ux.py knowledge lint / propose (Experience Flywheel)
+                                 ├── ux.py merge  -> Backfill coverage, previews & broken edges
+                                 └── ux.py atlas  -> 7-Mode Interactive UX Atlas + Human Decisions
 ```
 
 ## Quick Start

@@ -1,69 +1,46 @@
-# Reviewer 子 Agent 派发指南（JIT 编译优先 + 手工回退）
+# Reviewer 子 Agent 派发模板与防泄题检查（v6.1）
 
-为避免“规范膨胀（开工前硬啃 600+ 行文档导致注意力稀释与体验态污染）”，Orchestrator 派发 Clean-Room Reviewer 时，**首选 `scripts/ux.py brief` 自动编译最小上下文 Brief**。
+> 完整主控编排与防泄题红线请先读 `references/orchestrator-guide.md`；子 Agent 执行协议见 `references/reviewer-guide.md`。
 
----
-
-## 一、首选：JIT 编译派发（推荐 95% 场景）
-
-诊断稿提供目标场景及父级的触发槽表。以动作和来源为准绑定 `via_ux_id`；名称相似但作用域不同的操作不能合并。`unregistered.*` 表示待映射，需主审查证后才可判定漏登。
-
-脚本读取 `.pm/ux-scene-graph.yaml`，自动筛选目标场景。只派发默认体验稿。Reviewer 完成首轮探索、记录感受后运行稿末的 `--phase diagnose` 命令；相同场景与 run 名会带入诊断稿，按需加载模式和校验命令。
+## 一、首选：JIT 编译 + 防泄题门禁（推荐 95% 场景）
 
 ```bash
-# 1. 自动挑选优先级最高的 3 个 stale/unvisited 节点，生成 Leaf/Edge 深潜 Prompt
-python3 scripts/ux.py brief \
-  --ontology .pm/ux-scene-graph.yaml \
-  --track leaf --auto-next 3 \
-  --run-name leaf-batch-20261219
+# 1. 拉齐现状（不把历史缺陷结论喂给新盲评子 Agent）
+python3 scripts/ux.py context --project-dir .
 
-# 2. 指定具体场景节点生成聚焦 Prompt
+# 2. 编译 Phase 1 体验态 Brief（自动按 surface_mode / page_role / --focus 隔离规则）
 python3 scripts/ux.py brief \
   --ontology .pm/ux-scene-graph.yaml \
-  --track leaf --scenes pack_modal,run_detail.gif_studio \
-  --run-name leaf-pack-gif
+  --track spine \
+  --mode persuade \
+  --focus conversion \
+  --role conversion_critic \
+  --run-name site-conv-r1 \
+  --write /tmp/opencode/brief-conv.md
 
-# 3. 生成全链路 Spine Track Prompt（产出后可再补充自定义 GoalSystem 细节）
-python3 scripts/ux.py brief \
-  --ontology .pm/ux-scene-graph.yaml \
-  --track spine --run-name spine-20261219
+# 3. 派发前必过防泄题门禁（拦源码路径、代码符号、预设方案、步骤剧本、诱导结论）
+python3 scripts/ux.py guard-prompt /tmp/opencode/brief-conv.md --strict
 ```
 
----
-
-## 二、派发前检查（Pre-Flight）
-
-1. **服务与真实体量就绪**：确认目标 URL 可访问，数据量达标（≥50 产物或多分组满载态）。
-2. **信息边界绝对隔离**：只传 URL、数据概况、`GoalSystem` / 目标场景与输出路径；**绝不传**源码路径、组件名或历史缺陷。
-3. **单路粒度克制**：单个 Leaf/Edge 子 Agent 负责 `1~3` 个相邻节点；超过 3 个应拆成多路并行子 Agent。
-4. **中性客观措辞**：避免对抗性词汇，明确声明保留既有真实数据。
-
----
-
-## 三、手工回退模板（仅在尚无 `.pm/ux-scene-graph.yaml` 时使用）
+## 二、手工回退模板（仅在尚无 `.pm/ux-scene-graph.yaml` 时使用）
 
 ```markdown
-请对目标 Web 应用执行一次 {{TIER}}（Tier 1 Leaf / Tier 2 Spine）Clean-Room 用户视角 UI/UX 走查。
+请以 `{{ROLE}}` 视角对目标产品执行一次 Clean-Room 用户心智走查（`surface_mode={{SURFACE_MODE}}`）。
 
-## 1. 隔离与操作护栏
-- 仅通过浏览器访问与操作页面，禁止读取项目源代码或历史设计/评审文档。
-- 优先使用当前环境已接入的浏览器自动化工具（Playwright / Browser MCP）；若连接受限，回退本机 Playwright + Chromium/Chrome，覆盖视口 `{{VIEWPORTS}}`（默认 `1440x900, 390x844`）。
-- 保留既有真实数据；临时创建的测试分组/精选集统一加 `[UX-TEST]` 前缀并在结束前清理还原；原生 `confirm`/`alert` 或英文校验气泡记为 `native_ui_leak`。
+## 1. 隔离护栏
+- 先阅读 `references/reviewer-guide.md`。
+- 仅通过真实浏览器操作产品，禁止读取项目源码或历史评审结论。
+- 视口：`1440x900, 390x844`。保留既有真实数据。
 
-## 2. 目标入口与场景
-- 地址：`{{TARGET_URL}}`
+## 2. 场景与宽泛意图（严禁写点击步骤或实现方案）
+- 入口 URL：`{{TARGET_URL}}`
 - 数据体量：{{DATA_SUMMARY}}
-- 宽泛目标 / 聚焦场景（不预设步骤）：{{GOAL_OR_SCENES}}
+- 目标用户与旅程阶段：{{PERSONA_AND_STAGE}}
+- 本质诉求与张力：{{ESSENCE_NEED_AND_TENSIONS}}
 
-## 3. 分阶段按需执行（Phase-Gated）
-- **Phase 1（体验态）**：先加载 `ui-ux-walkthrough` 并只读 `references/state-frame-spec.md`。按用户第一直觉探索（Spine 含 ≥1 组 ×5~×10 高频重复），每次用 `read` 审视截图直接记录 `{{FRAMES_YAML_PATH}}`（I/P/T 差分帧，断言键名用 `<pattern_id>.<rule_no>__<slug>`）。
-- **Phase 2（诊断态）**：体验完后再查阅 `references/pattern-invariants-catalog.md` 与 `references/diagnostic-lenses.md`，补齐帧中的 `ontology_diff` 与 `assertions`。
-- **Phase 3（门禁与反审）**：
-  1. 运行 `python3 scripts/ux.py validate {{FRAMES_YAML_PATH}}` 确保 `Errors == 0`；
-  2. 运行 `python3 scripts/ux.py summarize {{FRAMES_YAML_PATH}}` 自动派生报告骨架；
-  3. 补齐 Findings（根因层级 + 目标态）、NoiseCut、SystemicPatterns 与反向合理性重审，写入 `{{REPORT_PATH}}`。
-
-## 4. 产出与回传
-- 截图：`{{SCREENSHOTS_DIR}}/` ｜ 帧链：`{{FRAMES_YAML_PATH}}` ｜ 报告：`{{REPORT_PATH}}`
-- 回复精炼摘要：路径、校验结果、Top P0/P1 缺陷及根因层级、反审剔除/降级项。
+## 3. 交付门禁
+- 产出：`{{FRAMES_YAML_PATH}}`、`{{REVIEW_YAML_PATH}}`（`schema: ui-review-record/v6`，按 `ux.py schema review` 编写）。
+- 交卷前运行：`python3 scripts/ux.py submit --project-dir . --review {{REVIEW_YAML_PATH}} --frames {{FRAMES_YAML_PATH}}`
 ```
+
+写完后务必执行 `python3 scripts/ux.py guard-prompt <file> --strict` 确认 `clean=true` 再派发。

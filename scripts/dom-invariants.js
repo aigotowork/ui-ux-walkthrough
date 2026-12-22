@@ -171,6 +171,50 @@
     return results;
   }
 
+  function detectClippedTargets(viewportWidth) {
+    const sel = 'button, a[href], [role="button"], [role="tab"], input:not([type="hidden"]), select';
+    const els = Array.from(document.querySelectorAll(sel));
+    const clipped = [];
+    for (const el of els) {
+      if (!isVisible(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      // Check viewport edge clipping (catches overflow-x: hidden silent truncation)
+      if (r.right > viewportWidth + 2 || r.left < -2) {
+        clipped.push({
+          target: describeEl(el),
+          uxId: findUxId(el),
+          overflowRightPx: Math.max(0, Math.round(r.right - viewportWidth)),
+          overflowLeftPx: Math.max(0, Math.round(-r.left)),
+          clippedBy: 'viewport',
+        });
+        if (clipped.length >= 20) break;
+        continue;
+      }
+      // Check ancestor overflow-x: hidden/clip silent truncation
+      let anc = el.parentElement;
+      while (anc && anc !== document.body && anc !== document.documentElement) {
+        const acs = getComputedStyle(anc);
+        if (acs.overflowX === 'hidden' || acs.overflowX === 'clip') {
+          const ar = anc.getBoundingClientRect();
+          if (ar.width > 0 && (r.right > ar.right + 4 || r.left < ar.left - 4)) {
+            clipped.push({
+              target: describeEl(el),
+              uxId: findUxId(el),
+              overflowRightPx: Math.max(0, Math.round(r.right - ar.right)),
+              overflowLeftPx: Math.max(0, Math.round(ar.left - r.left)),
+              clippedBy: describeEl(anc),
+            });
+            break;
+          }
+        }
+        anc = anc.parentElement;
+      }
+      if (clipped.length >= 20) break;
+    }
+    return clipped;
+  }
+
   function getVisibleModals() {
     const raw = Array.from(
       document.querySelectorAll('[role="dialog"], [aria-modal="true"], dialog[open], .modal:not(.hidden), .modal-backdrop:not(.hidden), .lightbox:not(.hidden)')
@@ -219,6 +263,7 @@
       const viewport = measureViewport();
       const headerOverlaps = detectHeaderOverlaps();
       const undersizedTargets = detectUndersizedTargets();
+      const clippedTargets = detectClippedTargets(viewport.width);
       const modals = getVisibleModals();
       const modalDepth = {
         count: modals.length,
@@ -233,6 +278,7 @@
         viewport,
         headerOverlaps,
         undersizedTargets,
+        clippedTargets,
         modalDepth,
         nestedScrollInDialogs,
         nativeDialogHooks: {
@@ -242,7 +288,7 @@
         nativeDialogCalls: callsCopy,
         mountedUxIds,
         suggestedAssertions: {
-          'empty_and_edge_state.2__no_overlap': headerOverlaps.length === 0 && viewport.horizontalOverflowPx <= 2,
+          'empty_and_edge_state.2__no_overlap': headerOverlaps.length === 0 && viewport.horizontalOverflowPx <= 2 && clippedTargets.length === 0,
           'modal_stack.1__depth_le_2': !modalDepth.exceedsLimit,
           'inline_disclosure.2__no_nested_scroll': nestedScrollInDialogs.length === 0,
           'entity_form_modal.2__no_native_dialog': callsCopy.length === 0,

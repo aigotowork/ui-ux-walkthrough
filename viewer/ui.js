@@ -45,8 +45,25 @@ export const FRAME_TYPE_LABEL = {
   waypoint: '过渡帧',
 };
 
+let _activeProjectId = '';
+export function setActiveProject(id) {
+  _activeProjectId = id ? String(id) : '';
+}
+export function getActiveProject() {
+  return _activeProjectId;
+}
+
 export const cleanText = (v) => String(v ?? '').replace(/`|\*\*|\(等价类\)/g, '');
-export const imgUrl = (p) => `/api/image?path=${encodeURIComponent(p)}`;
+export const imgUrl = (p) => {
+  if (!p) return '';
+  const raw = String(p);
+  const projectParam = _activeProjectId ? `project=${encodeURIComponent(_activeProjectId)}` : '';
+  if (!raw.startsWith('/') && !/^[a-zA-Z]+:/.test(raw)) {
+    const encodedPath = raw.split('/').map(encodeURIComponent).join('/');
+    return projectParam ? `/files/${encodedPath}?${projectParam}` : `/files/${encodedPath}`;
+  }
+  return `/api/image?path=${encodeURIComponent(raw)}${projectParam ? `&${projectParam}` : ''}`;
+};
 export const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
 
 export async function copyText(text) {

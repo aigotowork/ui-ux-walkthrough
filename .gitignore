@@ -14,3 +14,4 @@ site/node_modules/
 site/dist/
 site/.wrangler/
 .pm/experiments/*-screens/
+.ea/

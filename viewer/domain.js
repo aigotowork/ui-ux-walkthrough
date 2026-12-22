@@ -310,6 +310,37 @@ export function buildDomainIndex(data) {
     };
   });
 
+  const probes = Array.isArray(data.probes) ? data.probes : [];
+  const visualDiffs = Array.isArray(data.visual_diffs) ? data.visual_diffs : [];
+  const totalProbeHardDefects = probes.reduce((acc, p) => {
+    const s = p?.report?.summary;
+    return acc + (typeof s?.hard_defect_count === 'number' ? s.hard_defect_count : (p?.report?.hard_defects?.length || 0));
+  }, 0);
+  const totalProbeAdvisory = probes.reduce((acc, p) => {
+    const s = p?.report?.summary;
+    return acc + (typeof s?.advisory_count === 'number' ? s.advisory_count : (p?.report?.advisory?.length || 0));
+  }, 0);
+  const totalVisualComparable = visualDiffs.reduce((acc, v) => {
+    const s = v?.report?.summary;
+    return acc + (typeof s?.comparable === 'number' ? s.comparable : 0);
+  }, 0);
+  const reviewsAggregate = data.reviews_aggregate || {
+    reviews: [],
+    summary: { reviews_count: 0, unique_agents: [], annotations_count: 0, findings_count: 0, active_findings_count: 0, prd_feedback_count: 0, consensus_count: 0, conflict_count: 0 },
+    layer_verdicts: {},
+    matrix: {},
+    targets: [],
+    consensus: [],
+    conflicts: [],
+    findings: [],
+    annotations: [],
+    prd_feedback: [],
+    optimization_queue: [],
+  };
+  const knowledge = data.knowledge || { layers: [], dimensions: [], modes: [], tactics: [] };
+  const prd = data.prd || null;
+  const prdCheck = data.prd_check || null;
+
   return {
     raw: data,
     graph,
@@ -317,6 +348,10 @@ export function buildDomainIndex(data) {
     flows: graph.guide_flows || [],
     val,
     patterns,
+    knowledge,
+    prd,
+    prdCheck,
+    reviewsAggregate,
     byId,
     actionsByUxId,
     allUxItems,
@@ -331,6 +366,11 @@ export function buildDomainIndex(data) {
     issuesByScene,
     issuesByComponent,
     sceneCoverageRows,
+    probes,
+    visualDiffs,
+    totalProbeHardDefects,
+    totalProbeAdvisory,
+    totalVisualComparable,
   };
 }
 

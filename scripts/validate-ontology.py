@@ -23,8 +23,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from _yaml_util import load_doc, parse_pattern_catalog  # noqa: E402
+from knowledge_registry import KnowledgeRegistry  # noqa: E402
 
 VALID_SCENE_KINDS = {"primary_scene", "modal_scene", "inline_disclosure", "edge_state"}
+VALID_SURFACE_MODES = {"operate", "persuade", "experience", "read"}
 VALID_STATUSES = {"unvisited", "audited", "stale"}
 VALID_NEED_ROLES = {"primary", "secondary", "debug"}
 VALID_COMP_ROLES = {"content_hero", "navigation", "toolbar", "inspector", "composer", "feedback"}
@@ -71,6 +73,7 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     warnings_detail: list[dict[str, Any]] = []
     patterns_set = known_patterns()
+    valid_page_roles = KnowledgeRegistry().valid_page_role_ids()
 
     def add_warn(
         code: str,
@@ -93,6 +96,11 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
     scenes = doc.get("scenes") or []
     transitions = doc.get("transitions") or []
     guide_flows = doc.get("guide_flows") or []
+    top_mode = doc.get("surface_mode")
+    if top_mode is not None and top_mode not in VALID_SURFACE_MODES:
+        errors.append(f"Invalid top-level surface_mode '{top_mode}'. Allowed: {', '.join(sorted(VALID_SURFACE_MODES))}.")
+    if doc.get("prd_path") is not None and not isinstance(doc.get("prd_path"), str):
+        errors.append("Top-level 'prd_path' must be a string path.")
     if not isinstance(scenes, list) or not scenes:
         errors.append("Missing or empty 'scenes' list.")
         return {
@@ -126,7 +134,7 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
         parent_id = s.get("parent_id")
 
         if kind not in VALID_SCENE_KINDS:
-            errors.append(f"Scene '{sid}': invalid kind '{kind}'.")
+            errors.append(f"Scene '{sid}': invalid kind '{kind}'. Allowed: {', '.join(sorted(VALID_SCENE_KINDS))}.")
         if status not in VALID_STATUSES:
             errors.append(f"Scene '{sid}': invalid status '{status}'.")
         if parent_id is not None and parent_id not in scene_ids:
@@ -140,6 +148,17 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
             )
         if s.get("preview_image") is not None and not isinstance(s.get("preview_image"), str):
             errors.append(f"Scene '{sid}': preview_image must be a string path.")
+        smode = s.get("surface_mode")
+        if smode is not None and smode not in VALID_SURFACE_MODES:
+            errors.append(f"Scene '{sid}': invalid surface_mode '{smode}'. Allowed: {', '.join(sorted(VALID_SURFACE_MODES))}.")
+        prole = s.get("page_role")
+        if prole is not None:
+            if not isinstance(prole, str) or prole not in valid_page_roles:
+                errors.append(
+                    f"Scene '{sid}': invalid page_role '{prole}'. Allowed: {', '.join(sorted(valid_page_roles))}."
+                )
+        if s.get("prd_screen_id") is not None and not isinstance(s.get("prd_screen_id"), str):
+            errors.append(f"Scene '{sid}': prd_screen_id must be a string.")
 
         k_bucket = by_kind.setdefault(str(kind), {"audited": 0, "unvisited": 0, "stale": 0})
         if status in k_bucket:
@@ -169,7 +188,7 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
 
         for p in s.get("patterns") or []:
             if p not in patterns_set:
-                add_warn("PATTERN", f"Scene '{sid}' references unknown pattern '{p}'.", scene_id=sid)
+                add_warn("PATTERN", f"Scene '{sid}' references unknown pattern '{p}' (use lowercase pattern slug, e.g. {', '.join(sorted(patterns_set)[:5])}...).", scene_id=sid)
 
         comp_ids: set[str] = set()
         for comp in s.get("components") or []:
@@ -181,7 +200,7 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
                 errors.append(f"Scene '{sid}': duplicate component id '{cid}'.")
             comp_ids.add(cid)
             if comp.get("role") not in VALID_COMP_ROLES:
-                errors.append(f"Scene '{sid}.{cid}': invalid component role '{comp.get('role')}'.")
+                errors.append(f"Scene '{sid}.{cid}': invalid component role '{comp.get('role')}'. Allowed: {', '.join(sorted(VALID_COMP_ROLES))}.")
             if comp.get("prominence") not in VALID_PROMINENCE:
                 errors.append(f"Scene '{sid}.{cid}': invalid prominence '{comp.get('prominence')}'.")
             _validate_bbox(comp.get("bbox"), f"Scene '{sid}.{cid}'", errors)
@@ -206,10 +225,10 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
                 seen_ux_ids.add(ux_id)
 
                 if aff.get("action_type") not in VALID_ACTION_TYPES:
-                    errors.append(f"Affordance '{ux_id}': invalid action_type '{aff.get('action_type')}'.")
+                    errors.append(f"Affordance '{ux_id}': invalid action_type '{aff.get('action_type')}'. Allowed: {', '.join(sorted(VALID_ACTION_TYPES))}.")
                 disc = aff.get("disclosure")
                 if disc not in VALID_DISCLOSURES:
-                    errors.append(f"Affordance '{ux_id}': invalid disclosure '{disc}'.")
+                    errors.append(f"Affordance '{ux_id}': invalid disclosure '{disc}'. Allowed: {', '.join(sorted(VALID_DISCLOSURES))}.")
                 if disc == "always_visible":
                     always_visible_actions += 1
                 leads_to = aff.get("leads_to")
@@ -309,8 +328,17 @@ def validate(doc: dict[str, Any]) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
+    if any(a in ("-h", "--help") for a in args):
+        print(
+            "Usage: ux.py lint <path/to/ux-scene-graph.yaml> [--json]\n"
+            f"  scene.kind:     {', '.join(sorted(VALID_SCENE_KINDS))}\n"
+            f"  component.role: {', '.join(sorted(VALID_COMP_ROLES))}\n"
+            f"  action_type:    {', '.join(sorted(VALID_ACTION_TYPES))}\n"
+            f"  disclosure:     {', '.join(sorted(VALID_DISCLOSURES))}"
+        )
+        return 0
     if not args:
-        print("Usage: validate-ontology.py <path/to/ux-scene-graph.yaml> [--json]", file=sys.stderr)
+        print("Usage: ux.py lint <path/to/ux-scene-graph.yaml> [--json]", file=sys.stderr)
         return 2
     path = Path(args[0])
     as_json = "--json" in args[1:]

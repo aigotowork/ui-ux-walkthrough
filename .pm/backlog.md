@@ -1,0 +1,25 @@
+# Backlog（全面审视发现的问题与根因定位）
+
+| id | 问题 | 发现场景 | 严重度 | 根因层级 | 根因分析 | 状态 | 证据 |
+|---|---|---|---|---|---|---|---|
+| **B-01~B-14** | v5.0 原型阶段全部 14 项问题 | M1–M5 | P0–P2 | 多层 | 均已于 v5.0 收口闭环 | **done** | M1–M5 归档 |
+| **B-15** | 13 个脚本使用贫血字典 + `importlib` 互相加载，枚举散落 5 处 | v6.0 架构审视 | P1 | 模型 | 缺少 `ui_ux_walkthrough/domain/` 统一领域模型与枚举真源 | **done** | `ui_ux_walkthrough/domain/{constants,models,product_bridge}.py` |
+| **B-16** | v4/v5 双轨残留（`SKILL.md` 仍把 `×10` 写成全局铁律，多处旧版注释与版本滞后） | v6.0 架构审视 | P1 | 架构路线 | 增量升级未彻底收口旧版假设 | **done** | `SKILL.md` / `ARCHITECTURE.md` / `README*` / `pyproject.toml` / `__init__.py` 统一至 `6.0.0` |
+| **B-17** | UX Atlas 7 个平级 Tab 按技术产物拆分，人类裁决需反复跳页核对证据 | v6.0 产品体验审视 | P0 | IA/交互 | 视图按数据结构而非人类决策任务组织，评审项缺少内联证据检视器 | **done** | 3 空间工作台 + `decision-evidence-dock` 内联证据面板 |
+| **B-18** | 人类裁决写回缺少 `expected_rev` 乐观并发保护，多窗口易互相覆盖 | v6.0 契约审视 | P1 | 契约 | `human-decisions-review.yaml` 无版本号与 409 冲突检测 | **done** | `RevisionConflictError` + HTTP 409 + 前端冲突自动刷新 |
+| **B-19** | 未对接上游 `product-design-system` V6 目录聚合，也无法导出 V6 ChangeSet 提案 | v6.0 生态对接审视 | P1 | 模型/契约 | `prd_check.py` 与 `serve-atlas.py` 仅支持单文件 `prd.json` | **done** | `product_bridge.py` + `/api/changeset` + `ux.py review changeset` |
+| **B-20** | 缺少 `Persona × JourneyStage` 一等结构建模与证据强度加权排序 | v6.0 方法论审视 | P1 | 模型 | 聚合未区分实测探针证据与纯观感权重，缺少角色阶段切片 | **done** | `PersonaContext` + `compute_evidence_strength` + `build_conflict_challenge` |
+| **B-21** | 经验库缺少基于人类 `accept/reject` 的策略信噪比反馈闭环 | v6.0 飞轮审视 | P1 | 方法论 | 仅有 `propose` 草稿，无 `tactic_metrics` 采纳率/误报率统计 | **done** | `compute_tactic_metrics` + `ux.py knowledge stats` + `view-flywheel.js` |
+| **B-22** | 对外部 Agent 暴露 13 个碎片化 CLI 命令，缺少意图级主原语 | v6.0 Agent 体验审视 | P1 | 契约/CLI | 缺少 `context` / `submit` / `verify` 三大高内聚入口 | **done** | `scripts/intent_hub.py` + `scripts/ux.py` |
+| **B-23** | v6 Atlas 真浏览器 live probe 捕获 `select-name` / `heading-order` / `landmark` / `color-contrast` / `scrollable-region-focusable` / `aria-prohibited-attr` | M9 真 Chrome 双视口探针 | P0/P1 | 交互/无障碍 | 筛选下拉缺 `aria-label`、标题跳级、`aside` 嵌套在 `main`、低对比度 token | **done** | 全部清零，空间 02 & 03 live probe `hard_defects=0` |
+| **B-24** | 零先验 Agent 盲审暴露 `verify` 缺默认告警、`submit` 持久化语义不明确、ChangeSet 标题尾随空格、`decisions_rev` 回退与 Schema 说明 | M9 零先验 Agent 盲审 | P1/P2 | 契约/CLI | `verify` 未把 open P0/P1 与冲突写入 `warnings`；`submit` 缺 `mode`/`persisted` | **done** | `intent_hub.py` / `review_hub.py` / `product_bridge.py` / `schema_hub.py` / `ux.py` 全部修复 |
+| **B-25** | 主控 Agent 派发盲评时易泄露源码路径、代码符号、刚做的修改方案或点击步骤，导致 Clean-Room 盲评失效 | 真实 Agent 使用观察 | P0 | 方法论/契约 | 缺少机器可执行的派发 Prompt 防泄题门禁 | **done** | `ui_ux_walkthrough/domain/prompt_guard.py` + `ux.py guard-prompt` + `brief --goal-file` 阻断 |
+| **B-26** | `SKILL.md` 混排主控与子 Agent 职责，缺少角色路由与子 Agent 收到泄题时的熔断协议 | 引导体系审视 | P1 | 方法论 | 未区分 Orchestrator 与 Reviewer 独立入口与操作红线 | **done** | 路由型 `SKILL.md` + `references/orchestrator-guide.md` + `references/reviewer-guide.md` |
+| **B-27** | `knowledge stats` 算出的高误报策略未在 `resolve` 时自动降权；分歧缺少二轮中立质证 Brief 入口 | 飞轮与多 Agent 协同审视 | P1 | 模型/流程 | 经验飞轮与分歧质证停留在只读统计层 | **done** | `knowledge resolve --reviews-dir` 自动降权 + `ux.py review challenge` |
+| **B-28** | 现有审查偏“找 UI 毛病”，漏检“玩具感/半成品封装”，缺少媒体素材、动效、精致微组件与高杠杆跃迁提案，且单/多 Agent 审查面调度未统一封装 | 产品品质与多维审查审视 | P0 | 模型/契约 | 缺 `product_completeness` 维度、`ReviewFacet` 封装、`maturity` 标尺与 `elevations[]` 产出模型 | **done** | v6.2（ADR-07）：6 维×6 Facet×26 策略、`knowledge plan`、`maturity`+`elevations` 全链路与 Atlas 渲染 |
+| **B-29** | `scripts/intent_hub.py`（`context` / `verify`）未透传 v6.2 的 `maturity`、`elevations_count` 与 `dispatch_plan`，走意图原语的 Agent 看不到新能力 | v6.2 架构自检 | P1 | 契约/CLI | 新增模型未同步接通顶层意图原语 | **done** | `intent_hub.py` 透传 `maturity`/`elevations_count`/`dispatch_plan`/`rework_reviews` |
+| **B-30** | `scripts/compile-brief.py` Phase 2 未渲染激活 Facet 的 `core_principles`、`commercial_vs_toy_bar` 及 `maturity`/`elevations[]` 产出指引 | v6.2 引导自检 | P1 | 方法论/工具 | Brief 编译器只传了 `--facets` 过滤策略，未把 Facet 标尺注入诊断态 | **done** | `compile-brief.py` Phase 2/3 注入 Facet 标尺与 `review audit` 双门禁 |
+| **B-31** | `references/review-record-spec.md` 仍停留在 v5（5 维、`ui-review-record/v5`，缺 `persona`/`facets`/`maturity`/`elevations`），与 `ux.py schema review` 漂移 | v6.2 文档自检 | P1 | 契约/文档 | 规范文档未随 v6.0/v6.2 同步更新，易误导外部 Agent | **done** | `references/review-record-spec.md` 全面升级至 v6.2 |
+| **B-34** | 缺少主控收回子 Agent 评审后的确定性质量验收与返工门禁（防敷衍、防泄题、防弱证据） | 主控治理审视 | P0 | 方法论/契约 | 仅靠 Schema 校验无法识别浅层敷衍、正文泄题或漏审分配维度 | **done** | `evaluate_review_quality` + `ux.py review audit` + `submit` 自动质检 + `orchestrator-guide` 第四章 |
+| **B-32** | v6.1/v6.2 新增的双角色引导、防泄题门禁与单/多 Agent 调度未经全新零先验 Agent 实战验证（确认路由清晰、隔离有效、无规则冲突） | 体系治理自检 | P0 | 方法论/验证 | 仅有单测验证，缺真实零先验主控+子 Agent 盲测证据 | **done** | 全新零先验子 Agent 5/5 步通过：`blind-craft-review.yaml` 0 errors/95分 `excellent`、`sloppy-review.yaml` 36分 `rework` 拦截、`guard-prompt --strict` 准确拦截泄题 |
+| **B-33** | UX Atlas 空间 02 升级为 3×6 矩阵 + 成熟度徽章 + 跃迁提案子视图后，尚未在真浏览器（1440×900 / 390×844）验证布局溢出、对比度与交互闭环 | 视觉走查自检 | P1 | UI/交互 | 新增第 6 列与子标签未做实景探针与截图验收 | **done** | 真 Chrome 双视口 live probe（`1440×900` + `390×844`）`hard_defect_count=0 (P0=0, P1=0)` |

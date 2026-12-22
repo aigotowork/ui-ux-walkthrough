@@ -1,17 +1,35 @@
-import { h, mount, imgUrl } from './ui.js';
+import { h, mount, imgUrl, setActiveProject } from './ui.js';
 import { AtlasStore } from './store.js';
 import { renderMap, renderMapCanvas, renderSearchDropdown, drawMapEdges } from './view-map.js';
 import { renderGuideBanner, renderStudio, renderStudioTree } from './view-studio.js';
 import { renderJourneys, renderAudit, renderAuditUxList } from './view-analysis.js';
+import { renderProbes } from './view-probes.js';
+import { renderVisualDiff } from './view-visual-diff.js';
+import { renderReviews } from './view-reviews.js';
+import { renderFlywheel } from './view-flywheel.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
+const SPACE_SUBVIEWS = {
+  explore: [
+    { mode: 'map', label: '产品地图', key: '1' },
+    { mode: 'studio', label: '实景与导览', key: '2' },
+    { mode: 'journeys', label: '体验轨迹', key: '3' },
+  ],
+  decide: [],
+  evolve: [
+    { mode: 'audit', label: '对照与体检', key: '4' },
+    { mode: 'probes', label: '机器探针', key: '5', badgeId: 'probes' },
+    { mode: 'visual-diff', label: '视觉基准', key: '6', badgeId: 'visual-diff' },
+    { mode: 'flywheel', label: '经验库与 PRD', key: '8' },
+  ],
+};
+
 const SHORTCUTS = [
-  ['1', '切换到「产品地图」查看全局交互流转与集群生态'],
-  ['2', '切换到「实景与导览」查看页面截图、热区与操作演练'],
-  ['3', '切换到「体验轨迹」逐帧回放 I/P/T 状态与用户心智'],
-  ['4', '进入「对照与体检」（自动切到架构审查视角）'],
+  ['1 / 2 / 3', '空间 01「产品与旅程」：地图 / 实景 / 体验轨迹'],
+  ['7', '空间 02「评审与决策」：多 Agent 评审、内联证据与人工裁决'],
+  ['4 / 5 / 6 / 8', '空间 03「演进与经验库」：语义对照 / 机器探针 / 视觉基准 / 经验飞轮'],
   ['[ / ]', '在「体验导览」与「架构审查」双视角间切换'],
   ['← / →', '导览切图 / 轨迹切帧 / 地图按顺序浏览场景'],
   ['Enter', '地图模式下进入当前选中场景的实景解剖'],
@@ -30,13 +48,37 @@ function renderChrome(st) {
   $('#appTitle').textContent = st.graph.app_name || 'UX Atlas';
   $('#appSnapshot').textContent = st.graph.data_snapshot || `${st.scenes.length} 场景`;
 
+  const switcher = $('#projectSwitcher');
+  if (switcher) {
+    if (st.projects.length > 1) {
+      switcher.classList.remove('hidden');
+      const sig = st.projects.map((p) => `${p.id}:${p.name}`).join('|');
+      if (switcher.dataset.sig !== sig) {
+        mount(
+          switcher,
+          st.projects.map((p) => h(
+            'option',
+            { value: p.id, selected: p.id === st.activeProjectId },
+            p.name && p.name !== p.id ? `${p.name} (${p.id})` : p.id
+          ))
+        );
+        switcher.dataset.sig = sig;
+      }
+      if (st.activeProjectId && switcher.value !== st.activeProjectId) {
+        switcher.value = st.activeProjectId;
+      }
+    } else {
+      switcher.classList.add('hidden');
+    }
+  }
+
   const cov = st.val.coverage || {};
   const warnCount = (st.val.warnings_detail || []).length;
   $('#coverageText').textContent = `${cov.coverage_pct ?? 0}% · ${warnCount} 告警`;
   $('#coveragePill').classList.toggle('has-warn', warnCount > 0);
 
-  for (const tab of $$('.mode-tab')) {
-    const active = tab.dataset.mode === st.mode;
+  for (const tab of $$('.space-tab')) {
+    const active = tab.dataset.space === st.space;
     tab.classList.toggle('active', active);
     tab.setAttribute('aria-selected', String(active));
   }
@@ -46,10 +88,87 @@ function renderChrome(st) {
     btn.setAttribute('aria-pressed', String(active));
   }
 
+  const subnav = $('#spaceSubnav');
+  if (subnav) {
+    const items = SPACE_SUBVIEWS[st.space] || [];
+    if (!items.length) {
+      subnav.classList.add('hidden');
+      mount(subnav);
+    } else {
+      subnav.classList.remove('hidden');
+      mount(
+        subnav,
+        h(
+          'div',
+          { className: 'space-subnav-list', role: 'tablist', 'aria-label': '空间子视图切换' },
+          ...items.map((it) => {
+            const active = st.mode === it.mode;
+            let badgeNode = null;
+            if (it.badgeId === 'probes' && st.probes.length > 0) {
+              const hd = st.totalProbeHardDefects;
+              const adv = st.totalProbeAdvisory;
+              badgeNode = h('span', { className: `tab-badge ${hd > 0 ? 'err' : (adv > 0 ? 'warn' : 'ok')}` }, hd > 0 ? String(hd) : String(adv));
+            } else if (it.badgeId === 'visual-diff' && st.visualDiffs.length > 0) {
+              badgeNode = h('span', { className: 'tab-badge accent' }, String(st.totalVisualComparable));
+            }
+            return h(
+              'button',
+              {
+                className: `subnav-tab${active ? ' active' : ''}`,
+                role: 'tab',
+                'aria-selected': String(active),
+                'data-mode': it.mode,
+                onClick: () => st.setMode(it.mode),
+              },
+              h('span', null, it.label),
+              badgeNode
+            );
+          })
+        )
+      );
+    }
+  }
+
   $('#paneMap').classList.toggle('hidden', st.mode !== 'map');
   $('#paneStudio').classList.toggle('hidden', st.mode !== 'studio');
   $('#paneJourneys').classList.toggle('hidden', st.mode !== 'journeys');
   $('#paneAudit').classList.toggle('hidden', st.mode !== 'audit');
+  $('#paneProbes').classList.toggle('hidden', st.mode !== 'probes');
+  $('#paneVisualDiff').classList.toggle('hidden', st.mode !== 'visual-diff');
+  $('#paneReviews')?.classList.toggle('hidden', st.mode !== 'reviews');
+  $('#paneFlywheel')?.classList.toggle('hidden', st.mode !== 'flywheel');
+
+  const evolveBadge = $('#badgeEvolve');
+  if (evolveBadge) {
+    const hd = st.totalProbeHardDefects;
+    const noisy = st.reviewsAggregate?.tactic_metrics?.summary?.noisy_count || 0;
+    const totalAlert = hd + noisy;
+    if (totalAlert > 0) {
+      evolveBadge.textContent = String(totalAlert);
+      evolveBadge.className = 'tab-badge err';
+      evolveBadge.title = `${hd} 探针硬缺陷 · ${noisy} 条策略误报偏高`;
+    } else if (st.probes.length > 0 || st.visualDiffs.length > 0) {
+      evolveBadge.textContent = '✓';
+      evolveBadge.className = 'tab-badge ok';
+      evolveBadge.title = '探针与经验库健康';
+    } else {
+      evolveBadge.className = 'tab-badge hidden';
+      evolveBadge.textContent = '';
+    }
+  }
+  const revBadge = $('#badgeReviews');
+  if (revBadge) {
+    const rs = st.reviewsAggregate?.summary || {};
+    const activeFindings = rs.active_findings_count || 0;
+    if ((rs.reviews_count || 0) > 0) {
+      revBadge.textContent = String(activeFindings);
+      revBadge.className = `tab-badge ${activeFindings > 0 ? 'warn' : 'ok'}`;
+      revBadge.title = `${rs.reviews_count} 份评审 · ${activeFindings} 项待优化 · ${rs.prd_feedback_count || 0} 条 PRD 反馈`;
+    } else {
+      revBadge.className = 'tab-badge hidden';
+      revBadge.textContent = '';
+    }
+  }
 }
 
 function renderLightbox(st) {
@@ -149,22 +268,60 @@ function renderScope(st, scope) {
   else if (st.mode === 'studio') renderStudio(st);
   else if (st.mode === 'journeys') renderJourneys(st);
   else if (st.mode === 'audit') renderAudit(st);
+  else if (st.mode === 'probes') renderProbes(st);
+  else if (st.mode === 'visual-diff') renderVisualDiff(st);
+  else if (st.mode === 'reviews') renderReviews(st);
+  else if (st.mode === 'flywheel') renderFlywheel(st);
 }
 
 /* ===== Bootstrap & Static Shell Bindings ===== */
 
-async function boot() {
+let activeProjects = [];
+let activeProjectId = null;
+
+async function fetchProjects() {
+  try {
+    const resp = await fetch('/api/projects', { cache: 'no-store' });
+    if (!resp.ok) return { projects: [], active_default: null };
+    const data = await resp.json();
+    return {
+      projects: Array.isArray(data?.projects) ? data.projects : [],
+      active_default: data?.active_default || null,
+    };
+  } catch {
+    return { projects: [], active_default: null };
+  }
+}
+
+async function boot({ projectId = null, resetSelection = false } = {}) {
   $('#btnReload').disabled = true;
   try {
-    const resp = await fetch('/api/atlas', { cache: 'no-store' });
+    if (!activeProjects.length) {
+      const meta = await fetchProjects();
+      activeProjects = meta.projects;
+      const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      const hashProj = hashParams.get('project');
+      const hashValid = hashProj && activeProjects.some((p) => p.id === hashProj);
+      activeProjectId = projectId || (hashValid ? hashProj : (meta.active_default || activeProjects[0]?.id || null));
+    } else if (projectId) {
+      activeProjectId = projectId;
+    }
+
+    setActiveProject(activeProjectId);
+    const atlasUrl = activeProjectId
+      ? `/api/atlas?project=${encodeURIComponent(activeProjectId)}`
+      : '/api/atlas';
+    const resp = await fetch(atlasUrl, { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     if (!store) {
-      store = new AtlasStore(data);
+      store = new AtlasStore(data, { projects: activeProjects, activeProjectId });
+      store._onConflictReload = () => boot();
       store.applyHash(location.hash);
       store.subscribe((scope) => renderScope(store, scope));
     } else {
-      store.loadPayload(data);
+      store.setProjects(activeProjects, activeProjectId);
+      store.loadPayload(data, { resetSelection });
     }
     renderScope(store, 'all');
   } catch (err) {
@@ -182,10 +339,17 @@ async function boot() {
   }
 }
 
-$$('.mode-tab').forEach((tab) => tab.addEventListener('click', () => store?.setMode(tab.dataset.mode)));
+$('#projectSwitcher')?.addEventListener('change', (e) => {
+  const nextId = e.target.value;
+  if (nextId && nextId !== activeProjectId) {
+    boot({ projectId: nextId, resetSelection: true });
+  }
+});
+
+$$('.space-tab').forEach((tab) => tab.addEventListener('click', () => store?.setSpace(tab.dataset.space)));
 $$('.lens-btn').forEach((btn) => btn.addEventListener('click', () => store?.setLens(btn.dataset.lens)));
 $('#coveragePill').addEventListener('click', () => store?.setMode('audit'));
-$('#btnReload').addEventListener('click', boot);
+$('#btnReload').addEventListener('click', () => boot());
 $('#btnHelp').addEventListener('click', () => store?.setHelpOpen(true));
 $('#btnCloseHelp').addEventListener('click', () => store?.setHelpOpen(false));
 $('#helpModal').addEventListener('click', (e) => { if (e.target === $('#helpModal')) store?.setHelpOpen(false); });
@@ -226,7 +390,7 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  const modeKeys = { '1': 'map', '2': 'studio', '3': 'journeys', '4': 'audit' };
+  const modeKeys = { '1': 'map', '2': 'studio', '3': 'journeys', '4': 'audit', '5': 'probes', '6': 'visual-diff', '7': 'reviews', '8': 'flywheel' };
   if (modeKeys[e.key]) { e.preventDefault(); return store.setMode(modeKeys[e.key]); }
   if (e.key === '?') { e.preventDefault(); return store.setHelpOpen(!store.helpOpen); }
   if (e.key === '[') { e.preventDefault(); return store.setLens('guide'); }

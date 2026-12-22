@@ -1,7 +1,9 @@
-version: 2
+version: 3
 schema: ui-scene-graph/v2
 app_name: UI UX Walkthrough Website
 app_url: https://ui-ux-walkthrough.aigotowork.work/
+surface_mode: persuade
+prd_path: .pm/prd.json
 data_snapshot: Bilingual walkthrough demo with three attribution scopes
 guide_flows:
   - id: evaluate
@@ -12,6 +14,9 @@ scenes:
   - id: home
     name: Product introduction
     kind: primary_scene
+    surface_mode: persuade
+    page_role: landing_hero
+    prd_screen_id: site-home
     depth: 0
     parent_id: null
     status: unvisited
@@ -29,6 +34,8 @@ scenes:
   - id: inspect
     name: Compare and attribute
     kind: primary_scene
+    surface_mode: persuade
+    prd_screen_id: site-inspect
     depth: 1
     parent_id: home
     entry_trigger: Inspect demo
@@ -52,6 +59,9 @@ scenes:
   - id: start
     name: Quick start
     kind: primary_scene
+    surface_mode: persuade
+    page_role: docs_article
+    prd_screen_id: site-start
     depth: 1
     parent_id: home
     entry_trigger: Quick start

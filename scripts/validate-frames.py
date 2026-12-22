@@ -231,7 +231,7 @@ def validate_trace(doc: dict[str, Any], ont: dict[str, Any] | None = None) -> di
                 errors.append(f"Frame '{fid}': assertion '{ak}' must be boolean.")
             if not CONTROLLED_ASSERTION_RE.match(str(ak)):
                 warnings.append(
-                    f"[ASSERTION_NAMING] Frame '{fid}' assertion '{ak}' does not follow '<pattern_id>.<rule_no>__<slug>' (reduces cross-version diff comparability)."
+                    f"[ASSERTION_NAMING] Frame '{fid}' assertion '{ak}' does not follow '<pattern_id>.<rule_no>__<slug>' (lowercase pattern slug + integer + '__' + snake_case, e.g. 'gallery_queue.1__direct_entry'; reduces cross-version diff comparability)."
                 )
             elif ak.split("__", 1)[0] not in rules:
                 errors.append(f"Frame '{fid}': unknown assertion rule '{ak}'.")
@@ -539,11 +539,20 @@ def summarize_markdown(doc: dict[str, Any], ont: dict[str, Any] | None = None) -
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else list(argv)
+    if any(a in ("-h", "--help") for a in args):
+        print(
+            "Usage:\n"
+            "  ux.py validate  <frames.yaml> [--ontology <ux-scene-graph.yaml>] [--resolve <frame_id>] [--json]\n"
+            "  ux.py summarize <frames.yaml> [--ontology <ux-scene-graph.yaml>]\n"
+            "  ux.py diff      <old-frames.yaml> <new-frames.yaml> [--json]"
+        )
+        return 0
     if not args or not any(not a.startswith("--") for a in args):
         print(
             "Usage:\n"
-            "  validate-frames.py <frames.yaml> [--ontology <ux-scene-graph.yaml>] [--resolve <frame_id>] [--summarize] [--json]\n"
-            "  validate-frames.py --diff <old-frames.yaml> <new-frames.yaml> [--json]",
+            "  ux.py validate  <frames.yaml> [--ontology <ux-scene-graph.yaml>] [--resolve <frame_id>] [--json]\n"
+            "  ux.py summarize <frames.yaml> [--ontology <ux-scene-graph.yaml>]\n"
+            "  ux.py diff      <old-frames.yaml> <new-frames.yaml> [--json]",
             file=sys.stderr,
         )
         return 2

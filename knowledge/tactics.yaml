@@ -1,0 +1,385 @@
+version: 1
+schema: ux-tactics/v5
+tactics:
+  - id: hero_3s_value_hook
+    title: 首屏 3 秒价值钩子与“嗨点”核验
+    layer: L1_mental_value
+    dimension: commercial_conversion
+    applies_to_modes: [persuade, experience]
+    applies_to_page_roles: [landing_hero]
+    focus_tags: [conversion, first-impression, landing]
+    requires_prd: false
+    prompt_guidance: 以零先验访客视角看首屏：3 秒内是否看懂产品解决什么具体痛点、核心差异化“嗨点”是什么、以及为什么值得立刻采取行动。
+    red_flags:
+      - 首屏主标题堆砌内部架构术语或空泛口号，看不出用户收益。
+      - 首屏被导航栏、装饰动画或冗长引言占满，核心产物/证据未露头。
+      - 主次 CTA 竞争或全部弱化，访客不知道第一步该点什么。
+    evidence_expected: 首屏桌面与移动端截图 + 3 秒口述理解记录
+
+  - id: narrative_arc_and_proof_chain
+    title: 叙事推进弧线与信任证据链
+    layer: L2_structure_flow
+    dimension: commercial_conversion
+    applies_to_modes: [persuade]
+    applies_to_page_roles: [landing_hero, pricing_trust]
+    focus_tags: [conversion, narrative, landing]
+    requires_prd: false
+    prompt_guidance: 沿整页滚动审视叙事逻辑：是否按“痛点共鸣 → 核心方案 → 真实证据/实景演示 → 消除顾虑 → 行动转化”自然递进，每段是否承上启下。
+    red_flags:
+      - 整页只是并列功能卡片罗列，缺少因果递进和真实结果证据。
+      - 宣称强大能力但只配抽象插画或假占位符，没有可信实景/对比证据。
+      - 关键异议（接入成本、兼容性、安全性）在转化前完全未回应。
+    evidence_expected: 整页分段帧链与每段情绪/信任变化记录
+
+  - id: conversion_cta_friction
+    title: 转化路径与行动阻力审计
+    layer: L2_structure_flow
+    dimension: commercial_conversion
+    applies_to_modes: [persuade, experience, operate]
+    applies_to_page_roles: [landing_hero, pricing_trust, docs_article]
+    focus_tags: [conversion, onboarding]
+    requires_prd: false
+    prompt_guidance: 实际点击主 CTA（安装、试用、注册、联系或复制命令），检验从心动到完成首次价值体验之间是否存在断链、多余步骤或心理门槛。
+    red_flags:
+      - 主 CTA 点击后跳入死胡同、冗长文档或要求过早填写无关表单。
+      - 关键命令/入口缺少一键复制或即时反馈。
+    evidence_expected: CTA 点击前后状态帧与跳转耗时/步数记录
+
+  - id: high_freq_x10_cost
+    title: 高频动作 ×10 累计成本测试
+    layer: L3_interaction_craft
+    dimension: interaction_experience
+    applies_to_modes: [operate]
+    applies_to_page_roles: [data_table, canvas_editor, agent_chat_workspace]
+    focus_tags: [efficiency, flow, keyboard]
+    requires_prd: false
+    prompt_guidance: 找出该工作台最高频的消费或生产动作，连续执行 5~10 次，统计总点击数、弹窗开关次数与键盘闭环支持度。
+    red_flags:
+      - 连续浏览/处理 N 项需要反复“打开→关闭→再打开”（每项 ≥2 次点击且无左右切换）。
+      - 高频路径缺少键盘流（←/→/Space/Esc）或焦点丢失。
+    evidence_expected: 遥测轨迹统计（点击数、开关窗次数）与关键摩擦帧
+
+  - id: primary_secondary_split
+    title: 主次入口分离与二级收纳
+    layer: L2_structure_flow
+    dimension: interaction_experience
+    applies_to_modes: [operate, experience]
+    applies_to_page_roles: [data_table, canvas_editor, agent_chat_workspace, settings_console]
+    focus_tags: [efficiency, info-efficiency, flow]
+    requires_prd: false
+    prompt_guidance: 检查高频消费/创作入口是否 1-click 直达，低频配置/管理动作是否合理收纳进 hover、popover、抽屉或二级菜单。
+    red_flags:
+      - 高频操作被重型管理页或详情弹窗拦截。
+      - 工具栏常驻当前模式下完全无效的控件或超过 7 个平铺无分组按钮。
+    evidence_expected: 关键组件截图标注与摩擦归因（control/component/scene）
+
+  - id: info_density_signal_ratio
+    title: 信息密度、信噪比与容器效率
+    layer: L2_structure_flow
+    dimension: information_architecture
+    applies_to_modes: [operate, persuade, experience, read]
+    applies_to_page_roles: [landing_hero, pricing_trust, data_table, multi_step_form, agent_chat_workspace, canvas_editor, docs_article, settings_console]
+    focus_tags: [info-efficiency, density, hierarchy]
+    requires_prd: false
+    prompt_guidance: 审视单位屏幕面积传递的有效决策信息量：识别删掉后不影响理解的废话文案、低信息量装饰大卡片、扁平层级与裸数据 Dump。
+    red_flags:
+      - 出现大段“教你如何理解这个页面”的啰嗦解释文本。
+      - 大圆角大留白大卡片只放两行字，挤压核心内容展示面积。
+      - 折叠区或详情区把原始 JSON 直接倒给普通用户，或文字截断无 tooltip。
+    evidence_expected: 首屏及详情区截图 + 噪音删减清单（NoiseCut）
+
+  - id: context_continuity_reversibility
+    title: 旅程上下文连续性与返回可逆性
+    layer: L2_structure_flow
+    dimension: interaction_experience
+    applies_to_modes: [operate, experience, read]
+    applies_to_page_roles: [data_table, multi_step_form, agent_chat_workspace, canvas_editor, docs_article, settings_console]
+    focus_tags: [flow, journey, navigation]
+    requires_prd: false
+    prompt_guidance: 执行跨视图、弹窗或筛选跳转后返回原位，验证滚动位置、选中项、筛选条件与任务心智是否完整保留。
+    red_flags:
+      - 从详情/子页返回后丢失原浏览序号、滚动位置或筛选条件。
+      - 弹窗嵌套深度 >2 层，或按 Esc 误关底层工作区。
+    evidence_expected: 往返路径帧链与 transition_reversible 实测结论
+
+  - id: visual_rhythm_anti_slop
+    title: 视觉节奏、品牌辨识度与反模板化
+    layer: L3_interaction_craft
+    dimension: aesthetic_metaphor
+    applies_to_modes: [persuade, experience, operate, read]
+    applies_to_page_roles: [landing_hero, pricing_trust, canvas_editor, docs_article]
+    focus_tags: [visual-craft, aesthetic, rhythm]
+    requires_prd: false
+    prompt_guidance: 对照产品定位与 5 维视觉世界语法，审视页面整体排版节奏、留白呼吸、明暗与色彩比例、材质一致性及是否存在 AI 模板堆砌。
+    red_flags:
+      - 整页连续 3 个以上区块采用一模一样的居中标题 + 3 列图标卡片布局。
+      - 过度紫色/霓虹渐变、无意义发光阴影或亮暗模式混杂原生刺眼滚动条。
+      - 视觉气质与产品定位严重错位（如情感类产品做成冷硬后台表）。
+    evidence_expected: 全页/分段截图 + probe advisory 复核结论
+
+  - id: domain_metaphor_coherence
+    title: 领域隐喻与情绪一致性
+    layer: L1_mental_value
+    dimension: aesthetic_metaphor
+    applies_to_modes: [experience, persuade, operate]
+    applies_to_page_roles: [landing_hero, canvas_editor, agent_chat_workspace]
+    focus_tags: [aesthetic, metaphor, emotion]
+    requires_prd: false
+    prompt_guidance: 检查界面语言、图标隐喻、空间组织与微交互是否贴合目标用户的真实领域心智，而非暴露研发内部概念。
+    red_flags:
+      - 界面直接暴露数据库表名、内部 pipeline 术语或英文原生校验气泡。
+      - 交互隐喻前后矛盾，同一概念在不同页面用不同名称或图标。
+    evidence_expected: 术语与视觉元素对照帧
+
+  - id: reading_findability_scannability
+    title: 阅读可寻性、扫读效率与定位感
+    layer: L2_structure_flow
+    dimension: information_architecture
+    applies_to_modes: [read]
+    applies_to_page_roles: [docs_article]
+    focus_tags: [info-efficiency, reading, docs]
+    requires_prd: false
+    prompt_guidance: 检验目录结构、搜索入口、标题层级、行宽行高、代码/表格可读性与当前位置高亮，确保读者随时知道“我在哪、怎么找下一条”。
+    red_flags:
+      - 长文缺少页内锚点或当前章节高亮，滚动后迷失位置。
+      - 正文过宽（>85ch）或对比度不足，表格/代码块在窄屏溢出错位。
+    evidence_expected: 桌面与窄屏阅读帧 + 检索路径记录
+
+  - id: state_feedback_and_dirty_guard
+    title: 状态闭环、防误触与数据安全护栏
+    layer: L3_interaction_craft
+    dimension: safety_trust
+    applies_to_modes: [operate, experience, persuade, read]
+    applies_to_page_roles: [data_table, multi_step_form, agent_chat_workspace, canvas_editor, settings_console]
+    focus_tags: [safety, trust, states]
+    requires_prd: false
+    prompt_guidance: 实测空态、加载态、错误态、异步连点、破坏性删除与未保存表单按 Esc，检验系统是否诚实且防呆。
+    red_flags:
+      - 破坏性操作无二次确认或撤销路径；或使用浏览器原生 alert/confirm。
+      - 表单有未保存改动时按 Esc 静默关闭丢数。
+      - 异步提交无禁用态导致竞态，或重处理后前端仍显示旧缓存。
+      - 无障碍硬阻断（低对比度、无焦点态、键盘不可达）。
+    evidence_expected: 边界态截图 + DOM/axe 探针 hard_defects 核验
+
+  - id: prd_implementation_alignment
+    title: PRD 合理性与实现一致性双审
+    layer: L1_mental_value
+    dimension: commercial_conversion
+    applies_to_modes: [operate, persuade, experience, read]
+    applies_to_page_roles: [landing_hero, pricing_trust, data_table, multi_step_form, agent_chat_workspace, canvas_editor, docs_article, settings_console]
+    focus_tags: [prd, alignment, product-critique]
+    requires_prd: true
+    prompt_guidance: 将真实页面与 ProductPRD（screens、journeys、entities、key_blocks）对照：既查实现是否漏掉/违背 PRD，更要站在用户心智反审 PRD 本身是否漏掉关键场景、流程不合理或转化断裂。
+    red_flags:
+      - 页面实现缺失 PRD 承诺的核心 key_blocks、状态或跳转路径（violates_prd）。
+      - 严格按 PRD 实现但用户旅程出现心智错位、转化缺口或现实流程不成立（prd_flaw / prd_gap）。
+    evidence_expected: 按 prd_screen_id 绑定的实景帧 + prd_feedback 改进建议
+
+  - id: mobile_ergonomics_thumb_reach
+    title: 移动端单手触控、拇指热区与窄屏适配
+    layer: L3_interaction_craft
+    dimension: interaction_experience
+    applies_to_modes: [operate, persuade, experience, read]
+    applies_to_page_roles: [landing_hero, pricing_trust, data_table, multi_step_form, agent_chat_workspace, docs_article, settings_console]
+    focus_tags: [mobile, ergonomics, responsive, touch]
+    requires_prd: false
+    prompt_guidance: 在 390x844 移动端视口实测单手操作路径：核验核心动作是否位于拇指可达区、点击目标是否 ≥44x44px、是否存在横向溢出或依赖 hover 才能触发的隐藏功能。
+    red_flags:
+      - 高频操作按钮尺寸 <44px 或紧密贴合导致误触，关键操作藏在桌面端 hover 中导致移动端不可达。
+      - 窄屏出现整页横向滚动条、弹窗被底部安全区/虚拟键盘遮挡，或固定顶栏占满 1/3 屏高。
+    evidence_expected: 390x844 视口关键交互帧 + 触控目标尺寸与横向溢出检查记录
+
+  - id: pricing_trust_clarity
+    title: 定价方案可比性、信任背书与异议消除
+    layer: L1_mental_value
+    dimension: commercial_conversion
+    applies_to_modes: [persuade]
+    applies_to_page_roles: [pricing_trust]
+    focus_tags: [pricing, trust, conversion, objection-handling]
+    requires_prd: false
+    prompt_guidance: 以准备付费但仍有顾虑的决策者视角审视定价与信任模块：核验档位差异是否一眼可比、推荐方案是否合理、年/月付切换是否诚实，以及 FAQ/合规/退款承诺是否直击核心异议。
+    red_flags:
+      - 档位功能对比表堆砌 30+ 细碎条目却看不出升级临界点，或价格藏在“联系销售”之后无任何区间预期。
+      - 缺少真实客户背书、安全/隐私说明或取消/退款规则，导致临门一脚产生信任迟疑。
+      - 默认勾选附加付费项或年付/月付标价产生误导性落差。
+    evidence_expected: 定价区与 FAQ 完整截图 + 决策异议逐项核验清单
+
+  - id: data_table_scan_and_triage
+    title: 高密度数据表扫视效率、筛选与分诊闭环
+    layer: L2_structure_flow
+    dimension: information_architecture
+    applies_to_modes: [operate]
+    applies_to_page_roles: [data_table]
+    focus_tags: [table, triage, filtering, info-efficiency]
+    requires_prd: false
+    prompt_guidance: 在真实或高密度数据集下执行“筛选 → 排序 → 快速预览/分诊 → 批量处理”闭环，核验列宽分配、数字右对齐与等宽字体、固定表头/首列以及筛选条件回显与一键清空体验。
+    red_flags:
+      - 关键状态/数值列未对齐或无视觉区分，行高过大导致一屏只能看 4~5 条数据。
+      - 筛选条件生效后缺少已选 chip 提示或一键重置，空筛选态直接显示空白表格无引导。
+      - 点开单行详情或批量操作后强制整页跳转并清空当前筛选/分页位置。
+    evidence_expected: 高密度数据表截图 + 筛选/排序/空筛选态往返帧链
+
+  - id: multi_step_form_recovery
+    title: 多步表单进度感知、即时防错与断点恢复
+    layer: L2_structure_flow
+    dimension: interaction_experience
+    applies_to_modes: [operate, persuade]
+    applies_to_page_roles: [multi_step_form]
+    focus_tags: [form, validation, recovery, flow]
+    requires_prd: false
+    prompt_guidance: 走完多步配置/注册流程并故意触发校验错误、中途返回上一步及刷新页面，检验步骤导航清晰度、行内精准报错、已填数据保留与提交前汇总确认。
+    red_flags:
+      - 只有到最后一步点击提交才一次性抛错，或报错文案笼统（如“输入无效”）且不自动滚动聚焦错误字段。
+      - 切换上一步或提交失败后清空用户已填内容，导致高挫败感。
+      - 缺少总步数指示、可跳过项标识或离开时的未保存草稿保护。
+    evidence_expected: 多步流程进度帧 + 触发报错与回退保留实测记录
+
+  - id: agent_chat_transparency_control
+    title: Agent 对话意图透明、过程可控与可中断性
+    layer: L3_interaction_craft
+    dimension: safety_trust
+    applies_to_modes: [operate, experience]
+    applies_to_page_roles: [agent_chat_workspace]
+    focus_tags: [agent, ai, transparency, interruptibility]
+    requires_prd: false
+    prompt_guidance: 在 Agent 执行多步推理或工具调用期间实测观察：用户是否清楚 Agent 正在做什么、调用了什么外部动作、何时需要人工确认，以及能否随时停止、编辑提示重跑或定位到对应产物。
+    red_flags:
+      - Agent 长时间思考或调用工具时只有静态转圈，缺少阶段进度与可随时点击的“停止生成”控件。
+      - 执行写操作/外部副作用前缺少明确确认边界，或出错后无重试/恢复入口直接卡死会话。
+      - 长对话与右侧产物面板脱节，用户找不到某条回答修改了哪份文件或哪个节点。
+    evidence_expected: 流式执行/工具调用/中断恢复状态帧 + 产物联动检查记录
+
+  - id: canvas_spatial_clarity
+    title: 无限画布空间定向、直接操纵与工具克制
+    layer: L2_structure_flow
+    dimension: interaction_experience
+    applies_to_modes: [operate, experience]
+    applies_to_page_roles: [canvas_editor]
+    focus_tags: [canvas, spatial, zoom, direct-manipulation]
+    requires_prd: false
+    prompt_guidance: 实测画布平移、缩放、框选、节点拖拽连线、撤销重做及一键居中（Fit to Screen），检验空间定向感、画布面积占比与高频直接操纵手感。
+    red_flags:
+      - 缩放或拖离内容区后缺少小地图、坐标/缩放比提示或一键回归内容入口，导致空间迷失。
+      - 固定侧栏、悬浮卡片或属性面板过度遮挡画布，有效创作面积不足 65%。
+      - 拖拽/框选缺少吸附对齐反馈或撤销栈遗漏属性变更。
+    evidence_expected: 画布常态/缩放/选中态截图 + 平移缩放与撤销重做实测记录
+
+  - id: settings_danger_zone_guard
+    title: 系统设置权限边界、生效反馈与危险区护栏
+    layer: L3_interaction_craft
+    dimension: safety_trust
+    applies_to_modes: [operate]
+    applies_to_page_roles: [settings_console]
+    focus_tags: [settings, permissions, danger-zone, safety]
+    requires_prd: false
+    prompt_guidance: 核验设置项分组、即时保存 vs 显式提交的一致性、权限/密钥脱敏展示，以及删除/重置/转移所有权等不可逆操作的隔离与二次确认机制。
+    red_flags:
+      - 危险删除按钮与常规“保存”按钮并排且样式接近，极易误触。
+      - 修改开关或表单后无法判断是自动生效还是必须点保存，离开页面时静默丢弃修改。
+      - 不可逆高危操作未说明影响范围（受影响成员/数据量），或仅靠单次普通点击即执行。
+    evidence_expected: 设置常规区与危险区截图 + 保存态/二次确认弹窗实测帧
+
+  - id: quickstart_time_to_first_value
+    title: 快速上手路径与首次价值闭环（TTFV）
+    layer: L2_structure_flow
+    dimension: commercial_conversion
+    applies_to_modes: [read, persuade]
+    applies_to_page_roles: [docs_article, landing_hero]
+    focus_tags: [onboarding, quickstart, docs, conversion]
+    requires_prd: false
+    prompt_guidance: 以零配置新用户身份跟随 Quickstart 实操：检验从看到安装命令到跑通第一个可见结果（Time-to-First-Value）的步数、命令可复制性、前置依赖声明与常见报错兜底。
+    red_flags:
+      - Quickstart 开头堆砌冗长架构原理，滚动两屏仍看不到可复制运行的命令。
+      - 代码块缺少一键复制按钮、包含不可直接粘贴的提示符（如 `$ `）或未声明必需环境变量/版本前提。
+      - 跑完示例后缺少明确的“预期输出”对照与下一步引导。
+    evidence_expected: Quickstart 首屏与代码块交互帧 + 复制实操步数统计
+
+  - id: scenario_encapsulation_completeness
+    title: 场景闭环封装与“去玩具感”完整度审查
+    layer: L1_mental_value
+    dimension: product_completeness
+    applies_to_modes: [operate, persuade, experience, read]
+    applies_to_page_roles: [landing_hero, data_table, multi_step_form, agent_chat_workspace, canvas_editor, settings_console]
+    focus_tags: [completeness, anti-toy, commercial-grade, encapsulation]
+    requires_prd: false
+    prompt_guidance: 跳出“按钮能不能点”，站在真实专业用户立场审视：这个产品是仅跑通 Happy Path 的玩具 Demo，还是把核心场景完整封装好了？核验高频辅助闭环（合理默认值、检索/筛选/排序、撤销重做、状态持久化记忆、导入导出、空态冷启动与异常自愈）是否齐备。
+    red_flags:
+      - 仅能演示单条理想路径，一旦进入多条目检索、编辑后撤销、刷新保留状态或异常重试就露出半成品破绽。
+      - 缺少合理预设/模板/示例数据，新用户面对空页面无从下手。
+      - 核心场景把本该一步封装好的动作拆成零散手工步骤让用户自己拼装。
+    evidence_expected: 端到端场景闭环实测帧 + 缺失专业能力清单与成熟度定级（toy/functional/commercial）
+
+  - id: domain_abstraction_vs_tech_leak
+    title: 领域概念封装度 vs 底层技术参数裸露
+    layer: L2_structure_flow
+    dimension: product_completeness
+    applies_to_modes: [operate, experience, persuade, read]
+    applies_to_page_roles: [data_table, multi_step_form, agent_chat_workspace, canvas_editor, settings_console, landing_hero]
+    focus_tags: [completeness, encapsulation, domain-model, anti-toy]
+    requires_prd: false
+    prompt_guidance: 检验界面是否把底层技术实现复杂度妥善隐藏、以用户真实领域语言表达能力；识别直接把数据库字段、内部 ID、原始 JSON、API 参数或实现模式抛给用户的“工程师视角泄漏”。
+    red_flags:
+      - 界面直接要求用户输入内部 UUID、正则/JSON 串或技术枚举值，而非语义化选择器。
+      - 报错直接吐出堆栈、HTTP 状态码或英文底层异常，未翻译成用户可执行指引。
+      - 复杂高级参数与高频核心控制混排，未通过渐进披露收纳。
+    evidence_expected: 参数区/报错态/详情区截图与领域封装改进建议
+
+  - id: media_asset_richness_fidelity
+    title: 媒体素材质量与视觉表达力（图片 / 插画 / 微视频）
+    layer: L3_interaction_craft
+    dimension: aesthetic_metaphor
+    applies_to_modes: [persuade, experience, operate, read]
+    applies_to_page_roles: [landing_hero, pricing_trust, docs_article, canvas_editor]
+    focus_tags: [media, visual-craft, assets, video, anti-toy]
+    requires_prd: false
+    prompt_guidance: 审视关键认知与情绪锚点是否善用高质量实景图、定制插画、微视频或动态交互演示来大幅提升理解速度与高级感；识别干瘪纯文字墙、拉伸模糊图片、粗糙占位符或与品牌风格割裂的素材。
+    red_flags:
+      - 核心能力宣称只配干瘪文字或廉价通用图标，缺少直观实景截图、前后对比图或短演示视频。
+      - 图片/视频出现比例失真、模糊锯齿、暗亮模式白底违和、加载闪烁或破图。
+      - 结构简单的页面缺少高质量视觉焦点素材，显得空洞廉价。
+    evidence_expected: 关键视觉区块桌面/移动端截图 + 媒体素材跃迁提案（elevations）
+
+  - id: motion_microinteraction_craft
+    title: 动效物理手感、转场连续性与微交互工艺
+    layer: L3_interaction_craft
+    dimension: aesthetic_metaphor
+    applies_to_modes: [experience, persuade, operate]
+    applies_to_page_roles: [landing_hero, canvas_editor, agent_chat_workspace, multi_step_form]
+    focus_tags: [motion, micro-interaction, craft, polish]
+    requires_prd: false
+    prompt_guidance: 在真实操作中感受悬停、点击、展开折叠、面板进出、数据切换与成功反馈的动效质感：是否用克制、有因果关系的微动效引导视线与建立物理手感，同时尊重 reduced-motion 且不拖慢高频效率。
+    red_flags:
+      - 弹窗/抽屉/折叠态与内容切换生硬瞬闪，缺少视觉连续性提示。
+      - 动效过长（>400ms）或过度炫技浮夸，阻塞高频操作或造成视觉晕眩。
+      - 按钮、卡片、复制/保存等关键动作缺少即时微反馈（按压态、成功确认动效）。
+    evidence_expected: 关键交互状态转换帧链 + 动效手感与 reduced-motion 实测记录
+
+  - id: micro_widget_and_component_polish
+    title: 精致组件与页面小挂件巧思（Widgets & Component Craft）
+    layer: L3_interaction_craft
+    dimension: interaction_experience
+    applies_to_modes: [operate, experience, persuade, read]
+    applies_to_page_roles: [data_table, canvas_editor, agent_chat_workspace, landing_hero, docs_article, settings_console]
+    focus_tags: [widgets, components, craft, polish, efficiency]
+    requires_prd: false
+    prompt_guidance: 评估界面组件是否停留在粗糙的浏览器/UI 库默认形态，还是结合场景打磨了高价值的小挂件与精细组件（如悬浮快捷操作条、内联状态微件、命令面板、悬浮预览、迷你进度/统计条、智能空态引导卡）。
+    red_flags:
+      - 所有交互都用千篇一律的大表单或生硬默认下拉框硬塞，缺少贴合场景的轻量小挂件。
+      - 可一键就地完成的微操作（复制、过滤、快速预览、状态切换）被迫跳转页面或打开重型弹窗。
+      - 组件内部对齐、间距、圆角层级、图标比例粗糙不统一，透出浓重拼装感。
+    evidence_expected: 关键组件局部截图 + 可引入的高杠杆小挂件跃迁提案（elevations）
+
+  - id: engineering_responsiveness_resilience
+    title: 工程级响应体感、加载过渡与边界韧性
+    layer: L3_interaction_craft
+    dimension: safety_trust
+    applies_to_modes: [operate, experience, persuade, read]
+    applies_to_page_roles: [data_table, agent_chat_workspace, canvas_editor, multi_step_form, settings_console]
+    focus_tags: [engineering, performance, resilience, anti-toy, safety]
+    requires_prd: false
+    prompt_guidance: 从工程可用性视角检验页面在真实数据量、异步等待、慢响应与异常场景下的体感：是否有优雅骨架屏/局部加载、乐观更新、零明显布局跳动（CLS）、大列表流畅度及失败后无损重试能力。
+    red_flags:
+      - 异步请求时整页白屏、无加载反馈或多次触发导致界面错乱/内容闪烁。
+      - 图片或异步块加载后剧烈挤动下方内容（明显布局跳动），误导用户点错按钮。
+      - 接口失败或空数据时缺少可一键重试的诚实恢复界面，直接卡死或留空白。
+    evidence_expected: 真实负载/异步加载/报错恢复状态帧 + CLS 与响应体感记录

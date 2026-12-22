@@ -1,0 +1,101 @@
+version: 5
+schema: ui-review-record/v5
+review_id: site-m1-conversion
+created_at: "2026-12-21T16:35:00Z"
+author:
+  agent_id: conversion-critic-agent
+  role: conversion_critic
+context:
+  surface_mode: persuade
+  page_role: landing_hero
+  selection_mode: user_directed
+  dimensions:
+    - commercial_conversion
+    - aesthetic_metaphor
+  focus:
+    - conversion
+  scenes:
+    - home
+    - inspect
+    - start
+  prd_path: site/.pm/prd.json
+  trace_ids:
+    - site-m1-persuade
+layer_verdicts:
+  L1_mental_value:
+    status: warn
+    summary: "Hero 3s hook and X-Ray proof are strong, but v4.2 copy undersells v5 multi-agent review & PRD feedback capabilities."
+  L2_structure_flow:
+    status: pass
+    summary: "Narrative arc (Hero -> X-Ray Proof -> Attribution -> Clean-Room -> Atlas -> Quick Start) progresses logically."
+  L3_interaction_craft:
+    status: pass
+    summary: "Typography, light atelier palette, and mobile 390px layout are crisp with zero horizontal overflow."
+annotations:
+  - id: ann-c1
+    target:
+      kind: scene
+      ref: home
+    dimension: commercial_conversion
+    sentiment: positive
+    tags:
+      - strong_hook
+      - visual_proof
+    note: "3s value proposition ('See like a user. Prove with state frames. Fix at the root.') immediately differentiates from standard E2E tools."
+  - id: ann-c2
+    target:
+      kind: scene
+      ref: start
+    dimension: commercial_conversion
+    sentiment: friction
+    tags:
+      - outdated_value_prop
+      - conversion_friction
+    note: "Section 04 claims 'Four operational lenses' and Hero badge says v4.2, missing the v5 multi-agent & PRD review selling point."
+findings:
+  - id: F-CONV-01
+    title: "Landing page advertises v4.2 (4 lenses) and misses v5 multi-agent review & PRD feedback value prop"
+    severity: P1
+    layer: L1_mental_value
+    dimension: commercial_conversion
+    tactic_id: hero_3s_value_hook
+    root_cause_layer: Narrative
+    target:
+      scene_id: home
+      component_id: intro
+      prd_screen_id: site-home
+    diagnosis:
+      user_expectation: "Prospective teams evaluating the platform expect to see its flagship multi-agent concurrent review and PRD alignment loop."
+      observed_behavior: "Hero badge displays v4.2 and Section 04 highlights only 4 legacy Atlas lenses."
+      impact: "High-intent technical buyers underestimate platform scope and miss multi-agent collaboration."
+    evidence:
+      trace_id: site-m1-persuade
+      frame_refs:
+        - F-01
+        - F-03
+      screenshots:
+        - .pm/experiments/site-m1-screens/01-home-desktop.png
+        - .pm/experiments/site-m1-screens/03-start-desktop.png
+      metrics: "100% of above-the-fold version cues still reference v4.2"
+    prd_alignment:
+      status: prd_gap
+      prd_screen_id: site-home
+      note: "PRD site-home key_blocks does not yet include v5 multi-agent collaboration proof."
+    optimization:
+      target_state: "Update hero badge to v5.0, mention multi-agent mental-model reviews & PRD feedback in value strip, and refresh Atlas preview tabs."
+      fix_scope:
+        - prd
+        - copy
+        - visual_preview
+      verification_criteria: "First-time visitor identifies both StateFrame evidence and multi-agent review loop within 5 seconds."
+    reverse_check:
+      verdict: keep
+      rationale: "Directly impacts product positioning accuracy without hurting brevity."
+prd_feedback:
+  - prd_screen_id: site-home
+    issue_type: conversion_gap
+    summary: "PRD site-home only covers single-agent StateFrames and omits the v5 multi-agent concurrent review and PRD feedback loop."
+    suggested_prd_change: "Add a 'multi-agent-review-proof' key_block to site-home or site-inspect in site/.pm/prd.json."
+    evidence_refs:
+      - F-01
+      - F-03

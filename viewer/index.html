@@ -16,24 +16,22 @@
         <div class="brand">
           <img class="brand-mark" src="/logo-mark.svg" alt="" aria-hidden="true" />
           <div class="brand-text">
-            <span class="brand-title" id="appTitle">UX Atlas</span>
+            <h1 class="brand-title" id="appTitle" style="margin:0">UX Atlas</h1>
             <span class="brand-sub audit-only" id="appSnapshot"></span>
           </div>
         </div>
+        <select id="projectSwitcher" class="project-select hidden" aria-label="切换项目"></select>
       </div>
 
-      <nav class="mode-tabs" role="tablist" aria-label="主工作模式">
-        <button class="mode-tab active" data-mode="map" role="tab" aria-selected="true" title="产品全局交互地图 (1)">
-          <span class="tab-idx">1</span><span>产品地图</span>
+      <nav class="mode-tabs space-tabs" role="tablist" aria-label="3 空间决策工作台">
+        <button class="mode-tab space-tab active" data-space="explore" role="tab" aria-selected="true" title="空间 1：产品地图、实景解剖与体验轨迹 (1)">
+          <span class="tab-idx">01</span><span>产品与旅程</span>
         </button>
-        <button class="mode-tab" data-mode="studio" role="tab" aria-selected="false" title="页面实景交互与任务导览 (2)">
-          <span class="tab-idx">2</span><span>实景与导览</span>
+        <button class="mode-tab space-tab" data-space="decide" role="tab" aria-selected="false" title="空间 2：多 Agent 评审、内联证据与人工裁决中心 (2)">
+          <span class="tab-idx">02</span><span>评审与决策</span><span class="tab-badge hidden" id="badgeReviews"></span>
         </button>
-        <button class="mode-tab" data-mode="journeys" role="tab" aria-selected="false" title="真实走查体验回放 (3)">
-          <span class="tab-idx">3</span><span>体验轨迹</span>
-        </button>
-        <button class="mode-tab audit-only" data-mode="audit" role="tab" aria-selected="false" title="架构体检与跨版本语义对照 (4)">
-          <span class="tab-idx">4</span><span>对照与体检</span>
+        <button class="mode-tab space-tab" data-space="evolve" role="tab" aria-selected="false" title="空间 3：语义对照、机器探针、视觉基准与经验飞轮 (3)">
+          <span class="tab-idx">03</span><span>演进与经验库</span><span class="tab-badge hidden" id="badgeEvolve"></span>
         </button>
       </nav>
 
@@ -51,11 +49,14 @@
       </div>
     </header>
 
+    <!-- Space Sub-Navigation Strip (Contextual sub-views inside Space 1 & Space 3) -->
+    <nav class="space-subnav hidden" id="spaceSubnav" aria-label="空间子视图"></nav>
+
     <!-- Guided Walkthrough Banner (Only when a GuideFlow is active) -->
     <div class="guide-banner hidden" id="guideBanner"></div>
 
     <!-- Main Workspace Area -->
-    <div class="workspace">
+    <main class="workspace">
       <!-- Mode 1: Spatial Product Map -->
       <section class="mode-pane active" id="paneMap" aria-label="产品交互活地图">
         <div class="map-layout">
@@ -74,23 +75,23 @@
             <!-- Bottom Hint -->
             <div class="map-legend" id="mapLegend"></div>
           </div>
-          <aside class="inspector-dock" id="mapInspector" aria-label="场景详情面板"></aside>
+          <div class="inspector-dock" id="mapInspector" role="region" aria-label="场景详情面板"></div>
         </div>
       </section>
 
       <!-- Mode 2: Studio & Hotspots (Guided Demo + Scene Anatomy) -->
       <section class="mode-pane hidden" id="paneStudio" aria-label="页面实景与交互解剖">
         <div class="studio-layout">
-          <aside class="studio-rail" id="studioRail" aria-label="场景目录与任务列表"></aside>
+          <div class="studio-rail" id="studioRail" role="region" aria-label="场景目录与任务列表"></div>
           <div class="studio-main" id="studioMain"></div>
-          <aside class="inspector-dock" id="studioInspector" aria-label="交互要素详情"></aside>
+          <div class="inspector-dock" id="studioInspector" role="region" aria-label="交互要素详情"></div>
         </div>
       </section>
 
       <!-- Mode 3: Journeys (I/P/T StateFrame Replay) -->
       <section class="mode-pane hidden" id="paneJourneys" aria-label="体验轨迹回放">
         <div class="journeys-layout">
-          <aside class="journeys-rail" id="journeysRail" aria-label="走查轨迹列表"></aside>
+          <div class="journeys-rail" id="journeysRail" role="region" aria-label="走查轨迹列表"></div>
           <div class="journeys-main" id="journeysMain"></div>
         </div>
       </section>
@@ -99,7 +100,27 @@
       <section class="mode-pane hidden" id="paneAudit" aria-label="语义对照与架构体检">
         <div class="audit-layout" id="auditLayout"></div>
       </section>
-    </div>
+
+      <!-- Mode 5: Machine Probes (DOM + axe-core + Anti-Slop) -->
+      <section class="mode-pane hidden" id="paneProbes" aria-label="机器探针汇总">
+        <div class="probes-layout" id="probesLayout"></div>
+      </section>
+
+      <!-- Mode 6: Visual Baseline Diff -->
+      <section class="mode-pane hidden" id="paneVisualDiff" aria-label="视觉基准对照">
+        <div class="vdiff-layout" id="visualDiffLayout"></div>
+      </section>
+
+      <!-- Space 2: Multi-Agent Reviews & Human Decision Workbench (v6) -->
+      <section class="mode-pane hidden" id="paneReviews" aria-label="多 Agent 评审与决策中心">
+        <div class="reviews-layout" id="reviewsLayout"></div>
+      </section>
+
+      <!-- Space 3 Sub-view: Experience Flywheel & PRD/V6 Coverage (v6) -->
+      <section class="mode-pane hidden" id="paneFlywheel" aria-label="经验库信噪比与 PRD 覆盖">
+        <div class="flywheel-layout" id="flywheelLayout"></div>
+      </section>
+    </main>
   </div>
 
   <!-- Fullscreen Lightbox -->
@@ -118,7 +139,7 @@
     </div>
     <div class="lightbox-stage" id="lightboxStage">
       <div class="shot-stage-wrap" id="lightboxWrap">
-        <img id="lightboxImg" alt="全屏预览" />
+        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="全屏预览" />
         <div class="lightbox-focus hidden" id="lightboxFocus"></div>
       </div>
     </div>

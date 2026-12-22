@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "mode": "live",
+  "target": "http://127.0.0.1:18891/",
+  "engines_used": [
+    "dom-invariants",
+    "axe-core",
+    "impeccable-detect",
+    "builtin-static"
+  ],
+  "summary": {
+    "hard_defect_count": 0,
+    "advisory_count": 2,
+    "p0": 0,
+    "p1": 0,
+    "p2": 2,
+    "p3": 0
+  },
+  "hard_defects": [],
+  "advisory": [
+    {
+      "rule": "impeccable-finding",
+      "engine": "impeccable-detect",
+      "tier": "advisory",
+      "severity": "P2",
+      "category": "slop",
+      "message": "Em-dash saturation in body copy is an AI cadence tell. Advisory only: humans use em-dashes legitimately, so this fires only on saturation — at least 8 em-dashes (— or --) at a density near one per 500 characters of body text — never on a long article that uses a few. Prefer commas, colons, periods, or parentheses.",
+      "file": "http://127.0.0.1:18891/",
+      "line": 0,
+      "snippet": "26 em-dashes in body text"
+    },
+    {
+      "rule": "tiny-text",
+      "engine": "builtin-static",
+      "tier": "advisory",
+      "severity": "P2",
+      "category": "style-quality",
+      "message": "Sub-12px font size detected; may harm readability.",
+      "file": "http://127.0.0.1:18891/",
+      "line": 342,
+      "snippet": "font-size:11.5px"
+    }
+  ],
+  "viewports": [
+    "1440x900",
+    "390x844"
+  ]
+}

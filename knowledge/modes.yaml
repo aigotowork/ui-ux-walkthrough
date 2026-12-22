@@ -1,0 +1,190 @@
+version: 1
+schema: ux-modes/v5
+modes:
+  - id: operate
+    title: 高频工作台 / 生产工具
+    user_mindset: 熟练或高频执行任务，关注效率、空间利用率、键盘闭环与上下文连续性。
+    explore_instruction: 完成核心目标链路的自然流转，对至少 1 组高频核心动作执行 ×5~×10 连续重复体验，检验累计点击成本、视角打断与返回可逆性。
+    default_dimensions:
+      - id: interaction_experience
+        weight: 1.0
+      - id: product_completeness
+        weight: 0.95
+      - id: information_architecture
+        weight: 0.9
+      - id: safety_trust
+        weight: 0.85
+      - id: aesthetic_metaphor
+        weight: 0.7
+      - id: commercial_conversion
+        weight: 0.35
+    macro_gates:
+      - "[L1 心智与完整度] 界面是否完整封装了高频专业工作流（非仅跑通 Happy Path 的玩具壳子），并把核心生产任务放在绝对主位？"
+      - "[L2 结构与流程] 主视图与详情/编辑态的边界是否清晰？跨场景跳转后能否无损回到原位？"
+      - "[L3 工艺与安全] 组件/微挂件手感、响应体感与高危/异步操作护栏是否达到工程与商业级标准？"
+    default_tactics:
+      - scenario_encapsulation_completeness
+      - high_freq_x10_cost
+      - primary_secondary_split
+      - info_density_signal_ratio
+      - context_continuity_reversibility
+      - micro_widget_and_component_polish
+      - state_feedback_and_dirty_guard
+      - engineering_responsiveness_resilience
+      - prd_implementation_alignment
+
+  - id: persuade
+    title: 官网 / 产品落地页 / 营销转化页
+    user_mindset: 初次接触或评估对比，注意力极短，按“3 秒看懂价值 → 看到真实证据 → 建立信任 → 决定转化”的叙事心智推进。
+    explore_instruction: 以零先验首次访问者身份从首屏自然滚动到底部，记录 3 秒第一理解、每个段落是否推进信任、证据是否具体可信，并尝试完成主转化动作（如上手/试用/查看文档）。
+    default_dimensions:
+      - id: commercial_conversion
+        weight: 1.0
+      - id: aesthetic_metaphor
+        weight: 0.95
+      - id: product_completeness
+        weight: 0.85
+      - id: information_architecture
+        weight: 0.85
+      - id: interaction_experience
+        weight: 0.65
+      - id: safety_trust
+        weight: 0.5
+    macro_gates:
+      - "[L1 心智与价值] 首屏 3 秒内，陌生用户能否立刻明白产品解决什么痛点、核心“嗨点”是什么，并感受到专业级可信度而非玩具 Demo？"
+      - "[L2 结构与流程] 整页是否存在递进的说服叙事弧线（痛点 → 方案 → 真实证据 → 转化），而非互相割裂的功能清单堆砌？"
+      - "[L3 视觉与媒体工艺] 风格、高质量实景图/微视频演示、动效节奏与留白是否具备商业级辨识度，而非满屏同构大卡片和 AI 模板味？"
+    default_tactics:
+      - hero_3s_value_hook
+      - narrative_arc_and_proof_chain
+      - conversion_cta_friction
+      - media_asset_richness_fidelity
+      - motion_microinteraction_craft
+      - visual_rhythm_anti_slop
+      - info_density_signal_ratio
+      - prd_implementation_alignment
+
+  - id: experience
+    title: 情感体验 / 创意探索 / 仪式感产品
+    user_mindset: 沉浸感受氛围、激发灵感或完成有情感温度的创作，对视觉隐喻、情绪连贯性与直接操纵手感极度敏感。
+    explore_instruction: 沉浸式体验核心情绪与标志性交互，观察画面氛围、材质排印与操作反馈是否一气呵成，检查是否存在生硬表单或冷硬后台控件破坏沉浸感。
+    default_dimensions:
+      - id: aesthetic_metaphor
+        weight: 1.0
+      - id: interaction_experience
+        weight: 0.95
+      - id: product_completeness
+        weight: 0.85
+      - id: commercial_conversion
+        weight: 0.7
+      - id: information_architecture
+        weight: 0.7
+      - id: safety_trust
+        weight: 0.6
+    macro_gates:
+      - "[L1 心智与完整度] 产品是否真正回应了该场景的核心情绪诉求与记忆点，且场景封装自然完整、无生硬玩具感？"
+      - "[L2 结构与流程] 空间拓扑与交互隐喻是否贴合真实领域物件，核心体验流是否连贯不跳戏？"
+      - "[L3 媒体与微工艺] 色彩极性、图片/视频素材、微动效、小挂件与控件手感是否高度统一？"
+    default_tactics:
+      - domain_metaphor_coherence
+      - media_asset_richness_fidelity
+      - motion_microinteraction_craft
+      - micro_widget_and_component_polish
+      - visual_rhythm_anti_slop
+      - context_continuity_reversibility
+      - state_feedback_and_dirty_guard
+      - prd_implementation_alignment
+
+  - id: read
+    title: 文档站 / 知识库 / 深度阅读产品
+    user_mindset: 带着具体问题检索或系统学习，关注可寻性、目录定位、扫读效率、排版舒适度与示例可复用性。
+    explore_instruction: 模拟“带着一个具体问题来找答案”与“按目录顺序系统阅读”两种路径，检验导航定位、搜索/跳转效率、长文扫读舒适度与代码块/示例复制体验。
+    default_dimensions:
+      - id: information_architecture
+        weight: 1.0
+      - id: product_completeness
+        weight: 0.85
+      - id: interaction_experience
+        weight: 0.85
+      - id: aesthetic_metaphor
+        weight: 0.7
+      - id: commercial_conversion
+        weight: 0.4
+      - id: safety_trust
+        weight: 0.45
+    macro_gates:
+      - "[L1 心智与完整度] 读者能否在 5 秒内确认内容价值并直达目标章节，且示例/命令具备完整可运行的专业闭环？"
+      - "[L2 结构与流程] 导航树、页内目录、面包屑与正文层级是否形成稳定心智地图，避免迷路？"
+      - "[L3 阅读与微组件工艺] 排版行宽、配图/示例质量、一键复制与微交互反馈是否克制顺手？"
+    default_tactics:
+      - reading_findability_scannability
+      - quickstart_time_to_first_value
+      - info_density_signal_ratio
+      - context_continuity_reversibility
+      - visual_rhythm_anti_slop
+      - prd_implementation_alignment
+
+page_roles:
+  - id: landing_hero
+    title: 首屏价值钩子与主转化
+    typical_modes: [persuade, experience]
+    focus_questions:
+      - 首次访问者能否在 3 秒内看懂产品解决什么痛点、核心差异化价值是什么？
+      - 首屏是否在折叠线之上同时给出可信视觉证据与明确主 CTA？
+      - 主次 CTA 与导航栏是否存在注意力竞争或价值稀释？
+
+  - id: pricing_trust
+    title: 定价方案、信任背书与异议消除
+    typical_modes: [persuade]
+    focus_questions:
+      - 各档位定价差异、计费周期与推荐方案是否一眼可比，无需用户自行心算？
+      - 转化前的关键异议（安全合规、迁移成本、退款/取消政策、SLA）是否有具体证据回应？
+      - 是否存在隐藏费用、暗黑模式勾选或模糊的“联系销售”断崖？
+
+  - id: data_table
+    title: 高密度数据列表、筛选与分诊
+    typical_modes: [operate]
+    focus_questions:
+      - 列优先级、对齐方式、排序与筛选是否支撑高频扫视与快速分诊？
+      - 批量操作、行内快捷动作与详情抽屉是否保持列表上下文不丢失？
+      - 长文本截断、大数据量分页/虚拟滚动与空筛选态是否有清晰反馈？
+
+  - id: multi_step_form
+    title: 多步表单、复杂配置与防错
+    typical_modes: [operate, persuade]
+    focus_questions:
+      - 当前步骤进度、剩余工作量与可回退性是否全程清晰可见？
+      - 字段校验是否即时、定位精准且保留已填数据，避免提交后整页清空？
+      - 草稿暂存、未保存离开拦截与默认值预填是否降低填写负担？
+
+  - id: agent_chat_workspace
+    title: 对话/Agent 协作与产物审阅面
+    typical_modes: [operate, experience]
+    focus_questions:
+      - Agent 当前意图、执行步骤、工具调用与流式输出状态是否透明可理解？
+      - 用户能否随时中断、纠正方向、重试或回滚到上一个检查点？
+      - 对话流与右侧产物/画布/代码审阅面之间的上下文引用是否顺畅无割裂？
+
+  - id: canvas_editor
+    title: 无限画布/空间编排工作区
+    typical_modes: [operate, experience]
+    focus_questions:
+      - 平移、缩放、框选、对齐吸附与重置视口（Fit / 100%）手感是否直觉顺畅？
+      - 工具栏、属性检查器与浮动面板是否克制，把绝大部分面积留给画布创作？
+      - 空间迷失时能否快速定位元素，撤销/重做栈是否稳定可靠？
+
+  - id: docs_article
+    title: 长文文档、API 参考与代码示例
+    typical_modes: [read, persuade]
+    focus_questions:
+      - 侧边目录、页内锚点、面包屑与全文搜索是否让读者 5 秒内直达目标答案？
+      - 正文行宽、排版层级、表格与代码块在桌面和窄屏下是否清晰易扫读？
+      - 快速上手命令与示例代码是否支持一键复制并具备可直接运行的最小闭环？
+
+  - id: settings_console
+    title: 系统设置、权限与危险操作区
+    typical_modes: [operate]
+    focus_questions:
+      - 高频偏好设置与低频高危操作（删除、重置、密钥轮换）是否在空间和视觉上严格隔离？
+      - 权限范围、生效影响面与变更保存状态（即时生效 vs 显式保存）是否明确无歧义？
+      - 不可逆危险操作是否具备二次输入确认、影响清单提示与审计可追溯性？
