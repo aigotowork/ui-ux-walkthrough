@@ -27,6 +27,7 @@ class TextTransfer {
     button.classList.toggle('copied', state === 'confirmed');
     button.textContent = state === 'confirmed' ? `${t.copied_btn} ✓`
       : state === 'pending' ? (zh ? '复制中…' : 'Copying…')
+      : state === 'selected' ? (zh ? '已选中 · ⌘/Ctrl+C' : 'Selected · ⌘/Ctrl+C')
       : state === 'copy' ? t.copy_btn : (zh ? '选中全文' : 'Select all');
     this.box.querySelector<HTMLElement>('.copy-status')!.textContent =
       state === 'confirmed' ? t.copied_btn

@@ -172,6 +172,7 @@ async function fallback(width, locale, denied) {
     const button = panel.locator('.copy-btn:visible');
     await button.click();
     await panel.locator('.copy-btn[data-state="selected"]:visible').waitFor();
+    assert.match(await button.innerText(), locale === 'zh' ? /已选中/ : /Selected/);
     const selected = await page.evaluate(() => window.getSelection().toString());
     assert.equal(selected, QUICKSTART_TABS[0].code[locale]);
     await page.evaluate(() => getSelection().removeAllRanges());

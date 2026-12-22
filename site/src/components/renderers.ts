@@ -377,11 +377,11 @@ export function renderApp(state: AppState): string {
               </div>`).join('')}
           </div>
 
-          <div class="cli-index">
-            <div class="cli-index-head">
-              <h3>${escapeHtml(t.cli_index_title)}</h3>
-              <span>${escapeHtml(t.cli_index_sub)}</span>
-            </div>
+          <details class="cli-index">
+            <summary class="cli-index-head">
+              <span class="cli-index-title">${escapeHtml(t.cli_index_title)} (${CLI_COMMANDS.length})</span>
+              <span class="cli-index-sub">${escapeHtml(t.cli_index_sub)}</span>
+            </summary>
             <div class="cli-list">
               ${CLI_COMMANDS.map(item => `
                 <div class="cli-row">
@@ -394,7 +394,7 @@ export function renderApp(state: AppState): string {
                   </div>
                 </div>`).join('')}
             </div>
-          </div>
+          </details>
         </div>
       </section>
 
