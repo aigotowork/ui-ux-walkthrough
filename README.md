@@ -11,6 +11,7 @@
   <a href="https://ui-ux-walkthrough.aigotowork.work">Website</a> ·
   <a href="README.zh-CN.md">中文文档</a> ·
   <a href="ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/research/THESIS.md">Thesis &amp; A/B Proof</a> ·
   <a href="SKILL.md">Agent Skill</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="LICENSE">License</a>
